@@ -11,7 +11,6 @@ body{margin:0;background:linear-gradient(180deg,#d9f2e1,#f4fbf6 35%,#e3f4ea);col
 a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 12px}.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:#0a7a2b;color:#fff}
 input,select,textarea{padding:12px;border:1px solid #c3dccb;border-radius:8px;width:100%;margin-bottom:8px;font:inherit;background:#fff}
-/* topbar + header */
 .topbar{background:linear-gradient(90deg,#064d21,#0b7a2b);color:#fff;font-size:13px}.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;padding:8px 12px}.topbar span{display:inline-flex;align-items:center;gap:6px}
 header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #0a5a2a2a}
 .head .row{display:flex;align-items:center;gap:12px;padding:10px 12px;max-width:1100px;margin:0 auto}
@@ -23,7 +22,6 @@ header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12
 #menu a{padding:11px 8px;text-decoration:none;font-weight:700;color:#0a5a22;border-bottom:1px solid #e1f0e5}#menu .me{padding:10px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
 .mini{padding:6px 16px;font-size:14px;background:#f5d52b;color:#18331f;border-radius:18px}
 @media(min-width:900px){#burger{display:none}#menu{display:flex;position:static;box-shadow:none;max-height:none;overflow:visible;flex-wrap:wrap;justify-content:center;align-items:center;background:linear-gradient(90deg,#064d21,#0b7a2b);padding:0 10px}#menu a{color:#fff;border:0;padding:10px 12px}#menu a:hover{background:#ffffff22}#menu .me{color:#fff}}
-/* hero slider */
 .hero{position:relative;height:clamp(250px,62vw,400px);overflow:hidden;background-size:cover;background-position:center}
 .hero.has-cover .slide{background:linear-gradient(120deg,#053d1a99,#0a7a2b88);color:#fff}
 .sec-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -40,11 +38,9 @@ header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12
 .art{width:clamp(100px,32vw,290px);flex:none;font-size:clamp(70px,22vw,180px);text-align:center;line-height:1;filter:drop-shadow(0 6px 8px #0003)}.art svg{width:100%;height:auto}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#0d3d1acc;color:#fff;padding:0;font-size:24px;line-height:1;z-index:3;border:2px solid #fff}#prev{left:8px}#next{right:8px}
 .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:3}.dots button{width:13px;height:13px;padding:0;border-radius:50%;background:#fff;opacity:.6;border:0}.dots button.on{background:#0a7a2b;opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px #fff}
-/* quick actions */
 .qa{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;box-shadow:0 8px 20px #0a5a2a2a;margin:-18px 0 12px;position:relative;z-index:4;overflow:hidden}
 .qi{background:none;color:#143a22;border-radius:0;padding:12px 2px;text-align:center;text-decoration:none;font-weight:800;font-size:clamp(11px,3.3vw,16px);border-left:1px solid #d9eadf;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}.qi:first-child{border-left:0}.qi svg{width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px)}.qi:nth-child(1) svg{fill:#0b7a2b}.qi:nth-child(2) svg{fill:#e0263c}.qi:nth-child(3) svg{fill:#1565c0}.qi:nth-child(4) svg{fill:#e8590c}.qi:hover{background:#f1faf4}
 .mbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;background:linear-gradient(90deg,#fff7d6,#ffe9a8);border:1px solid #f1d56a;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:700}.mbar button{padding:8px 18px;border-radius:20px}.mbar .alt{background:#1565c0}
-/* cards */
 .card{background:#fff;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;margin:14px 0;overflow:hidden;scroll-margin-top:90px}
 .ch{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#0a6e27,#1fa34d);color:#fff;padding:10px 14px;font-weight:800;font-size:clamp(17px,4.4vw,24px)}.ch .ic{width:1.3em;height:1.3em}.ch a{margin-left:auto;font-size:.65em;text-decoration:none;color:#fff;white-space:nowrap}.ch.b{background:linear-gradient(90deg,#1259a8,#1e88e5)}.ch.o{background:linear-gradient(90deg,#d9480f,#fb8c00)}.ch.p{background:linear-gradient(90deg,#6a1b9a,#b04fc4)}
 .cb{padding:14px}.cb p{margin:0 0 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -53,14 +49,13 @@ header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12
 .act{display:flex;gap:14px;align-items:flex-start}.photo{position:relative;width:38%;max-width:240px;aspect-ratio:4/3;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#2e9e5b,#1e88e5);display:grid;place-items:center;font-size:48px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .act h3{margin:0 0 4px;font-size:clamp(18px,4.6vw,26px)}.date{color:#0a6a27;font-weight:700;display:flex;gap:6px;align-items:center}
 .ev{background:linear-gradient(100deg,#d3f1d9,#eefaf1 55%,#bfe9c7);border:1px solid #cfe9d6;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;margin:14px 0;padding:12px 14px;position:relative;overflow:hidden}
-.evh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(18px,4.8vw,26px);color:#0a5a22}.evh .ic{width:1.3em;height:1.3em;color:#0a6a27}.evh a{margin-left:auto;font-size:.62em;color:#0a6a27;text-decoration:none}
+.evh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(18px,4.8vw,26px);color:#0a5a22}.evh .ic{width:1.3em;height:1.3em;color:#0a6a27}.evh a{margin-left:auto;font-size:.62em;color:#0a5a27;text-decoration:none}
 .evb{display:flex;align-items:center;gap:14px;margin-top:8px}.dbox{background:#a8dfb3;border-radius:10px;padding:8px 14px;text-align:center;font-weight:800;color:#0a5a22;line-height:1.25;font-size:clamp(16px,4.2vw,22px)}.dbox b{display:block;font-size:2em}
 .evd{flex:1;border-left:1px solid #9bcfa6;padding-left:14px}.evd h3{margin:0;font-size:clamp(18px,4.8vw,26px)}.evd div{display:flex;gap:6px;align-items:center;color:#2a5a3a}.tree{width:clamp(80px,26vw,200px);flex:none}
 .nums{background:linear-gradient(90deg,#064d21,#0b7a2b);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;margin:14px 0;overflow:hidden}.nums div{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 6px;border-left:1px solid #ffffff44;font-size:clamp(11px,3vw,15px)}.nums div:first-child{border:0}.nums b{display:block;font-size:clamp(18px,5.2vw,30px);line-height:1.1}.nums .e{font-size:clamp(24px,7vw,40px)}
 .fbar{background:linear-gradient(90deg,#064d21,#0a7a2b);color:#fff;border-radius:14px 14px 0 0;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 12px}.soc{display:flex;gap:10px}.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;text-decoration:none;box-shadow:0 3px 8px #0005}
 .pillbtn{border:2px solid #86e38f;border-radius:30px;padding:10px 20px;background:linear-gradient(#1fb351,#0a7a2b);color:#fff;font-weight:800;font-size:clamp(14px,3.8vw,19px)}
 footer.contact{background:#053d1a;color:#d9f3e0;text-align:center;padding:16px 12px 22px;font-size:14px}.rule{display:flex;gap:8px;margin:0 0 10px}.rule b{color:#0a6a27;flex:none}footer.contact p{margin:3px 0}footer.contact .credit{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff33;color:#bfe9c9;font-size:13px}footer.contact .credit b{color:#ffe27a;font-size:15px}
-/* member area (portal) */
 .portal{margin:14px 0;padding:16px;background:#fff;border:2px solid #9fd8b0;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;scroll-margin-top:90px}.portal h2{margin-top:0;color:#08752c}
 .portal article{background:#f7fcf8;border:1px solid #d3e9da;border-radius:12px;padding:12px}.person{text-align:center}
 .muted{color:#64816d;font-size:13px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e4f3eb;color:#075b24;border-radius:20px;padding:9px 16px}.tabs button.on{background:#08752c;color:#fff}
@@ -68,12 +63,13 @@ footer.contact{background:#053d1a;color:#d9f3e0;text-align:center;padding:16px 1
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e1efe5;text-align:left;white-space:nowrap}th{background:#e4f3eb;color:#075b24}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.mbtn{background:#f1f8f3;color:#075b24;border:1px solid #d3e9da;text-align:left;border-radius:10px;display:flex;gap:10px;align-items:center;padding:8px 12px}.mbtn small{display:block;font-weight:normal;color:#64816d}
 .ph{border-radius:50%;object-fit:cover;background:#e4f3eb;display:inline-grid;place-items:center;flex:none;overflow:hidden}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.tag{font-size:11px;background:#e4f3eb;color:#075b24;border-radius:10px;padding:2px 8px;font-weight:normal}.inc{color:#0a7a2f}.exp{color:#c0392b}.danger{background:#c0392b}.sm{padding:6px 12px;font-size:13px;margin:2px}
+.tag{font-size:11px;background:#e4f3eb;color:#075b24;border-radius:10px;padding:2px 8px;font-weight:normal}.inc{color:#0a7a2f;font-weight:700}.exp{color:#c0392b;font-weight:700}.danger{background:#c0392b}.sm{padding:6px 12px;font-size:13px;margin:2px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats div{background:#f1f8f3;border-radius:10px;padding:12px;text-align:center}.stats b{display:block;font-size:20px}input[type=file]{padding:8px}
 .warnbox{background:#fff6d6;border:1px solid #e6c24f;color:#5c4300;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.paid-badge{display:inline-block;background:#d4edda;color:#0a5a2b;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
+.unpaid-badge{display:inline-block;background:#fde2e4;color:#9b1c1c;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
 dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog::backdrop{background:#0008}dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-weight:bold}
 @media(max-width:700px){.two{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.slide{padding:0 46px 0 40px}.logo{width:56px;height:56px}.about{flex-wrap:wrap}.act{flex-direction:column}.photo{width:100%;max-width:none}.evb{flex-wrap:wrap}.tree{display:none}}
-
 @media print{
   body *{visibility:hidden!important}
   #printArea,#printArea *{visibility:visible!important}
@@ -82,7 +78,6 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 .notice-item,.gal-card{border:1px solid #d3e9da;border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fcf9}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .gal-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
-
 .add-member-box{border:1px solid #b8dec4;background:#f4fbf6;border-radius:12px;padding:14px;margin-bottom:18px}
 .member-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 @media(max-width:700px){
@@ -92,7 +87,6 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
   .manage-table td{border:0;padding:4px 0;white-space:normal}
   .manage-table td:before{content:attr(data-label) " : ";font-weight:700;color:#075b24}
 }
-/* Floating Admin Panel Switch */
 #adminFloatBtn{position:fixed;right:14px;bottom:16px;z-index:50;background:linear-gradient(135deg,#064d21,#0a7a2b);color:#fff;border:2px solid #ffe27a;border-radius:30px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px #0004;display:inline-flex;align-items:center;gap:6px}
 #adminFloatBtn:hover{filter:brightness(1.08)}
 .admin-switch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#eef7f0;border:1px solid #b8dec4;border-radius:10px;padding:8px 12px;margin-bottom:12px}
@@ -156,7 +150,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 
 <div class="two">
 <section class="card" id="news"><div class="ch b">📢 নোটিশ ও সংবাদ</div><div class="cb"><p id="cfgNews">গুরুত্বপূর্ণ ঘোষণা ও সদস্যদের জন্য নোটিশ এখানে প্রকাশিত হবে।</p></div></section>
-<section class="card" id="accounts"><div class="ch o">💰 হিসাব-নিকাশ</div><div class="cb"><p id="cfgAccounts">মাসিক জমা-খরচের বিস্তারিত হিসাব শুধু অ্যাডমিন প্যানেলে দেখা যায়। প্রত্যেক সদস্য নিজের চাঁদার হিসাব নিজে দেখতে পারেন।</p></div></section>
+<section class="card" id="accounts"><div class="ch o">💰 হিসাব-নিকাশ ও পেমেন্ট স্ট্যাটাস</div><div class="cb"><p id="cfgAccounts">মাসিক জমা-খরচের বিস্তারিত হিসাব, কে পেমেন্ট দিয়েছে আর কে দেয়নি তার তালিকা এবং বর্তমান তহবিল দেখতে সদস্য এলাকায় লগইন করুন।</p><button type="button" class="sm loginTrigger" data-mode="login" style="background:#d9480f">পেমেন্ট লিস্ট ও হিসাব দেখুন</button></div></section>
 <section class="card" id="committee"><div class="ch p">🏛️ কমিটি ও প্রতিষ্ঠাতা</div><div class="cb"><p id="cfgCommittee">কমিটির সদস্যদের তথ্য এখানে যোগ করা যাবে। প্রতিষ্ঠাতাবৃন্দের পরিচিতি শুধু অনুমোদিত সদস্যরা সদস্য এলাকায় দেখতে পান।</p></div></section>
 <section class="card" id="gallery"><div class="ch">🖼️ ছবি ও গ্যালারি</div><div class="cb"><p id="cfgGallery">সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।</p></div></section>
 </div>
@@ -201,7 +195,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn = n => Number(n || 0).toLocaleString('bn-BD');
 const taka = n => '৳ ' + bn(n);
-const monthLabel = m => { const [y, mm] = m.split('-'); return new Date(+y, +mm - 1, 1).toLocaleDateString('bn-BD', {month: 'long', year: 'numeric'}); };
+const monthLabel = m => { if (!m || !m.includes('-')) return m || '—'; const [y, mm] = m.split('-'); return new Date(+y, +mm - 1, 1).toLocaleDateString('bn-BD', {month: 'long', year: 'numeric'}); };
 const FIELDS = [['name','নাম',1],['fatherName','পিতার নাম'],['motherName','মাতার নাম'],['dob','জন্ম তারিখ'],['blood','রক্তের গ্রুপ'],['phone','মোবাইল নম্বর',1],['address','ঠিকানা',1],['occupation','পেশা'],['education','শিক্ষাগত যোগ্যতা']];
 const BLOOD = ['', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 const ROLE = {member: 'সদস্য', admin: 'অ্যাডমিন', superadmin: 'সুপার অ্যাডমিন'};
@@ -210,44 +204,21 @@ const errMsg = e => ERR[e.code] || e.message || e.code || 'অজানা স�
 const normId = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '');
 
 const DEFAULT_CFG = {
-  title: 'শালগ্রাম নবীন ক্লাব\nও স্বেচ্ছাসেবী সংগঠন',
-  slogan: 'মানুষের পাশে, সমাজের জন্য',
-  location: 'আদমদীঘি, বগুড়া',
-  phone: '+880 1712 345678',
-  email: 'info@shalgramclub.org',
-  logo: '',
-  coverPhoto: '',
+  title: 'শালগ্রাম নবীন ক্লাব\nও স্বেচ্ছাসেবী সংগঠন', slogan: 'মানুষের পাশে, সমাজের জন্য', location: 'আদমদীঘি, বগুড়া',
+  phone: '+880 1712 345678', email: 'info@shalgramclub.org', logo: '', coverPhoto: '',
   about: 'শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন একটি সামাজিক ও মানবিক সংগঠন। আমাদের লক্ষ্য সমাজের অসহায়, গরিব ও দুস্থ মানুষের পাশে দাঁড়ানো এবং একটি মানবিক সমাজ গঠন করা।',
-  s1Title: 'শালগ্রাম নবীন ক্লাব\nও স্বেচ্ছাসেবী সংগঠন',
-  s1Pill: 'মানুষের পাশে, সমাজের জন্য',
-  s1Quote: 'সেবাই আমাদের লক্ষ্য, সমাজ উন্নয়নই আমাদের অঙ্গীকার',
-  s2Title: 'সদস্য হোন\nসেবার পথে এগিয়ে চলুন',
-  s2Quote: 'আপনার অংশগ্রহণই আমাদের শক্তি',
-  s3Title: 'সহযোগিতা করুন\nমানুষের পাশে দাঁড়ান',
-  s3Quote: 'আপনার ছোট সাহায্য কারও বড় ভরসা',
-  s4Title: 'আমাদের কার্যক্রম',
-  s4Quote: 'শীতবস্ত্র বিতরণ, বৃক্ষরোপণ ও আরও অনেক কিছু',
-  actTitle: 'শীতবস্ত্র বিতরণ কর্মসূচি',
-  actText: 'সংগঠনের উদ্যোগে অসহায় মানুষের মাঝে শীতবস্ত্র বিতরণ করা হয়েছে।',
-  actDate: '১৬ জানুয়ারি, ২০২৬',
-  actPhoto: '',
-  evDay: '২৫',
-  evMonth: 'ডিসেম্বর\n২০২৬',
-  evTitle: 'বৃক্ষরোপণ কর্মসূচি',
-  evPlace: 'আদমদীঘি, বগুড়া',
-  evTime: 'সকাল ১০:০০ টা',
-  stat1: '১০০+',
-  stat2: '৫০+',
-  stat3: '২০+',
+  s1Title: 'শালগ্রাম নবীন ক্লাব\nও স্বেচ্ছাসেবী সংগঠন', s1Pill: 'মানুষের পাশে, সমাজের জন্য', s1Quote: 'সেবাই আমাদের লক্ষ্য, সমাজ উন্নয়নই আমাদের অঙ্গীকার',
+  s2Title: 'সদস্য হোন\nসেবার পথে এগিয়ে চলুন', s2Quote: 'আপনার অংশগ্রহণই আমাদের শক্তি',
+  s3Title: 'সহযোগিতা করুন\nমানুষের পাশে দাঁড়ান', s3Quote: 'আপনার ছোট সাহায্য কারও বড় ভরসা',
+  s4Title: 'আমাদের কার্যক্রম', s4Quote: 'শীতবস্ত্র বিতরণ, বৃক্ষরোপণ ও আরও অনেক কিছু',
+  actTitle: 'শীতবস্ত্র বিতরণ কর্মসূচি', actText: 'সংগঠনের উদ্যোগে অসহায় মানুষের মাঝে শীতবস্ত্র বিতরণ করা হয়েছে।', actDate: '১৬ জানুয়ারি, ২০২৬', actPhoto: '',
+  evDay: '২৫', evMonth: 'ডিসেম্বর\n২০২৬', evTitle: 'বৃক্ষরোপণ কর্মসূচি', evPlace: 'আদমদীঘি, বগুড়া', evTime: 'সকাল ১০:০০ টা',
+  stat1: '১০০+', stat2: '৫০+', stat3: '২০+',
   news: 'গুরুত্বপূর্ণ ঘোষণা ও সদস্যদের জন্য নোটিশ এখানে প্রকাশিত হবে।',
-  accounts: 'মাসিক জমা-খরচের বিস্তারিত হিসাব শুধু অ্যাডমিন প্যানেলে দেখা যায়। প্রত্যেক সদস্য নিজের চাঁদার হিসাব নিজে দেখতে পারেন।',
+  accounts: 'মাসিক জমা-খরচের বিস্তারিত হিসাব, কে পেমেন্ট দিয়েছে আর কে দেয়নি তার তালিকা এবং বর্তমান তহবিল দেখতে সদস্য এলাকায় লগইন করুন।',
   committee: 'কমিটির সদস্যদের তথ্য এখানে যোগ করা যাবে। প্রতিষ্ঠাতাবৃন্দের পরিচিতি শুধু অনুমোদিত সদস্যরা সদস্য এলাকায় দেখতে পান।',
   gallery: 'সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।',
-  creditName: 'আলামিন হোসেন বিদ্যুৎ',
-  estDate: '',
-  facebook: '',
-  youtube: '',
-  whatsapp: ''
+  creditName: 'আলামিন হোসেন বিদ্যুৎ', estDate: '', facebook: '', youtube: '', whatsapp: ''
 };
 let siteCfg = {...DEFAULT_CFG};
 
@@ -255,36 +226,17 @@ function applySiteCfg(cfg) {
   siteCfg = {...DEFAULT_CFG, ...(cfg || {})};
   const setText = (id, val) => { const el = $(id); if (el) el.textContent = val; };
   const setHtml = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
-  setText('cfgLocation', siteCfg.location);
-  setText('cfgPhone', siteCfg.phone);
-  setText('cfgEmail', siteCfg.email);
-  setHtml('cfgTitle', esc(siteCfg.title).replace(/\n/g, '<br>'));
-  setText('cfgSlogan', siteCfg.slogan);
-  setText('cfgAbout', siteCfg.about);
-  setHtml('s1Title', esc(siteCfg.s1Title).replace(/\n/g, '<br>'));
-  setText('s1Pill', siteCfg.s1Pill);
-  setText('s1Quote', siteCfg.s1Quote);
-  setHtml('s2Title', esc(siteCfg.s2Title).replace(/\n/g, '<br>'));
-  setText('s2Quote', siteCfg.s2Quote);
-  setHtml('s3Title', esc(siteCfg.s3Title).replace(/\n/g, '<br>'));
-  setText('s3Quote', siteCfg.s3Quote);
-  setText('s4Title', siteCfg.s4Title);
-  setText('s4Quote', siteCfg.s4Quote);
-  setText('cfgActTitle', siteCfg.actTitle);
-  setText('cfgActText', siteCfg.actText);
-  setText('cfgActDate', siteCfg.actDate);
-  setText('cfgEvDay', siteCfg.evDay);
-  setHtml('cfgEvMonth', esc(siteCfg.evMonth).replace(/\n/g, '<br>'));
-  setText('cfgEvTitle', siteCfg.evTitle);
-  setText('cfgEvPlace', siteCfg.evPlace);
-  setText('cfgEvTime', siteCfg.evTime);
-  setText('cfgStat1', siteCfg.stat1);
-  setText('cfgStat2', siteCfg.stat2);
-  setText('cfgStat3', siteCfg.stat3);
-  setText('cfgNews', siteCfg.news);
-  setText('cfgAccounts', siteCfg.accounts);
-  setText('cfgCommittee', siteCfg.committee);
-  setText('cfgGallery', siteCfg.gallery);
+  setText('cfgLocation', siteCfg.location); setText('cfgPhone', siteCfg.phone); setText('cfgEmail', siteCfg.email);
+  setHtml('cfgTitle', esc(siteCfg.title).replace(/\n/g, '<br>')); setText('cfgSlogan', siteCfg.slogan); setText('cfgAbout', siteCfg.about);
+  setHtml('s1Title', esc(siteCfg.s1Title).replace(/\n/g, '<br>')); setText('s1Pill', siteCfg.s1Pill); setText('s1Quote', siteCfg.s1Quote);
+  setHtml('s2Title', esc(siteCfg.s2Title).replace(/\n/g, '<br>')); setText('s2Quote', siteCfg.s2Quote);
+  setHtml('s3Title', esc(siteCfg.s3Title).replace(/\n/g, '<br>')); setText('s3Quote', siteCfg.s3Quote);
+  setText('s4Title', siteCfg.s4Title); setText('s4Quote', siteCfg.s4Quote);
+  setText('cfgActTitle', siteCfg.actTitle); setText('cfgActText', siteCfg.actText); setText('cfgActDate', siteCfg.actDate);
+  setText('cfgEvDay', siteCfg.evDay); setHtml('cfgEvMonth', esc(siteCfg.evMonth).replace(/\n/g, '<br>'));
+  setText('cfgEvTitle', siteCfg.evTitle); setText('cfgEvPlace', siteCfg.evPlace); setText('cfgEvTime', siteCfg.evTime);
+  setText('cfgStat1', siteCfg.stat1); setText('cfgStat2', siteCfg.stat2); setText('cfgStat3', siteCfg.stat3);
+  setText('cfgNews', siteCfg.news); setText('cfgAccounts', siteCfg.accounts); setText('cfgCommittee', siteCfg.committee); setText('cfgGallery', siteCfg.gallery);
   setText('cfgFooterTitle', siteCfg.title.replace(/\n/g, ' '));
   setHtml('cfgFooterLine', `📍 ${esc(siteCfg.location)} &nbsp; 📞 ${esc(siteCfg.phone)} &nbsp; ✉️ ${esc(siteCfg.email)}`);
   setText('cfgCreditName', siteCfg.creditName);
@@ -295,41 +247,19 @@ function applySiteCfg(cfg) {
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false; } else { a.hidden = true; }
   });
   setText('cfgFooterCopy', (siteCfg.estDate ? 'স্থাপিত: ' + siteCfg.estDate + ' • ' : '') + '© সর্বস্বত্ব সংরক্ষিত');
-  if (siteCfg.logo) {
-    const logoEl = $('cfgLogo');
-    if (logoEl) logoEl.src = siteCfg.logo;
-    document.querySelectorAll('.cfgLogoImg').forEach(im => { im.src = siteCfg.logo; });
-  }
-  const actEl = $('cfgActPhoto');
-  if (siteCfg.actPhoto && actEl) actEl.src = siteCfg.actPhoto;
+  if (siteCfg.logo) { const logoEl = $('cfgLogo'); if (logoEl) logoEl.src = siteCfg.logo; document.querySelectorAll('.cfgLogoImg').forEach(im => { im.src = siteCfg.logo; }); }
+  const actEl = $('cfgActPhoto'); if (siteCfg.actPhoto && actEl) actEl.src = siteCfg.actPhoto;
   const heroEl = document.querySelector('.hero');
-  if (heroEl) {
-    if (siteCfg.coverPhoto) {
-      heroEl.style.backgroundImage = `url(${siteCfg.coverPhoto})`;
-      heroEl.classList.add('has-cover');
-    } else {
-      heroEl.style.backgroundImage = '';
-      heroEl.classList.remove('has-cover');
-    }
-  }
+  if (heroEl) { if (siteCfg.coverPhoto) { heroEl.style.backgroundImage = `url(${siteCfg.coverPhoto})`; heroEl.classList.add('has-cover'); } else { heroEl.style.backgroundImage = ''; heroEl.classList.remove('has-cover'); } }
 }
 
 async function loadSiteCfg() {
-  try {
-    const saved = localStorage.getItem('snc_site_cfg');
-    if (saved) applySiteCfg(JSON.parse(saved));
-  } catch (_) {}
+  try { const saved = localStorage.getItem('snc_site_cfg'); if (saved) applySiteCfg(JSON.parse(saved)); } catch (_) {}
   if (!READY) return;
   try {
     const s = await getDoc(doc(db, 'siteConfig', 'home'));
-    if (s.exists()) {
-      applySiteCfg(s.data());
-      try { localStorage.setItem('snc_site_cfg', JSON.stringify(siteCfg)); } catch (_) {}
-    }
-    const [nSnap, gSnap] = await Promise.all([
-      getDocs(collection(db, 'notices')).catch(() => null),
-      getDocs(collection(db, 'gallery')).catch(() => null)
-    ]);
+    if (s.exists()) { applySiteCfg(s.data()); try { localStorage.setItem('snc_site_cfg', JSON.stringify(siteCfg)); } catch (_) {} }
+    const [nSnap, gSnap] = await Promise.all([getDocs(collection(db, 'notices')).catch(() => null), getDocs(collection(db, 'gallery')).catch(() => null)]);
     if (nSnap && !nSnap.empty) {
       const items = nSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       $('cfgNews').innerHTML = items.map(x => `<div class="notice-item"><b>${esc(x.title || 'নোটিশ')}</b><div class="muted">${esc(x.date || '')}</div><p style="margin:4px 0 0">${esc(x.body || '')}</p></div>`).join('');
@@ -343,18 +273,13 @@ async function loadSiteCfg() {
 loadSiteCfg();
 
 let cu = null, me = null, members = null, authOpen = false, authMode = 'login', signingUp = false;
-let portalOpen = false;
-let adminMode = false;
-let tab = localStorage.getItem('snc_tab') || 'profile';
+let portalOpen = false, adminMode = false;
+let tab = localStorage.getItem('snc_tab') || 'payments';
+let paymentMonthFilter = new Date().toISOString().slice(0, 7);
 const setTab = k => { tab = k; try { localStorage.setItem('snc_tab', k); } catch (_) {} };
 const SECTORS = [['ledger','📒 হিসাব-নিকাশ'],['members','👥 সদস্য ও আইডি'],['founders','🏛️ প্রতিষ্ঠাতা'],['notices','📢 নোটিশ'],['gallery','🖼️ গ্যালারি'],['site','🎨 কভার, লোগো ও সাইট']];
 const isSup = () => me?.role === 'superadmin';
-const canSector = sec => {
-  if (isSup()) return true;
-  if (me?.role !== 'admin') return false;
-  const list = Array.isArray(me?.adminSectors) ? me.adminSectors : [];
-  return list.includes(sec);
-};
+const canSector = sec => isSup() || (me?.role === 'admin' && (Array.isArray(me?.adminSectors) ? me.adminSectors.includes(sec) : true));
 const isAdmin = () => isSup() || (me?.role === 'admin' && (Array.isArray(me?.adminSectors) ? me.adminSectors.length > 0 : true));
 
 function resizeImage(file, size = 240) {
@@ -362,12 +287,10 @@ function resizeImage(file, size = 240) {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       const s = Math.min(img.width, img.height), c = document.createElement('canvas');
-      c.width = c.height = size;
-      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      c.width = c.height = size; c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
       URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
     };
-    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।'));
-    img.src = url;
+    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।')); img.src = url;
   });
 }
 function resizeBanner(file, maxW = 1200) {
@@ -375,14 +298,10 @@ function resizeBanner(file, maxW = 1200) {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       const scale = Math.min(1, maxW / (img.width || maxW));
-      const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(img.width * scale));
-      c.height = Math.max(1, Math.round(img.height * scale));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
     };
-    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।'));
-    img.src = url;
+    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।')); img.src = url;
   });
 }
 const avatar = (p, px = 40) => p ? `<img class="ph" style="width:${px}px;height:${px}px" src="${esc(p)}" alt="">` : `<span class="ph" style="width:${px}px;height:${px}px">👤</span>`;
@@ -392,82 +311,35 @@ function updateHeader() {
   $('topAuth').textContent = cu ? (portalOpen ? 'সদস্য এলাকা বন্ধ করুন' : 'সদস্য এলাকা') : 'সদস্য লগইন';
   const admBtn = $('topAdminBtn');
   if (admBtn) {
-    if (cu && isAdmin()) {
-      admBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ' : '🛠️ অ্যাডমিন প্যানেল';
-      admBtn.hidden = false;
-    } else if (cu) {
-      admBtn.hidden = true;
-    } else {
-      admBtn.textContent = '🛡️ অ্যাডমিন লগইন';
-      admBtn.hidden = false;
-    }
+    if (cu && isAdmin()) { admBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ' : '🛠️ অ্যাডমিন প্যানেল'; admBtn.hidden = false; }
+    else if (cu) { admBtn.hidden = true; }
+    else { admBtn.textContent = '🛡️ অ্যাডমিন লগইন'; admBtn.hidden = false; }
   }
   const floatBtn = $('adminFloatBtn');
   if (floatBtn) {
-    if (cu && isAdmin()) {
-      floatBtn.hidden = false;
-      floatBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ (প্যানেল বন্ধ)' : '🛠️ অ্যাডমিন প্যানেল';
-    } else {
-      floatBtn.hidden = true;
-    }
+    if (cu && isAdmin()) { floatBtn.hidden = false; floatBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ (প্যানেল বন্ধ)' : '🛠️ অ্যাডমিন প্যানেল'; }
+    else { floatBtn.hidden = true; }
   }
 }
 
 if ($('adminFloatBtn')) {
   $('adminFloatBtn').addEventListener('click', async () => {
     if (!cu || !isAdmin()) return;
-    if (portalOpen && adminMode) {
-      portalOpen = false;
-      adminMode = false;
-      updateHeader();
-      await renderPortal();
-      window.scrollTo({top: 0, behavior: 'smooth'});
-    } else {
-      portalOpen = true;
-      adminMode = true;
-      updateHeader();
-      await renderPortal();
-      $('portal').scrollIntoView();
-    }
+    if (portalOpen && adminMode) { portalOpen = false; adminMode = false; updateHeader(); await renderPortal(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+    else { portalOpen = true; adminMode = true; updateHeader(); await renderPortal(); $('portal').scrollIntoView(); }
   });
 }
 
 document.querySelectorAll('.loginTrigger').forEach(b => b.addEventListener('click', async () => {
   if (!READY) return alert('Firebase সেটআপ এখনো বাকি আছে।');
   const mode = b.dataset.mode || 'login';
-  if (!cu) {
-    authOpen = true;
-    authMode = mode;
-    portalOpen = false;
-    await renderPortal();
-    $('portal').scrollIntoView();
-    return;
-  }
+  if (!cu) { authOpen = true; authMode = mode; portalOpen = false; await renderPortal(); $('portal').scrollIntoView(); return; }
   if (b.id === 'topAdminBtn' && isAdmin()) {
-    if (portalOpen && adminMode) {
-      portalOpen = false;
-      adminMode = false;
-    } else {
-      portalOpen = true;
-      adminMode = true;
-    }
-    updateHeader();
-    await renderPortal();
-    if (portalOpen) $('portal').scrollIntoView();
-    return;
+    if (portalOpen && adminMode) { portalOpen = false; adminMode = false; } else { portalOpen = true; adminMode = true; }
+    updateHeader(); await renderPortal(); if (portalOpen) $('portal').scrollIntoView(); return;
   }
-  if (b.id === 'topAuth') {
-    portalOpen = !portalOpen;
-    if (!portalOpen) adminMode = false;
-    updateHeader();
-    await renderPortal();
-    if (portalOpen) $('portal').scrollIntoView();
-    return;
-  }
-  portalOpen = true;
-  updateHeader();
-  await renderPortal();
-  $('portal').scrollIntoView();
+  if (b.id === 'topAuth') { portalOpen = !portalOpen; if (!portalOpen) adminMode = false; updateHeader(); await renderPortal(); if (portalOpen) $('portal').scrollIntoView(); return; }
+  portalOpen = true; updateHeader(); await renderPortal(); $('portal').scrollIntoView();
 }));
 
 if (READY) onAuthStateChanged(auth, async u => {
@@ -476,20 +348,9 @@ if (READY) onAuthStateChanged(auth, async u => {
   if (u) {
     try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); }
     authOpen = false;
-    // সুপার অ্যাডমিন/অ্যাডমিন ঢুকলে ডিফল্টভাবে সাধারণ ভিউ দেখাবে, বাটনে চাপলেই অ্যাডমিন প্যানেল খুলবে
-    if (isAdmin()) {
-      portalOpen = false;
-      adminMode = false;
-    } else {
-      portalOpen = true;
-      adminMode = false;
-    }
-  } else {
-    portalOpen = false;
-    adminMode = false;
-  }
-  updateHeader();
-  await renderPortal();
+    if (isAdmin()) { portalOpen = false; adminMode = false; } else { portalOpen = true; adminMode = false; }
+  } else { portalOpen = false; adminMode = false; }
+  updateHeader(); await renderPortal();
   if (u && portalOpen) $('portal').scrollIntoView();
 });
 
@@ -505,15 +366,12 @@ function formHTML(v, kind, btn) {
   const cred = kind === 'register'
     ? `<div><label>সদস্য আইডি * (অ্যাডমিনের দেওয়া)</label><input type="text" name="memberId" required placeholder="যেমন: SNC-002" style="text-transform:uppercase"></div>
        <div><label>ই-মেইল *</label><input type="email" name="email" required autocomplete="email"></div>
-       <div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>`
-    : '';
+       <div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>` : '';
   return `<form data-form="${kind}" class="fg">${FIELDS.map(([k, l, r]) => field(k, l, v[k], r)).join('')}${cred}${photoField(v.photo)}<div class="full"><button type="submit">${btn}</button></div></form>`;
 }
 function readForm(f) {
-  const o = {};
-  for (const [k, v] of new FormData(f).entries()) { if (v instanceof File) continue; o[k] = k === 'password' ? String(v) : String(v).trim(); }
-  o._file = f.querySelector('input[type=file]')?.files[0] || null;
-  return o;
+  const o = {}; for (const [k, v] of new FormData(f).entries()) { if (v instanceof File) continue; o[k] = k === 'password' ? String(v) : String(v).trim(); }
+  o._file = f.querySelector('input[type=file]')?.files[0] || null; return o;
 }
 const profileOf = d => Object.fromEntries(FIELDS.map(([k]) => [k, d[k] || '']));
 
@@ -521,7 +379,7 @@ function authHTML() {
   const tabs = `<div class="tabs"><button type="button" class="${authMode === 'login' ? 'on' : ''}" data-act="authMode" data-v="login">🔑 লগইন</button><button type="button" class="${authMode === 'signup' ? 'on' : ''}" data-act="authMode" data-v="signup">📝 নতুন সদস্য আবেদন</button><button type="button" class="${authMode === 'admin' ? 'on' : ''}" data-act="authMode" data-v="admin">🛡️ অ্যাডমিন লগইন</button></div>`;
   const body = authMode !== 'signup'
     ? `<form data-form="login" class="fg"><div><label>ই-মেইল</label><input type="email" name="email" id="loginEmail" required autocomplete="email"></div><div><label>পাসওয়ার্ড</label><input type="password" name="password" required autocomplete="current-password"></div><div class="full"><button type="submit">লগইন করুন</button> <button type="button" class="sm" style="background:#456" data-act="reset">পাসওয়ার্ড ভুলে গেছেন?</button></div></form>`
-    : `<p class="muted">অ্যাডমিনের দেওয়া <b>সদস্য আইডি</b> (যেমন: SNC-002), নিজের ই-মেইল ও পাসওয়ার্ড দিয়ে আবেদন করুন। একবার এই আইডি দিয়ে অ্যাকাউন্ট খুললে আইডিটি লক হয়ে যাবে।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
+    : `<p class="muted">অ্যাডমিনের দেওয়া <b>সদস্য আইডি</b> (যেমন: SNC-002), নিজের ই-মেইল ও পাসওয়ার্ড দিয়ে আবেদন করুন।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
   const shown = authMode === 'admin' ? '<p class="muted">শুধু অ্যাডমিন ও সুপার অ্যাডমিনের জন্য।</p>' + body.replace('data-form="login"', 'data-form="adminlogin"').replace('লগইন করুন', 'অ্যাডমিন হিসেবে লগইন') : body;
   return `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="closeAuth">✖ বন্ধ করুন</button></p><h2>${authMode === 'admin' ? 'অ্যাডমিন প্রবেশ' : 'সদস্য প্রবেশ'}</h2>${tabs}${shown}`;
 }
@@ -532,37 +390,25 @@ async function renderPortal() {
   if (!cu) { box.innerHTML = authOpen ? authHTML() : ''; return; }
   if (!portalOpen) { box.innerHTML = ''; return; }
   const bar = `<div class="admin-switch-bar">
-    <div>
-      ${isAdmin() ? `<button type="button" class="sm" style="background:${adminMode ? '#1565c0' : '#0a6a27'}" data-act="toggleAdminMode">${adminMode ? '👁️ সদস্য ভিউতে ফিরুন (এডিট বন্ধ)' : '🛠️ এডিট / অ্যাডমিন মোড চালু করুন'}</button>` : '<span class="muted">সদস্য এলাকা</span>'}
-    </div>
-    <div>
-      <button type="button" class="sm" style="background:#456" data-act="closePortal">✖ বন্ধ করুন</button>
-      <button type="button" class="sm danger" data-act="logout">লগআউট</button>
-    </div>
+    <div>${isAdmin() ? `<button type="button" class="sm" style="background:${adminMode ? '#1565c0' : '#0a6a27'}" data-act="toggleAdminMode">${adminMode ? '👁️ সদস্য ভিউতে ফিরুন (এডিট বন্ধ)' : '🛠️ এডিট / অ্যাডমিন মোড চালু করুন'}</button>` : '<span class="muted">সদস্য এলাকা</span>'}</div>
+    <div><button type="button" class="sm" style="background:#456" data-act="closePortal">✖ বন্ধ করুন</button><button type="button" class="sm danger" data-act="logout">লগআউট</button></div>
   </div>`;
-  if (!me) { box.innerHTML = bar + `<h2>প্রোফাইল সম্পূর্ণ করুন</h2><p class="muted">লগইন: ${esc(cu.email)} • UID: <code>${esc(cu.uid)}</code></p>` + formHTML({}, 'complete', 'আবেদন জমা দিন'); return; }
-  if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। আপনার <b>${esc(me.memberId || '')}</b> আইডিটি লক করা হয়েছে। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে।</p>`; return; }
-  if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।</p>`; return; }
+  if (!me) { box.innerHTML = bar + `<h2>প্রোফাইল সম্পূর্ণ করুন</h2>` + formHTML({}, 'complete', 'আবেদন জমা দিন'); return; }
+  if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। অ্যাডমিন অনুমোদন দিলে সদস্য এলাকা চালু হবে।</p>`; return; }
+  if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2>`; return; }
 
-  const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা'], ['admins', '🛡️ অ্যাডমিন লিস্ট']];
+  const T = [['payments', '📊 পেমেন্ট স্ট্যাটাস'], ['mine', '💰 আমার চাঁদা'], ['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['admins', '🛡️ অ্যাডমিন লিস্ট']];
   if (adminMode) {
-    if (canSector('ledger')) {
-      T.push(['chandaReq', '📥 চাঁদার অনুরোধ']);
-      T.push(['ledger', '📒 হিসাব-নিকাশ']);
-    }
+    if (canSector('ledger')) { T.push(['chandaReq', '📥 চাঁদার অনুরোধ']); T.push(['ledger', '📒 হিসাব-নিকাশ (সম্পাদনা)']); }
     if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
     if (canSector('notices')) T.push(['notices', '📢 নোটিশ ম্যানেজার']);
     if (canSector('gallery')) T.push(['gallery', '🖼️ গ্যালারি ম্যানেজার']);
     if (canSector('site')) T.push(['site', '⚙️ কভার, লোগো ও সাইট']);
   }
-  if (!T.some(t => t[0] === tab)) setTab('profile');
+  if (!T.some(t => t[0] === tab)) setTab('payments');
 
-  const roleHint = !isAdmin()
-    ? `<div class="warnbox"><b>নোট:</b> আপনার অ্যাকাউন্টের বর্তমান ভূমিকা <b>${esc(ROLE[me.role] || me.role || 'সদস্য')}</b> (UID: <code>${esc(cu.uid)}</code>)। সদস্য লিস্ট, আইডি তৈরি ও সম্পূর্ণ সাইট কন্ট্রোল দেখতে Firestore-এ <code>users/${esc(cu.uid)}</code> ডকুমেন্টে <code>role: "superadmin"</code> ও <code>status: "approved"</code> থাকতে হবে।</div>`
-    : '';
-
-  box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span> ${adminMode ? '<span class="tag" style="background:#ffe27a;color:#4a3500">এডিট মোড চালু</span>' : ''}</h2>${roleHint}<div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
-  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, admins: adminsTab, chandaReq: chandaReqTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
+  box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span> ${adminMode ? '<span class="tag" style="background:#ffe27a;color:#4a3500">এডিট মোড চালু</span>' : ''}</h2><div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
+  try { await ({payments: paymentsTab, profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, admins: adminsTab, chandaReq: chandaReqTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
   catch (e) { console.error(e); $('tabBody').innerHTML = `<p class="exp">তথ্য আনা যায়নি: ${esc(errMsg(e))}</p>`; }
 }
 
@@ -574,117 +420,123 @@ async function loadMembers() {
   return members;
 }
 
-async function profileTab() {
-  const idInput = (isSup() && adminMode)
-    ? `<div style="margin:8px 0;max-width:260px"><label><b>সদস্য আইডি (সুপার অ্যাডমিন এডিট করতে পারবেন)</b></label><input id="myMemberId" value="${esc(me.memberId || 'SNC-001')}" placeholder="SNC-001"></div>`
-    : `<p><b>সদস্য আইডি:</b> ${esc(me.memberId || '—')}</p>`;
-  $('tabBody').innerHTML = `<p><b>ই-মেইল:</b> ${esc(me.email)} &nbsp; <b>UID:</b> <code>${esc(cu.uid)}</code></p>${idInput}<h3>বায়োডাটা ও ছবি সম্পাদনা</h3>` + formHTML(me, 'edit', 'সংরক্ষণ করুন');
-}
+async function paymentsTab() {
+  const [ms, lSnap] = await Promise.all([loadMembers(), getDocs(collection(db, 'ledger')).catch(() => null)]);
+  if (!lSnap) {
+    $('tabBody').innerHTML = `<div class="warnbox"><b>Firestore Rules নোট:</b> সব সদস্যের পেমেন্ট স্ট্যাটাস ও খরচ তালিকা দেখতে <code>ledger</code> কালেকশনে অনুমোদিত সদস্যদের <code>read</code> অনুমতি থাকতে হবে।</div>`;
+    return;
+  }
+  const L = lSnap.docs.map(d => ({id: d.id, ...d.data()}));
+  const months = [...new Set([paymentMonthFilter, ...L.map(x => x.month).filter(Boolean)])].sort().reverse();
+  const selMonth = months.includes(paymentMonthFilter) ? paymentMonthFilter : (months[0] || new Date().toISOString().slice(0, 7));
+  paymentMonthFilter = selMonth;
 
-async function siteTab() {
-  if (!canSector('site')) return $('tabBody').innerHTML = '<p class="exp">আপনার এই সেক্টরে (কভার, লোগো ও সাইট) কাজের অনুমতি নেই।</p>';
-  const c = siteCfg;
+  let tin = 0, tout = 0;
+  L.forEach(x => { if (x.type === 'in') tin += Number(x.amount || 0); else tout += Number(x.amount || 0); });
+  const balance = tin - tout;
+
+  const monthChanda = L.filter(x => x.type === 'in' && x.category === 'chanda' && x.month === selMonth);
+  const paidMap = {};
+  monthChanda.forEach(x => {
+    const key = x.memberUid || x.memberName || '';
+    if (!paidMap[key]) paidMap[key] = {amount: 0, date: x.date || '', note: x.note || ''};
+    paidMap[key].amount += Number(x.amount || 0);
+    if (x.date && x.date > paidMap[key].date) paidMap[key].date = x.date;
+  });
+
+  const rows = ms.map(m => {
+    const rec = paidMap[m.uid] || paidMap[m.name] || null;
+    const paid = !!rec && rec.amount > 0;
+    return {m, paid, amount: rec ? rec.amount : 0, date: rec ? rec.date : '—', note: rec ? rec.note : ''};
+  });
+  const paidCount = rows.filter(r => r.paid).length;
+  const unpaidCount = rows.length - paidCount;
+
+  const expenses = L.filter(x => x.type === 'out').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
   $('tabBody').innerHTML = `
-    <h3>সম্পূর্ণ হোমপেজ, লোগো, লেখা ও ছবি কন্ট্রোল</h3>
-    <p class="muted">এখানে যা বদলাবেন তা Firestore (<code>siteConfig/home</code>)-এ সেভ হবে এবং সাথে সাথে পুরো ওয়েবসাইটে দেখা যাবে।</p>
-    <form data-form="siteCfg" class="fg">
-      <div><label>সংগঠনের নাম (নতুন লাইনে \\n দিন)</label><textarea name="title" rows="2">${esc(c.title)}</textarea></div>
-      <div><label>স্লোগান</label><input name="slogan" value="${esc(c.slogan)}"></div>
-      <div><label>অবস্থান</label><input name="location" value="${esc(c.location)}"></div>
-      <div><label>ফোন</label><input name="phone" value="${esc(c.phone)}"></div>
-      <div><label>ই-মেইল</label><input name="email" value="${esc(c.email)}"></div>
-      <div><label>ক্রেডিট নাম (ফুটার)</label><input name="creditName" value="${esc(c.creditName)}"></div>
-      <div><label>স্থাপিত তারিখ / সাল (ফুটার)</label><input name="estDate" value="${esc(c.estDate)}" placeholder="যেমন: ১৫ মার্চ ২০২০"></div>
-      <div class="full"><label>ফেসবুক পেজের লিংক</label><input name="facebook" type="url" value="${esc(c.facebook)}" placeholder="https://www.facebook.com/..."></div>
-      <div class="full"><label>ইউটিউব চ্যানেলের লিংক</label><input name="youtube" type="url" value="${esc(c.youtube)}" placeholder="https://www.youtube.com/..."></div>
-      <div class="full"><label>হোয়াটসঅ্যাপ নম্বর (বা লিংক)</label><input name="whatsapp" value="${esc(c.whatsapp)}" placeholder="যেমন: 8801712345678"></div>
-      <div class="full"><label>আমাদের সম্পর্কে লেখা</label><textarea name="about" rows="3">${esc(c.about)}</textarea></div>
-      <div><label>স্লাইড ১ শিরোনাম</label><input name="s1Title" value="${esc(c.s1Title.replace(/\n/g, ' '))}"></div>
-      <div><label>স্লাইড ১ উক্তি</label><input name="s1Quote" value="${esc(c.s1Quote)}"></div>
-      <div><label>স্লাইড ২ শিরোনাম</label><input name="s2Title" value="${esc(c.s2Title.replace(/\n/g, ' '))}"></div>
-      <div><label>স্লাইড ২ উক্তি</label><input name="s2Quote" value="${esc(c.s2Quote)}"></div>
-      <div><label>স্লাইড ৩ শিরোনাম</label><input name="s3Title" value="${esc(c.s3Title.replace(/\n/g, ' '))}"></div>
-      <div><label>স্লাইড ৩ উক্তি</label><input name="s3Quote" value="${esc(c.s3Quote)}"></div>
-      <div><label>স্লাইড ৪ শিরোনাম</label><input name="s4Title" value="${esc(c.s4Title)}"></div>
-      <div><label>স্লাইড ৪ উক্তি</label><input name="s4Quote" value="${esc(c.s4Quote)}"></div>
-      <div><label>সাম্প্রতিক কার্যক্রম শিরোনাম</label><input name="actTitle" value="${esc(c.actTitle)}"></div>
-      <div><label>কার্যক্রমের তারিখ</label><input name="actDate" value="${esc(c.actDate)}"></div>
-      <div class="full"><label>কার্যক্রমের বিবরণ</label><textarea name="actText" rows="2">${esc(c.actText)}</textarea></div>
-      <div><label>আসন্ন অনুষ্ঠান দিন</label><input name="evDay" value="${esc(c.evDay)}"></div>
-      <div><label>মাস ও সাল</label><input name="evMonth" value="${esc(c.evMonth.replace(/\n/g, ' '))}"></div>
-      <div><label>অনুষ্ঠানের নাম</label><input name="evTitle" value="${esc(c.evTitle)}"></div>
-      <div><label>স্থান ও সময়</label><input name="evPlace" value="${esc(c.evPlace)}"><input name="evTime" value="${esc(c.evTime)}"></div>
-      <div><label>পরিসংখ্যান ১ (সদস্য)</label><input name="stat1" value="${esc(c.stat1)}"></div>
-      <div><label>পরিসংখ্যান ২ (স্বেচ্ছাসেবক)</label><input name="stat2" value="${esc(c.stat2)}"></div>
-      <div><label>পরিসংখ্যান ৩ (কার্যক্রম)</label><input name="stat3" value="${esc(c.stat3)}"></div>
-      <div class="full"><label>নোটিশ কার্ড লেখা</label><textarea name="news" rows="2">${esc(c.news)}</textarea></div>
-      <div class="full"><label>হিসাব-নিকাশ কার্ড লেখা</label><textarea name="accounts" rows="2">${esc(c.accounts)}</textarea></div>
-      <div class="full"><label>কমিটি কার্ড লেখা</label><textarea name="committee" rows="2">${esc(c.committee)}</textarea></div>
-      <div class="full"><label>গ্যালারি কার্ড লেখা</label><textarea name="gallery" rows="2">${esc(c.gallery)}</textarea></div>
-      <div><label>নতুন লোগো ছবি (ঐচ্ছিক)</label><input type="file" name="logoFile" accept="image/*"></div>
-      <div><label>নতুন কভার ফটো / হিরো ব্যাকগ্রাউন্ড (ঐচ্ছিক)</label><input type="file" name="coverFile" accept="image/*"></div>
-      <div><label>নতুন কার্যক্রমের ছবি (ঐচ্ছিক)</label><input type="file" name="actFile" accept="image/*"></div>
-      <div class="full"><button type="submit">সব পরিবর্তন সংরক্ষণ করুন</button></div>
-    </form>
+    <div class="stats">
+      <div>মোট জমা (+)<b class="inc">${taka(tin)}</b></div>
+      <div>মোট খরচ (-)<b class="exp">${taka(tout)}</b></div>
+      <div>বর্তমান ব্যালেন্স<b class="${balance >= 0 ? 'inc' : 'exp'}">${taka(balance)}</b></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+      <label style="margin:0;font-weight:700">মাস নির্বাচন করুন:</label>
+      <select id="payMonthSel" style="width:auto;margin:0">
+        ${months.map(m => `<option value="${esc(m)}" ${m === selMonth ? 'selected' : ''}>${monthLabel(m)}</option>`).join('')}
+      </select>
+      <span class="paid-badge">দিয়েছে: ${bn(paidCount)} জন</span>
+      <span class="unpaid-badge">দেয়নি / বকেয়া: ${bn(unpaidCount)} জন</span>
+    </div>
+    <h3>সদস্যদের পেমেন্ট স্ট্যাটাস লিস্ট (${monthLabel(selMonth)})</h3>
+    <div class="scroll" style="margin-bottom:18px"><table>
+      <tr><th>আইডি</th><th>সদস্যের নাম</th><th>অবস্থা</th><th>জমা পরিমাণ</th><th>তারিখ</th></tr>
+      ${rows.map(r => `<tr>
+        <td><b>${esc(r.m.memberId || '—')}</b></td>
+        <td>${esc(r.m.name || '—')}</td>
+        <td>${r.paid ? '<span class="paid-badge">✅ দিয়েছে</span>' : '<span class="unpaid-badge">❌ দেয়নি</span>'}</td>
+        <td class="${r.paid ? 'inc' : 'muted'}">${r.paid ? taka(r.amount) : '—'}</td>
+        <td>${esc(r.date)}</td>
+      </tr>`).join('') || '<tr><td colspan="5">কোনো সদস্য নেই।</td></tr>'}
+    </table></div>
+    <h3>খরচের বিবরণ লিস্ট (মোট খরচ: ${taka(tout)})</h3>
+    <div class="scroll"><table>
+      <tr><th>তারিখ</th><th>খরচের বিবরণ</th><th>পরিমাণ (-)</th></tr>
+      ${expenses.map(x => `<tr><td>${esc(x.date || '')}</td><td>${esc(x.note || 'খরচ')}</td><td class="exp">- ${taka(x.amount)}</td></tr>`).join('') || '<tr><td colspan="3">কোনো খরচের বিবরণ নেই।</td></tr>'}
+    </table></div>
   `;
+  $('payMonthSel').addEventListener('change', async e => { paymentMonthFilter = e.target.value; await paymentsTab(); });
 }
 
-async function noticesTab() {
-  if (!canSector('notices')) return $('tabBody').innerHTML = '<p class="exp">নোটিশ ম্যানেজ করার অনুমতি নেই।</p>';
-  const s = await getDocs(collection(db, 'notices'));
-  const N = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+async function ledgerTab() {
+  const [s, ms] = await Promise.all([getDocs(collection(db, 'ledger')), loadMembers()]);
+  const L = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  window._L = L;
+  const by = {}; let tin = 0, tout = 0;
+  L.forEach(x => {
+    const m = x.month || (x.date || '').slice(0, 7) || 'unknown';
+    by[m] ??= {i: 0, o: 0};
+    const amt = Number(x.amount || 0);
+    if (x.type === 'in') { by[m].i += amt; tin += amt; } else { by[m].o += amt; tout += amt; }
+  });
+  const balance = tin - tout;
   const today = new Date().toISOString().slice(0, 10);
+
   $('tabBody').innerHTML = `
-    <h3>নতুন নোটিশ প্রকাশ করুন</h3>
-    <form data-form="addNotice" class="fg">
-      <div><label>শিরোনাম *</label><input name="title" required placeholder="যেমন: জরুরি সাধারণ সভা"></div>
-      <div><label>তারিখ</label><input type="date" name="date" value="${today}"></div>
-      <div class="full"><label>বিস্তারিত *</label><textarea name="body" rows="3" required></textarea></div>
-      <div class="full"><button type="submit">নোটিশ প্রকাশ করুন</button></div>
+    <div class="stats">
+      <div>মোট জমা (+)<b class="inc">${taka(tin)}</b></div>
+      <div>মোট খরচ (-)<b class="exp">${taka(tout)}</b></div>
+      <div>বর্তমান ব্যালেন্স<b class="${balance >= 0 ? 'inc' : 'exp'}">${taka(balance)}</b></div>
+    </div>
+    <h3>নতুন জমা (+) / খরচ (-) এন্ট্রি</h3>
+    <form data-form="ledger" class="fg">
+      <div><label>তারিখ *</label><input type="date" name="date" required value="${today}"></div>
+      <div><label>ধরন *</label><select name="cat" id="catSel"><option value="chanda">সদস্যের চাঁদা (জমা +)</option><option value="donation">অনুদান (জমা +)</option><option value="other_in">অন্যান্য জমা (+)</option><option value="expense">খরচ (-)</option></select></div>
+      <div id="memWrap"><label>সদস্য *</label><select name="memberUid">${ms.map(m => `<option value="${esc(m.uid)}">${esc(m.name)} (${esc(m.memberId || '')})</option>`).join('')}</select></div>
+      <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required></div>
+      <div class="full"><label>বিবরণ (খরচ হলে কী খাতে খরচ হলো অবশ্যই লিখুন)</label><input name="note" id="ledgerNote" placeholder="যেমন: ডিসেম্বর মাসের চাঁদা / কম্বল ক্রয়"></div>
+      <div class="full"><button type="submit">হিসাবে যোগ করুন</button></div>
     </form>
-    <h3>প্রকাশিত নোটিশ (${bn(N.length)})</h3>
-    ${N.map(x => `<div class="notice-item"><b>${esc(x.title)}</b> <span class="muted">${esc(x.date || '')}</span><p style="margin:6px 0">${esc(x.body)}</p><button type="button" class="sm danger" data-act="delNotice" data-v="${x.id}">মুছুন</button></div>`).join('') || '<p class="muted">কোনো নোটিশ নেই।</p>'}
-  `;
+    <h3>মাসভিত্তিক জমা-খরচ ও ব্যালেন্স</h3>
+    <div class="scroll"><table><tr><th>মাস</th><th>জমা (+)</th><th>খরচ (-)</th><th>উদ্বৃত্ত</th></tr>${Object.keys(by).sort().reverse().map(k => `<tr><td>${monthLabel(k)}</td><td class="inc">+ ${taka(by[k].i)}</td><td class="exp">- ${taka(by[k].o)}</td><td>${taka(by[k].i - by[k].o)}</td></tr>`).join('') || '<tr><td colspan="4">কোনো এন্ট্রি নেই</td></tr>'}</table></div>
+    <h3>সব এন্ট্রি (সম্পাদনা / মুছুন)</h3>
+    <div class="scroll"><table><tr><th>তারিখ</th><th>ধরন</th><th>সদস্য</th><th>পরিমাণ</th><th>বিবরণ</th><th>অ্যাকশন</th></tr>${L.map(x => `<tr><td>${esc(x.date)}</td><td>${x.type === 'in' ? 'জমা (+)' : 'খরচ (-)'}</td><td>${esc(x.memberName || '—')}</td><td class="${x.type === 'in' ? 'inc' : 'exp'}">${x.type === 'in' ? '+' : '-'} ${taka(x.amount)}</td><td>${esc(x.note || '')}</td><td><button type="button" class="sm" style="background:#1565c0" data-act="editLedger" data-v="${esc(x.id)}">✏️ এডিট</button><button type="button" class="sm danger" data-act="delLedger" data-v="${esc(x.id)}">মুছুন</button></td></tr>`).join('')}</table></div>`;
+  const sync = () => {
+    const isExp = $('catSel').value === 'expense';
+    $('memWrap').hidden = $('catSel').value !== 'chanda';
+    $('ledgerNote').required = isExp;
+  };
+  $('catSel').addEventListener('change', sync); sync();
 }
 
-async function galleryTab() {
-  if (!canSector('gallery')) return $('tabBody').innerHTML = '<p class="exp">গ্যালারি ম্যানেজ করার অনুমতি নেই।</p>';
-  const s = await getDocs(collection(db, 'gallery'));
-  const G = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-  $('tabBody').innerHTML = `
-    <h3>গ্যালারিতে নতুন ছবি যোগ করুন</h3>
-    <form data-form="addGallery" class="fg">
-      <div class="full"><label>ক্যাপশন / বিবরণ</label><input name="caption" placeholder="যেমন: শীতবস্ত্র বিতরণ ২০২৬"></div>
-      <div class="full"><label>ছবি নির্বাচন করুন *</label><input type="file" name="photoFile" accept="image/*" required></div>
-      <div class="full"><button type="submit">গ্যালারিতে যোগ করুন</button></div>
-    </form>
-    <h3>গ্যালারির ছবি (${bn(G.length)})</h3>
-    <div class="gal-grid">${G.map(x => `<div class="gal-card">${x.photo ? `<img src="${esc(x.photo)}" alt="">` : ''}<div>${esc(x.caption || '')}</div><button type="button" class="sm danger" style="margin-top:6px" data-act="delGallery" data-v="${x.id}">মুছুন</button></div>`).join('') || '<p class="muted">কোনো ছবি নেই।</p>'}</div>
-  `;
-}
-
-async function foundersTab() {
-  const s = await getDocs(collection(db, 'founders'));
-  const F = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0));
-  window._F = F;
-  const showEdit = canSector('founders') && adminMode;
-  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<br><b>${esc(f.name)}</b><br><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${showEdit ? `<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap"><button type="button" class="sm" style="background:#1565c0" data-act="editFounder" data-v="${f.id}">✏️ সম্পাদনা</button><button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button></div>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
-    (showEdit ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
-}
-
-function openEditFounderModal(f) {
-  if (!f) return;
-  $('dlg').innerHTML = `<h3>প্রতিষ্ঠাতার তথ্য ও ছবি সম্পাদনা</h3>
-    <form data-form="editFounder" data-id="${esc(f.id)}" class="fg">
-      <div><label>নাম *</label><input name="name" required value="${esc(f.name || '')}"></div>
-      <div><label>পদবি</label><input name="title" value="${esc(f.title || '')}"></div>
-      <div><label>ক্রম নম্বর</label><input name="order" type="number" value="${esc(f.order ?? 1)}"></div>
-      <div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3">${esc(f.bio || '')}</textarea></div>
-      <div class="full">
-        <label>প্রোফাইল ছবি / লোগো (নতুন ছবি না দিলে আগের ছবিই থাকবে)</label>
-        ${f.photo ? `<div style="margin-bottom:6px">${avatar(f.photo, 70)}</div>` : ''}
-        <input type="file" name="photoFile" accept="image/*">
-      </div>
+function openEditLedgerModal(item) {
+  if (!item) return;
+  $('dlg').innerHTML = `<h3>হিসাব এন্ট্রি সম্পাদনা</h3>
+    <form data-form="editLedger" data-id="${esc(item.id)}" class="fg">
+      <div><label>তারিখ *</label><input type="date" name="date" required value="${esc(item.date || '')}"></div>
+      <div><label>ধরন *</label><select name="type"><option value="in" ${item.type === 'in' ? 'selected' : ''}>জমা (+)</option><option value="out" ${item.type === 'out' ? 'selected' : ''}>খরচ (-)</option></select></div>
+      <div class="full"><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required value="${esc(item.amount || 0)}"></div>
+      <div class="full"><label>বিবরণ *</label><input name="note" required value="${esc(item.note || '')}"></div>
       <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
         <button type="submit" class="sm">আপডেট সংরক্ষণ</button>
@@ -693,205 +545,73 @@ function openEditFounderModal(f) {
   $('dlg').showModal();
 }
 
+async function profileTab() {
+  const idInput = (isSup() && adminMode) ? `<div style="margin:8px 0;max-width:260px"><label><b>সদস্য আইডি</b></label><input id="myMemberId" value="${esc(me.memberId || 'SNC-001')}"></div>` : `<p><b>সদস্য আইডি:</b> ${esc(me.memberId || '—')}</p>`;
+  $('tabBody').innerHTML = `<p><b>ই-মেইল:</b> ${esc(me.email)}</p>${idInput}<h3>বায়োডাটা ও ছবি সম্পাদনা</h3>` + formHTML(me, 'edit', 'সংরক্ষণ করুন');
+}
+async function siteTab() {
+  if (!canSector('site')) return $('tabBody').innerHTML = '<p class="exp">অনুমতি নেই।</p>';
+  const c = siteCfg;
+  $('tabBody').innerHTML = `<h3>হোমপেজ, লোগো, লেখা ও ছবি কন্ট্রোল</h3><form data-form="siteCfg" class="fg">
+    <div><label>সংগঠনের নাম</label><textarea name="title" rows="2">${esc(c.title)}</textarea></div><div><label>স্লোগান</label><input name="slogan" value="${esc(c.slogan)}"></div>
+    <div><label>অবস্থান</label><input name="location" value="${esc(c.location)}"></div><div><label>ফোন</label><input name="phone" value="${esc(c.phone)}"></div>
+    <div><label>ই-মেইল</label><input name="email" value="${esc(c.email)}"></div><div><label>ক্রেডিট নাম</label><input name="creditName" value="${esc(c.creditName)}"></div>
+    <div class="full"><label>আমাদের সম্পর্কে</label><textarea name="about" rows="3">${esc(c.about)}</textarea></div>
+    <div><label>নতুন লোগো</label><input type="file" name="logoFile" accept="image/*"></div><div><label>নতুন কভার ফটো</label><input type="file" name="coverFile" accept="image/*"></div>
+    <div class="full"><button type="submit">সব পরিবর্তন সংরক্ষণ করুন</button></div></form>`;
+}
+async function noticesTab() {
+  if (!canSector('notices')) return $('tabBody').innerHTML = '<p class="exp">অনুমতি নেই।</p>';
+  const s = await getDocs(collection(db, 'notices'));
+  const N = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const today = new Date().toISOString().slice(0, 10);
+  $('tabBody').innerHTML = `<h3>নতুন নোটিশ</h3><form data-form="addNotice" class="fg"><div><label>শিরোনাম *</label><input name="title" required></div><div><label>তারিখ</label><input type="date" name="date" value="${today}"></div><div class="full"><label>বিস্তারিত *</label><textarea name="body" rows="3" required></textarea></div><div class="full"><button type="submit">প্রকাশ করুন</button></div></form>` + N.map(x => `<div class="notice-item"><b>${esc(x.title)}</b> <button type="button" class="sm danger" data-act="delNotice" data-v="${x.id}">মুছুন</button><p>${esc(x.body)}</p></div>`).join('');
+}
+async function galleryTab() {
+  if (!canSector('gallery')) return $('tabBody').innerHTML = '<p class="exp">অনুমতি নেই।</p>';
+  const s = await getDocs(collection(db, 'gallery'));
+  const G = s.docs.map(d => ({id: d.id, ...d.data()}));
+  $('tabBody').innerHTML = `<h3>গ্যালারিতে ছবি যোগ</h3><form data-form="addGallery" class="fg"><div class="full"><label>ক্যাপশন</label><input name="caption"></div><div class="full"><label>ছবি *</label><input type="file" name="photoFile" accept="image/*" required></div><div class="full"><button type="submit">যোগ করুন</button></div></form><div class="gal-grid">${G.map(x => `<div class="gal-card">${x.photo ? `<img src="${esc(x.photo)}" alt="">` : ''}<div>${esc(x.caption || '')}</div><button type="button" class="sm danger" data-act="delGallery" data-v="${x.id}">মুছুন</button></div>`).join('')}</div>`;
+}
+async function foundersTab() {
+  const s = await getDocs(collection(db, 'founders'));
+  const F = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0));
+  window._F = F;
+  const showEdit = canSector('founders') && adminMode;
+  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<br><b>${esc(f.name)}</b><br><small>${esc(f.title)}</small><p>${esc(f.bio)}</p>${showEdit ? `<button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button>` : ''}</article>`).join('')}</div>` + (showEdit ? `<h3>নতুন প্রতিষ্ঠাতা</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="2"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
+}
 async function membersTab() {
   const list = await loadMembers();
-  $('tabBody').innerHTML = `<input id="mSearch" type="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন" aria-label="সদস্য খুঁজুন"><p class="muted">নামের উপর ক্লিক করলে বায়োডাটা দেখা যাবে। মোট ${bn(list.length)} জন।</p><div class="mlist" id="mlist"></div>`;
-  const draw = q => {
-    q = q.toLowerCase();
-    const r = list.filter(m => [m.name, m.memberId, m.phone].join(' ').toLowerCase().includes(q));
-    $('mlist').innerHTML = r.map(m => `<button type="button" class="mbtn" data-act="member" data-v="${esc(m.uid)}">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></button>`).join('') || '<p class="muted">কাউকে পাওয়া যায়নি।</p>';
-  };
-  draw('');
-  $('mSearch').addEventListener('input', e => draw(e.target.value));
+  $('tabBody').innerHTML = `<input id="mSearch" type="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন"><div class="mlist" id="mlist"></div>`;
+  const draw = q => { q = q.toLowerCase(); const r = list.filter(m => [m.name, m.memberId, m.phone].join(' ').toLowerCase().includes(q)); $('mlist').innerHTML = r.map(m => `<button type="button" class="mbtn" data-act="member" data-v="${esc(m.uid)}">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></button>`).join(''); };
+  draw(''); $('mSearch').addEventListener('input', e => draw(e.target.value));
 }
-
 async function adminsTab() {
   const list = await loadMembers();
   const admins = list.filter(u => ['admin', 'superadmin'].includes(u.role) && u.status === 'approved');
-  $('tabBody').innerHTML = `
-    <h3>অ্যাডমিন প্যানেল লিস্ট (${bn(admins.length)} জন)</h3>
-    <p class="muted">Firestore-এ যাঁদের <code>role</code> হিসেবে <code>admin</code> বা <code>superadmin</code> এবং <code>status: "approved"</code> নির্ধারণ করা আছে, তাঁদের তালিকা নিচে দেখানো হলো।</p>
-    <div class="scroll"><table>
-      <tr><th>আইডি</th><th>নাম</th><th>ভূমিকা</th><th>দায়িত্বপ্রাপ্ত সেক্টর</th><th>যোগাযোগ</th></tr>
-      ${admins.map(u => {
-        const secs = Array.isArray(u.adminSectors) && u.adminSectors.length
-          ? u.adminSectors.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ')
-          : (u.role === 'superadmin' ? 'সব সেক্টর (পূর্ণ নিয়ন্ত্রণ)' : 'নির্ধারিত নয়');
-        return `<tr>
-          <td><b>${esc(u.memberId || '—')}</b></td>
-          <td><div style="display:flex;align-items:center;gap:8px">${avatar(u.photo, 32)}<span>${esc(u.name || u.email || '—')}</span></div></td>
-          <td><span class="tag">${esc(ROLE[u.role] || u.role)}</span></td>
-          <td>${esc(secs)}</td>
-          <td>${esc(u.phone || u.email || '—')}</td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="5">কোনো অনুমোদিত অ্যাডমিন পাওয়া যায়নি।</td></tr>'}
-    </table></div>`;
+  $('tabBody').innerHTML = `<div class="scroll"><table><tr><th>আইডি</th><th>নাম</th><th>ভূমিকা</th></tr>${admins.map(u => `<tr><td>${esc(u.memberId || '—')}</td><td>${esc(u.name || u.email || '—')}</td><td>${esc(ROLE[u.role] || u.role)}</td></tr>`).join('')}</table></div>`;
 }
-
 async function mineTab() {
-  const [lSnap, rSnap] = await Promise.all([
-    getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid))),
-    getDocs(query(collection(db, 'chandaRequests'), where('memberUid', '==', cu.uid))).catch(() => ({docs: []}))
-  ]);
+  const [lSnap, rSnap] = await Promise.all([getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid))), getDocs(query(collection(db, 'chandaRequests'), where('memberUid', '==', cu.uid))).catch(() => ({docs: []}))]);
   const L = lSnap.docs.map(d => d.data()).filter(x => x.type !== 'out').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const R = rSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const R = rSnap.docs.map(d => ({id: d.id, ...d.data()}));
   const total = L.reduce((t, x) => t + Number(x.amount || 0), 0);
   const curMonth = new Date().toISOString().slice(0, 7);
-  const statusBadge = st => st === 'approved'
-    ? '<span class="tag" style="background:#d4edda;color:#0a5a2b">অনুমোদিত</span>'
-    : st === 'rejected'
-      ? '<span class="tag" style="background:#f8d7da;color:#842029">বাতিল</span>'
-      : '<span class="tag" style="background:#fff3cd;color:#7a5200">অপেক্ষমাণ</span>';
-  $('tabBody').innerHTML =
-    `<div class="stats"><div>মোট অনুমোদিত জমা<b class="inc">${taka(total)}</b></div><div>অপেক্ষমাণ অনুরোধ<b>${bn(R.filter(x => x.status === 'pending').length)}</b></div><div>মোট এন্ট্রি<b>${bn(L.length)}</b></div></div>
-    <div class="add-member-box">
-      <h3 style="margin-top:0">💸 চাঁদা জমার অনুরোধ পাঠান</h3>
-      <p class="muted">সদস্য (নারী-পুরুষ উভয়ই) এখান থেকে মাস, পরিমাণ ও রেফারেন্স/মাধ্যম দিয়ে অনুরোধ পাঠাতে পারবেন। অ্যাডমিন যাচাই করে অনুমোদন দিলে আপনার <b>মোট অনুমোদিত জমা</b>-য় যুক্ত হবে।</p>
-      <form data-form="chandaRequest" class="fg">
-        <div><label>মাস *</label><input type="month" name="month" required value="${curMonth}"></div>
-        <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required placeholder="যেমন: ২০০"></div>
-        <div class="full"><label>মাধ্যম / TRX বা রসিদ রেফারেন্স</label><input name="reference" placeholder="যেমন: বিকাশ TRX12345 / নগদ হাতে হাতে"></div>
-        <div class="full"><button type="submit">অনুরোধ পাঠান</button></div>
-      </form>
-    </div>
-    <h3>আমার অনুমোদিত চাঁদা</h3>` +
-    (L.length ? `<div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td>${esc(x.date || '')}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">এখনো কোনো চাঁদা জমার রেকর্ড নেই।</p>') +
-    `<h3>আমার পাঠানো অনুরোধসমূহ</h3>` +
-    (R.length ? `<div class="scroll"><table><tr><th>মাস</th><th>পরিমাণ</th><th>রেফারেন্স</th><th>অবস্থা</th></tr>${R.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.reference || '—')}</td><td>${statusBadge(x.status)}</td></tr>`).join('')}</table></div>` : '<p class="muted">কোনো অনুরোধ পাঠানো হয়নি।</p>');
+  $('tabBody').innerHTML = `<div class="stats"><div>মোট অনুমোদিত জমা<b class="inc">${taka(total)}</b></div><div>অপেক্ষমাণ অনুরোধ<b>${bn(R.filter(x => x.status === 'pending').length)}</b></div><div>মোট এন্ট্রি<b>${bn(L.length)}</b></div></div>
+    <div class="add-member-box"><h3>💸 চাঁদা জমার অনুরোধ পাঠান</h3><form data-form="chandaRequest" class="fg"><div><label>মাস *</label><input type="month" name="month" required value="${curMonth}"></div><div><label>পরিমাণ *</label><input type="number" name="amount" min="1" required></div><div class="full"><label>রেফারেন্স</label><input name="reference"></div><div class="full"><button type="submit">অনুরোধ পাঠান</button></div></form></div>
+    <div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td>${esc(x.date || '')}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</table></div>`;
 }
-
 async function chandaReqTab() {
-  if (!canSector('ledger')) return $('tabBody').innerHTML = '<p class="exp">চাঁদার অনুরোধ যাচাই করার অনুমতি নেই।</p>';
-  let s;
-  try {
-    s = await getDocs(collection(db, 'chandaRequests'));
-  } catch (err) {
-    if (err?.code === 'permission-denied') {
-      return $('tabBody').innerHTML = `<div class="warnbox"><b>Firestore Rules অনুমতি নেই (chandaRequests):</b> Firebase Console → Firestore Database → Rules-এ <code>chandaRequests</code>-এর জন্য <code>read</code> ও <code>update</code> অনুমতি যুক্ত করে Publish করুন।</div>`;
-    }
-    throw err;
-  }
-  const R = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const s = await getDocs(collection(db, 'chandaRequests'));
+  const R = s.docs.map(d => ({id: d.id, ...d.data()})).filter(x => x.status === 'pending');
   window._CR = R;
-  const pending = R.filter(x => x.status === 'pending');
-  $('tabBody').innerHTML = `
-    <h3>অপেক্ষমাণ চাঁদার অনুরোধ (${bn(pending.length)})</h3>
-    <p class="muted">অনুমোদন চাপলে স্বয়ংক্রিয়ভাবে <code>ledger</code> কালেকশনে <code>memberUid</code> সহ জমা এন্ট্রি যুক্ত হবে।</p>
-    <div class="scroll"><table>
-      <tr><th>সদস্য</th><th>আইডি</th><th>মাস</th><th>পরিমাণ</th><th>রেফারেন্স</th><th>অ্যাকশন</th></tr>
-      ${pending.map(x => `<tr>
-        <td>${esc(x.memberName || '—')}</td>
-        <td>${esc(x.memberId || '—')}</td>
-        <td>${monthLabel(x.month || new Date().toISOString().slice(0, 7))}</td>
-        <td class="inc">${taka(x.amount)}</td>
-        <td>${esc(x.reference || '—')}</td>
-        <td>
-          <button type="button" class="sm" data-act="approveChanda" data-v="${esc(x.id)}">✅ অনুমোদন</button>
-          <button type="button" class="sm danger" data-act="rejectChanda" data-v="${esc(x.id)}">❌ বাতিল</button>
-        </td>
-      </tr>`).join('') || '<tr><td colspan="6">কোনো অপেক্ষমাণ অনুরোধ নেই।</td></tr>'}
-    </table></div>`;
+  $('tabBody').innerHTML = `<div class="scroll"><table><tr><th>সদস্য</th><th>মাস</th><th>পরিমাণ</th><th>অ্যাকশন</th></tr>${R.map(x => `<tr><td>${esc(x.memberName || '')}</td><td>${monthLabel(x.month || '')}</td><td class="inc">${taka(x.amount)}</td><td><button type="button" class="sm" data-act="approveChanda" data-v="${esc(x.id)}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="rejectChanda" data-v="${esc(x.id)}">❌ বাতিল</button></td></tr>`).join('') || '<tr><td colspan="4">কোনো অপেক্ষমাণ অনুরোধ নেই।</td></tr>'}</table></div>`;
 }
-
-async function ledgerTab() {
-  const [s, ms] = await Promise.all([getDocs(collection(db, 'ledger')), loadMembers()]);
-  const L = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => b.date.localeCompare(a.date));
-  const by = {}; let tin = 0, tout = 0;
-  L.forEach(x => { const m = by[x.month] ??= {i: 0, o: 0}; if (x.type === 'in') { m.i += x.amount; tin += x.amount; } else { m.o += x.amount; tout += x.amount; } });
-  const today = new Date().toISOString().slice(0, 10);
-  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা<b class="inc">${taka(tin)}</b></div><div>মোট খরচ<b class="exp">${taka(tout)}</b></div><div>বর্তমান তহবিল<b>${taka(tin - tout)}</b></div></div>
-  <h3>নতুন এন্ট্রি</h3>
-  <form data-form="ledger" class="fg">
-    <div><label>তারিখ *</label><input type="date" name="date" required value="${today}"></div>
-    <div><label>ধরন *</label><select name="cat" id="catSel"><option value="chanda">সদস্যের চাঁদা (জমা)</option><option value="donation">অনুদান (জমা)</option><option value="other_in">অন্যান্য জমা</option><option value="expense">খরচ</option></select></div>
-    <div id="memWrap"><label>সদস্য *</label><select name="memberUid">${ms.map(m => `<option value="${esc(m.uid)}">${esc(m.name)} (${esc(m.memberId || '')})</option>`).join('')}</select></div>
-    <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required></div>
-    <div class="full"><label>বিবরণ</label><input name="note" placeholder="যেমন: ডিসেম্বর মাসের চাঁদা / ত্রাণ ক্রয়"></div>
-    <div class="full"><button type="submit">যোগ করুন</button></div>
-  </form>
-  <h3>মাসভিত্তিক সারসংক্ষেপ</h3>
-  <div class="scroll"><table><tr><th>মাস</th><th>জমা</th><th>খরচ</th><th>উদ্বৃত্ত</th></tr>${Object.keys(by).sort().reverse().map(k => `<tr><td>${monthLabel(k)}</td><td class="inc">${taka(by[k].i)}</td><td class="exp">${taka(by[k].o)}</td><td>${taka(by[k].i - by[k].o)}</td></tr>`).join('') || '<tr><td colspan="4">কোনো এন্ট্রি নেই</td></tr>'}</table></div>
-  <h3>সব এন্ট্রি</h3>
-  <div class="scroll"><table><tr><th>তারিখ</th><th>ধরন</th><th>সদস্য</th><th>পরিমাণ</th><th>বিবরণ</th><th></th></tr>${L.map(x => `<tr><td>${esc(x.date)}</td><td>${x.type === 'in' ? 'জমা' : 'খরচ'}</td><td>${esc(x.memberName || '')}</td><td class="${x.type === 'in' ? 'inc' : 'exp'}">${taka(x.amount)}</td><td>${esc(x.note)}</td><td><button type="button" class="sm danger" data-act="delLedger" data-v="${x.id}">মুছুন</button></td></tr>`).join('')}</table></div>`;
-  const sync = () => $('memWrap').hidden = $('catSel').value !== 'chanda';
-  $('catSel').addEventListener('change', sync); sync();
-}
-
 async function manageTab() {
-  const [s, idSnap] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'memberIds'))]);
+  const s = await getDocs(collection(db, 'users'));
   const U = s.docs.map(d => ({uid: d.id, ...d.data()}));
   window._U = U;
-  const idList = idSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => a.id.localeCompare(b.id));
-  const pend = U.filter(u => u.status === 'pending'), rest = U.filter(u => u.status !== 'pending').sort((a, b) => (a.memberId || '').localeCompare(b.memberId || ''));
-  const nextNo = U.filter(u => u.memberId).length + 1;
-
-  const idManagerHTML = `
-    <h3>সদস্য আইডি তালিকা তৈরি ও পরিচালনা (একবারই লক হবে)</h3>
-    <p class="muted">এখানে আইডি তৈরি করে রাখুন (যেমন: <code>SNC-001, SNC-002, SNC-003, SNC-004</code>)।</p>
-    <form data-form="addMemberIds" class="fg" style="margin-bottom:12px">
-      <div><label>নতুন সদস্য আইডি (একাধিক হলে কমা দিন) *</label><input name="ids" required placeholder="যেমন: SNC-001, SNC-002, SNC-003, SNC-004"></div>
-      <div><label>নোট / কার জন্য সংরক্ষিত (ঐচ্ছিক)</label><input name="note" placeholder="যেমন: প্রাথমিক সদস্য তালিকা"></div>
-      <div class="full"><button type="submit">লিস্টে আইডি যোগ করুন</button></div>
-    </form>
-    <div class="scroll" style="margin-bottom:18px"><table>
-      <tr><th>আইডি</th><th>অবস্থা</th><th>লকড ই-মেইল / UID</th><th>নোট</th><th>অ্যাকশন</th></tr>
-      ${idList.map(x => `<tr>
-        <td><b>${esc(x.id)}</b></td>
-        <td>${x.used ? '<span class="exp">লকড</span>' : '<span class="inc">খালি</span>'}</td>
-        <td>${esc(x.claimedEmail || x.claimedByUid || '—')}</td>
-        <td>${esc(x.note || '—')}</td>
-        <td>
-          ${x.used ? `<button type="button" class="sm" data-act="unlockId" data-v="${esc(x.id)}">আনলক</button>` : ''}
-          <button type="button" class="sm danger" data-act="delId" data-v="${esc(x.id)}">মুছুন</button>
-        </td>
-      </tr>`).join('') || '<tr><td colspan="5">এখনো কোনো আইডি যোগ করা হয়নি।</td></tr>'}
-    </table></div>`;
-
-  const addMemberFormHTML = canSector('members') ? `
-    <div class="add-member-box">
-      <h3 style="margin-top:0">➕ নতুন সদস্য সরাসরি যোগ করুন (অ্যাডমিন ফরম)</h3>
-      <p class="muted">Auth অ্যাকাউন্ট ছাড়াই সরাসরি সদস্যের নাম, আইডি, ঠিকানা ও বায়োডাটা <code>users</code> তালিকায় যুক্ত হবে। আইডি দিলে <code>memberIds</code>-এও লক হয়ে যাবে।</p>
-      <form data-form="addMemberDirect" class="fg">
-        <div><label>সদস্য আইডি *</label><input name="memberId" required placeholder="যেমন: SNC-003" style="text-transform:uppercase"></div>
-        <div><label>ই-মেইল (ঐচ্ছিক)</label><input type="email" name="email" placeholder="member@example.com"></div>
-        ${FIELDS.map(([k, l, r]) => field(k, l, '', r)).join('')}
-        ${photoField('')}
-        <div class="full"><button type="submit">নতুন সদস্য যুক্ত করুন</button></div>
-      </form>
-    </div>` : '';
-
-  $('tabBody').innerHTML = addMemberFormHTML + `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
-    (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="${esc(u.memberId || ('SNC-' + String(nextNo + i).padStart(3, '0')))}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
-    `<h3>সব সদস্য ও বায়োডাটা ফরম লিস্ট (ক্লিক করলে পূর্ণ বায়োডাটা ও PDF প্রিন্ট)</h3>${isSup() ? '<p class="muted">প্রতিটি সদস্যের পাশে <b>বায়োডাটা ফরম</b> চাপলে তার পূর্ণ ফরম সম্পাদনা করা যাবে। অ্যাডমিনদের জন্য আলাদা সেক্টর টিক দিয়ে সেভ করুন।</p>' : '<p class="muted">ভূমিকা ও সেক্টর নির্ধারণ শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table class="manage-table"><thead><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা ও সেক্টর</th><th>বায়োডাটা ও অবস্থা</th></tr></thead><tbody>${rest.map(u => {
-      const secs = Array.isArray(u.adminSectors) ? u.adminSectors : [];
-      const secBoxes = isSup() && u.role === 'admin'
-        ? `<div class="sec-grid">${SECTORS.map(([sk, sl]) => `<label><input type="checkbox" data-sec-uid="${u.uid}" data-sec="${sk}" ${secs.includes(sk) ? 'checked' : ''}>${sl}</label>`).join('')}</div><button type="button" class="sm" style="margin-top:4px" data-act="saveSectors" data-v="${u.uid}">সেক্টর সেভ</button>`
-        : (u.role === 'admin' ? `<div class="muted">${secs.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ') || 'সব'}</div>` : '');
-      return `<tr><td data-label="আইডি">${esc(u.memberId || '')}</td><td data-label="নাম"><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td data-label="অবস্থা">${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td data-label="ভূমিকা ও সেক্টর"><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td data-label="বায়োডাটা ও অবস্থা"><div class="member-actions"><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button><button type="button" class="sm" style="background:#0a6a27" data-act="printBiodata" data-v="${u.uid}">🖨️ PDF</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}${isSup() && u.uid !== cu.uid ? `<button type="button" class="sm danger" data-act="delMember" data-v="${u.uid}">🗑️ মুছুন</button>` : ''}</div></td></tr>`;
-    }).join('')}</tbody></table></div>` +
-    idManagerHTML;
-}
-
-let _dlgMember = null;
-function showMember(m) {
-  if (!m) return; _dlgMember = m;
-  $('dlg').innerHTML = `<div style="text-align:center">${avatar(m.photo, 100)}<h2 style="margin:6px 0">${esc(m.name)}</h2><span class="tag">${esc(m.memberId || '')}</span></div><dl>${FIELDS.slice(1).map(([k, l]) => m[k] ? `<dt>${l}</dt><dd>${esc(m[k])}</dd>` : '').join('')}${m.email ? `<dt>ই-মেইল</dt><dd>${esc(m.email)}</dd>` : ''}</dl><p style="text-align:right;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" style="background:#1565c0" data-act="printBiodata" data-v="${esc(m.uid || '')}">🖨️ PDF / প্রিন্ট বায়োডাটা</button><button type="button" onclick="document.getElementById('dlg').close()">বন্ধ করুন</button></p>`;
-  $('dlg').showModal();
-}
-
-function openBiodataForm(m) {
-  if (!m) return;
-  $('dlg').innerHTML = `<h3>সদস্যের বায়োডাটা ফরম (${esc(m.name)})</h3>
-    <form data-form="editMemberBiodata" data-uid="${esc(m.uid)}" class="fg">
-      <div><label>সদস্য আইডি</label><input name="memberId" value="${esc(m.memberId || '')}" placeholder="SNC-002"></div>
-      ${FIELDS.map(([k, l, r]) => field(k, l, m[k], r)).join('')}
-      ${photoField(m.photo)}
-      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
-        <button type="submit" class="sm">বায়োডাটা সংরক্ষণ</button>
-      </div>
-    </form>`;
-  $('dlg').showModal();
+  $('tabBody').innerHTML = `<div class="scroll"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr>${U.map(u => `<tr><td>${esc(u.memberId || '')}</td><td>${esc(u.name || '')}</td><td>${esc(u.status || '')}</td><td>${u.status === 'pending' ? `<button type="button" class="sm" data-act="approve" data-v="${u.uid}">অনুমোদন</button>` : ''}</td></tr>`).join('')}</table></div>`;
 }
 
 document.addEventListener('click', async e => {
@@ -904,120 +624,24 @@ document.addEventListener('click', async e => {
     else if (a === 'closePortal') { portalOpen = false; adminMode = false; updateHeader(); await renderPortal(); }
     else if (a === 'toggleAdminMode') { adminMode = !adminMode; updateHeader(); await renderPortal(); }
     else if (a === 'authMode') { authMode = v; await renderPortal(); }
-    else if (a === 'reset') {
-      const em = $('loginEmail').value.trim(); if (!em) return alert('আগে উপরের ঘরে আপনার ই-মেইল লিখুন।');
-      await sendPasswordResetEmail(auth, em); alert('পাসওয়ার্ড রিসেটের লিংক ই-মেইলে পাঠানো হয়েছে।');
-    }
+    else if (a === 'reset') { const em = $('loginEmail').value.trim(); if (!em) return alert('ই-মেইল লিখুন।'); await sendPasswordResetEmail(auth, em); alert('লিংক পাঠানো হয়েছে।'); }
     else if (a === 'tab') { setTab(v); await renderPortal(); }
-    else if (a === 'member') showMember((await loadMembers()).find(m => m.uid === v));
-    else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
-    else if (a === 'editMember') openBiodataForm(window._U.find(m => m.uid === v));
-    else if (a === 'editFounder') openEditFounderModal((window._F || []).find(f => f.id === v));
-    else if (a === 'saveSectors') {
-      if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সেক্টর সেভ করতে পারেন।');
-      const checked = [...document.querySelectorAll(`input[data-sec-uid="${v}"]:checked`)].map(el => el.dataset.sec);
-      await updateDoc(doc(db, 'users', v), {adminSectors: checked});
-      members = null; alert('অ্যাডমিন সেক্টর সংরক্ষিত হয়েছে ✔'); await renderPortal();
-    }
-    else if (a === 'approve') {
-      const id = normId($('mid-' + v).value); if (!id) return alert('সদস্য আইডি দিন');
-      const ref = doc(db, 'memberIds', id);
-      const snap = await getDoc(ref);
-      if (snap.exists() && snap.data()?.used && snap.data()?.claimedByUid && snap.data()?.claimedByUid !== v) {
-        return alert('এই সদস্য আইডিটি ইতিমধ্যে অন্য সদস্যের নামে লক করা আছে।');
-      }
-      await updateDoc(doc(db, 'users', v), {status: 'approved', memberId: id, approvedAt: serverTimestamp()});
-      await setDoc(ref, {used: true, claimedByUid: v, claimedAt: serverTimestamp()}, {merge: true});
-      members = null; await renderPortal();
-    }
-    else if (a === 'reject' || a === 'suspend') { if (confirm('নিশ্চিত?')) { await updateDoc(doc(db, 'users', v), {status: 'rejected'}); members = null; await renderPortal(); } }
-    else if (a === 'restore') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
-    else if (a === 'delMember') {
-      if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সদস্য ডিলিট করতে পারেন।');
-      if (v === cu.uid) return alert('নিজের অ্যাকাউন্ট এখান থেকে ডিলিট করা যাবে না।');
-      const target = (window._U || []).find(x => x.uid === v);
-      const label = target?.name ? `${target.name} (${target.memberId || v})` : v;
-      if (!confirm(`${label} — এই সদস্যকে তালিকা থেকে স্থায়ীভাবে মুছে ফেলবেন?`)) return;
-      await deleteDoc(doc(db, 'users', v));
-      if (target?.memberId) {
-        const mid = normId(target.memberId);
-        await setDoc(doc(db, 'memberIds', mid), {used: false, claimedByUid: '', claimedEmail: ''}, {merge: true}).catch(() => {});
-      }
-      members = null;
-      alert('সদস্য মুছে ফেলা হয়েছে ✔');
-      await renderPortal();
-    }
-    else if (a === 'unlockId') {
-      if (!confirm(`${v} আইডিটি আনলক করবেন?`)) return;
-      await updateDoc(doc(db, 'memberIds', v), {used: false, claimedByUid: '', claimedEmail: ''});
-      await renderPortal();
-    }
-    else if (a === 'delId') {
-      if (!confirm(`${v} আইডিটি তালিকা থেকে মুছবেন?`)) return;
-      await deleteDoc(doc(db, 'memberIds', v));
-      await renderPortal();
-    }
+    else if (a === 'member') { const m = (await loadMembers()).find(x => x.uid === v); if (m) { $('dlg').innerHTML = `<h3>${esc(m.name)}</h3><p>আইডি: ${esc(m.memberId || '—')}</p><p>মোবাইল: ${esc(m.phone || '—')}</p><button onclick="document.getElementById('dlg').close()">বন্ধ</button>`; $('dlg').showModal(); } }
+    else if (a === 'approve') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'editLedger') openEditLedgerModal((window._L || []).find(x => x.id === v));
     else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
     else if (a === 'approveChanda') {
-      if (!canSector('ledger')) return alert('অনুমোদনের অনুমতি নেই।');
-      const r = (window._CR || []).find(x => x.id === v);
-      if (!r || r.status !== 'pending') return alert('অনুরোধটি পাওয়া যায়নি।');
+      const r = (window._CR || []).find(x => x.id === v); if (!r) return;
       const today = new Date().toISOString().slice(0, 10);
-      const month = r.month || today.slice(0, 7);
-      await addDoc(collection(db, 'ledger'), {
-        date: today,
-        month,
-        type: 'in',
-        category: 'chanda',
-        memberUid: r.memberUid,
-        memberName: r.memberName || '',
-        amount: Number(r.amount || 0),
-        note: `অনুমোদিত চাঁদা (${r.reference || 'সদস্য অনুরোধ'})`,
-        by: cu.uid,
-        createdAt: serverTimestamp()
-      });
+      await addDoc(collection(db, 'ledger'), {date: today, month: r.month || today.slice(0, 7), type: 'in', category: 'chanda', memberUid: r.memberUid, memberName: r.memberName || '', amount: Number(r.amount || 0), note: `অনুমোদিত চাঁদা (${r.reference || ''})`, by: cu.uid, createdAt: serverTimestamp()});
       await updateDoc(doc(db, 'chandaRequests', v), {status: 'approved', reviewedBy: cu.uid, reviewedAt: serverTimestamp()});
-      alert('চাঁদা অনুমোদন হয়ে Ledger-এ যুক্ত হয়েছে ✔');
       await renderPortal();
     }
-    else if (a === 'rejectChanda') {
-      if (!canSector('ledger')) return alert('বাতিল করার অনুমতি নেই।');
-      if (!confirm('এই চাঁদার অনুরোধ বাতিল করবেন?')) return;
-      await updateDoc(doc(db, 'chandaRequests', v), {status: 'rejected', reviewedBy: cu.uid, reviewedAt: serverTimestamp()});
-      await renderPortal();
-    }
-    else if (a === 'delFounder') { if (confirm('এই প্রতিষ্ঠাতার তথ্য মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); } }
-    else if (a === 'delNotice') { if (confirm('এই নোটিশ মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'notices', v)); await renderPortal(); await loadSiteCfg(); } }
-    else if (a === 'delGallery') { if (confirm('এই ছবি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'gallery', v)); await renderPortal(); await loadSiteCfg(); } }
-    else if (a === 'printBiodata') {
-      const m = _dlgMember || (window._U || []).find(x => x.uid === v) || (members || []).find(x => x.uid === v);
-      if (!m) return alert('বায়োডাটা পাওয়া যায়নি।');
-      const pa = $('printArea');
-      pa.innerHTML = `
-        <div style="max-width:720px;margin:0 auto;border:2px solid #0a7a2b;border-radius:12px;padding:24px">
-          <div style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #0a7a2b;padding-bottom:14px;margin-bottom:16px">
-            ${avatar(m.photo, 96)}
-            <div>
-              <h1 style="margin:0;color:#0a6a27;font-size:24px">${esc(siteCfg.title.replace(/\n/g,' '))}</h1>
-              <div style="font-weight:700;margin-top:4px">সদস্য বায়োডাটা — ${esc(m.name)} (${esc(m.memberId || 'আইডি নেই')})</div>
-            </div>
-          </div>
-          <table style="width:100%;border-collapse:collapse">
-            ${FIELDS.map(([k, l]) => `<tr><th style="width:35%;text-align:left;padding:8px;border:1px solid #cde3d3">${l}</th><td style="padding:8px;border:1px solid #cde3d3">${esc(m[k] || '—')}</td></tr>`).join('')}
-            <tr><th style="text-align:left;padding:8px;border:1px solid #cde3d3">ই-মেইল</th><td style="padding:8px;border:1px solid #cde3d3">${esc(m.email || '—')}</td></tr>
-          </table>
-          <p style="margin-top:18px;font-size:12px;color:#555">প্রিন্ট/PDF তারিখ: ${new Date().toLocaleDateString('bn-BD')}</p>
-        </div>`;
-      pa.hidden = false;
-      window.print();
-      setTimeout(() => { pa.hidden = true; }, 500);
-    }
-  } catch (err) { console.error(err); alert('কাজটি করা যায়নি: ' + errMsg(err)); }
-});
-
-document.addEventListener('change', async e => {
-  const uid = e.target.dataset?.role; if (!uid) return;
-  try { await updateDoc(doc(db, 'users', uid), {role: e.target.value}); members = null; } catch (err) { alert('ভূমিকা বদলানো যায়নি: ' + errMsg(err)); }
+    else if (a === 'rejectChanda') { await updateDoc(doc(db, 'chandaRequests', v), {status: 'rejected'}); await renderPortal(); }
+    else if (a === 'delNotice') { await deleteDoc(doc(db, 'notices', v)); await renderPortal(); await loadSiteCfg(); }
+    else if (a === 'delGallery') { await deleteDoc(doc(db, 'gallery', v)); await renderPortal(); await loadSiteCfg(); }
+    else if (a === 'delFounder') { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); }
+  } catch (err) { alert('কাজটি করা যায়নি: ' + errMsg(err)); }
 });
 
 document.addEventListener('submit', async e => {
@@ -1026,181 +650,49 @@ document.addEventListener('submit', async e => {
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
   try {
     const d = readForm(f);
-    if (kind === 'login') {
-      await signInWithEmailAndPassword(auth, d.email, d.password);
-    } else if (kind === 'adminlogin') {
+    if (kind === 'login') await signInWithEmailAndPassword(auth, d.email, d.password);
+    else if (kind === 'adminlogin') {
       const cred = await signInWithEmailAndPassword(auth, d.email, d.password);
-      const s = await getDoc(doc(db, 'users', cred.user.uid)), u = s.exists() ? s.data() : null;
-      if (!(u && u.status === 'approved' && ['admin', 'superadmin'].includes(u.role))) {
-        await signOut(auth); authOpen = true; authMode = 'admin'; portalOpen = false; adminMode = false; await renderPortal();
-        alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়। সদস্য হিসেবে লগইন করুন।');
-      }
+      const s = await getDoc(doc(db, 'users', cred.user.uid)); const u = s.exists() ? s.data() : null;
+      if (!(u && u.status === 'approved' && ['admin', 'superadmin'].includes(u.role))) { await signOut(auth); alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়।'); }
     } else if (kind === 'register') {
       const memberId = normId(d.memberId);
-      if (!memberId) throw new Error('সদস্য আইডি দিন।');
-      const idSnap = await getDoc(doc(db, 'memberIds', memberId));
-      if (!idSnap.exists()) throw new Error('এই সদস্য আইডিটি বৈধ নয়।');
-      if (idSnap.data()?.used) throw new Error('এই সদস্য আইডিটি ইতিমধ্যে ব্যবহৃত ও লক করা হয়েছে।');
-
       signingUp = true;
-      let cred;
-      try {
-        cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
-        const photo = d._file ? await resizeImage(d._file) : '';
-        const userData = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId, createdAt: serverTimestamp()};
-        await runTransaction(db, async (tx) => {
-          const ref = doc(db, 'memberIds', memberId);
-          const snap = await tx.get(ref);
-          if (!snap.exists() || snap.data()?.used) throw new Error('এই সদস্য আইডিটি ইতিমধ্যে ব্যবহৃত ও লক করা হয়েছে।');
-          tx.update(ref, {used: true, claimedByUid: cred.user.uid, claimedEmail: cred.user.email, claimedAt: serverTimestamp()});
-          tx.set(doc(db, 'users', cred.user.uid), userData);
-        });
-        cu = cred.user; me = userData; authOpen = false; portalOpen = true; adminMode = false;
-      } catch (txErr) {
-        if (cred?.user) { try { await signOut(auth); } catch (_) {} }
-        throw txErr;
-      } finally { signingUp = false; }
-      updateHeader(); await renderPortal();
+      const cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
+      const photo = d._file ? await resizeImage(d._file) : '';
+      const userData = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId, createdAt: serverTimestamp()};
+      await setDoc(doc(db, 'users', cred.user.uid), userData);
+      cu = cred.user; me = userData; signingUp = false; portalOpen = true; updateHeader(); await renderPortal();
     } else if (kind === 'complete') {
       const photo = d._file ? await resizeImage(d._file) : '';
       const data = {...profileOf(d), email: cu.email, photo, status: 'pending', role: 'member', memberId: '', createdAt: serverTimestamp()};
       await setDoc(doc(db, 'users', cu.uid), data); me = data; await renderPortal();
     } else if (kind === 'edit') {
-      const data = profileOf(d);
-      if (d._file) data.photo = await resizeImage(d._file);
-      if (isSup() && $('myMemberId')) {
-        const mid = normId($('myMemberId').value);
-        if (mid) {
-          data.memberId = mid;
-          await setDoc(doc(db, 'memberIds', mid), {used: true, claimedByUid: cu.uid, claimedEmail: cu.email, claimedAt: serverTimestamp()}, {merge: true});
-        }
-      }
-      await updateDoc(doc(db, 'users', cu.uid), data); me = {...me, ...data}; members = null; updateHeader(); alert('সংরক্ষিত হয়েছে ✔'); await renderPortal();
+      const data = profileOf(d); if (d._file) data.photo = await resizeImage(d._file);
+      await updateDoc(doc(db, 'users', cu.uid), data); me = {...me, ...data}; alert('সংরক্ষিত হয়েছে ✔'); await renderPortal();
     } else if (kind === 'siteCfg') {
-      if (!isSup()) throw new Error('শুধু সুপার অ্যাডমিন এটি বদলাতে পারেন।');
-      const logoFile = f.querySelector('input[name=logoFile]')?.files[0] || null;
-      const actFile = f.querySelector('input[name=actFile]')?.files[0] || null;
-      const nextCfg = {
-        ...siteCfg,
-        title: d.title, slogan: d.slogan, location: d.location, phone: d.phone, email: d.email,
-        creditName: d.creditName, estDate: d.estDate, facebook: d.facebook, youtube: d.youtube, whatsapp: d.whatsapp, about: d.about,
-        s1Title: d.s1Title, s1Quote: d.s1Quote,
-        s2Title: d.s2Title, s2Quote: d.s2Quote,
-        s3Title: d.s3Title, s3Quote: d.s3Quote,
-        s4Title: d.s4Title, s4Quote: d.s4Quote,
-        actTitle: d.actTitle, actDate: d.actDate, actText: d.actText,
-        evDay: d.evDay, evMonth: d.evMonth, evTitle: d.evTitle, evPlace: d.evPlace, evTime: d.evTime,
-        stat1: d.stat1, stat2: d.stat2, stat3: d.stat3,
-        news: d.news, accounts: d.accounts, committee: d.committee, gallery: d.gallery
-      };
-      const coverFile = f.querySelector('input[name=coverFile]')?.files[0] || null;
+      const nextCfg = {...siteCfg, title: d.title, slogan: d.slogan, location: d.location, phone: d.phone, email: d.email, creditName: d.creditName, about: d.about};
+      const logoFile = f.querySelector('input[name=logoFile]')?.files[0]; const coverFile = f.querySelector('input[name=coverFile]')?.files[0];
       if (logoFile) nextCfg.logo = await resizeImage(logoFile, 240);
       if (coverFile) nextCfg.coverPhoto = await resizeBanner(coverFile, 1200);
-      if (actFile) nextCfg.actPhoto = await resizeImage(actFile, 480);
-      await setDoc(doc(db, 'siteConfig', 'home'), {...nextCfg, updatedAt: serverTimestamp(), updatedBy: cu.uid}, {merge: true});
-      applySiteCfg(nextCfg);
-      try { localStorage.setItem('snc_site_cfg', JSON.stringify(nextCfg)); } catch (_) {}
-      alert('সম্পূর্ণ সাইট আপডেট হয়েছে ✔');
-      await renderPortal();
-    } else if (kind === 'addMemberDirect') {
-      if (!canSector('members')) throw new Error('নতুন সদস্য যোগ করার অনুমতি নেই।');
-      const mid = normId(d.memberId);
-      if (!mid) throw new Error('সদস্য আইডি দিন।');
-      const docId = 'manual_' + mid.toLowerCase().replace(/[^a-z0-9_-]/g, '_') + '_' + Date.now().toString(36);
-      const photo = d._file ? await resizeImage(d._file) : '';
-      const userData = {
-        ...profileOf(d),
-        email: d.email || '',
-        photo,
-        memberId: mid,
-        role: 'member',
-        status: 'approved',
-        adminSectors: [],
-        createdBy: cu.uid,
-        createdAt: serverTimestamp()
-      };
-      await setDoc(doc(db, 'users', docId), userData);
-      await setDoc(doc(db, 'memberIds', mid), {
-        used: true,
-        claimedByUid: docId,
-        claimedEmail: d.email || '',
-        claimedAt: serverTimestamp()
-      }, {merge: true});
-      members = null;
-      alert('নতুন সদস্য সরাসরি যুক্ত হয়েছে ✔');
-      await renderPortal();
-    } else if (kind === 'editMemberBiodata') {
-      if (!canSector('members')) throw new Error('বায়োডাটা সম্পাদনার অনুমতি নেই।');
-      const uid = f.dataset.uid;
-      const data = profileOf(d);
-      const mid = normId(d.memberId);
-      if (mid) data.memberId = mid;
-      if (d._file) data.photo = await resizeImage(d._file);
-      await updateDoc(doc(db, 'users', uid), data);
-      if (mid) await setDoc(doc(db, 'memberIds', mid), {used: true, claimedByUid: uid, claimedAt: serverTimestamp()}, {merge: true});
-      if (uid === cu.uid) { me = {...me, ...data}; updateHeader(); }
-      members = null; $('dlg').close(); alert('সদস্যের বায়োডাটা সংরক্ষিত হয়েছে ✔'); await renderPortal();
-    } else if (kind === 'addNotice') {
-      if (!canSector('notices')) throw new Error('নোটিশ প্রকাশের অনুমতি নেই।');
-      await addDoc(collection(db, 'notices'), {title: d.title, date: d.date || '', body: d.body, by: cu.uid, createdAt: serverTimestamp()});
-      alert('নোটিশ প্রকাশিত হয়েছে ✔'); await renderPortal(); await loadSiteCfg();
-    } else if (kind === 'addGallery') {
-      if (!canSector('gallery')) throw new Error('গ্যালারিতে ছবি যোগের অনুমতি নেই।');
-      const photo = d._file ? await resizeImage(d._file, 640) : '';
-      await addDoc(collection(db, 'gallery'), {caption: d.caption || '', photo, by: cu.uid, createdAt: serverTimestamp()});
-      alert('ছবি গ্যালারিতে যোগ হয়েছে ✔'); await renderPortal(); await loadSiteCfg();
-    } else if (kind === 'founder') {
-      const photo = d._file ? await resizeImage(d._file) : '';
-      await addDoc(collection(db, 'founders'), {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0, photo, createdAt: serverTimestamp()});
-      await renderPortal();
-    } else if (kind === 'editFounder') {
-      if (!canSector('founders')) throw new Error('প্রতিষ্ঠাতার তথ্য সম্পাদনার অনুমতি নেই।');
-      const id = f.dataset.id;
-      const updateData = {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0};
-      if (d._file) updateData.photo = await resizeImage(d._file);
-      await updateDoc(doc(db, 'founders', id), updateData);
-      $('dlg').close();
-      alert('প্রতিষ্ঠাতার তথ্য ও ছবি আপডেট হয়েছে ✔');
-      await renderPortal();
-    } else if (kind === 'chandaRequest') {
-      if (!me || me.status !== 'approved') throw new Error('শুধু অনুমোদিত সদস্যরা অনুরোধ পাঠাতে পারেন।');
-      const amount = Math.round(Number(d.amount));
-      if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়।');
-      const month = String(d.month || new Date().toISOString().slice(0, 7)).trim();
-      await addDoc(collection(db, 'chandaRequests'), {
-        memberUid: cu.uid,
-        memberName: me.name || cu.email || '',
-        memberId: me.memberId || '',
-        month,
-        amount,
-        reference: d.reference || '',
-        status: 'pending',
-        createdAt: serverTimestamp()
-      });
-      alert('চাঁদা জমার অনুরোধ পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে হিসাব যুক্ত হবে ✔');
-      await renderPortal();
+      await setDoc(doc(db, 'siteConfig', 'home'), nextCfg, {merge: true}); applySiteCfg(nextCfg); alert('আপডেট হয়েছে ✔');
+    } else if (kind === 'addNotice') { await addDoc(collection(db, 'notices'), {title: d.title, date: d.date, body: d.body, createdAt: serverTimestamp()}); await renderPortal(); await loadSiteCfg(); }
+    else if (kind === 'addGallery') { const photo = d._file ? await resizeImage(d._file, 640) : ''; await addDoc(collection(db, 'gallery'), {caption: d.caption, photo, createdAt: serverTimestamp()}); await renderPortal(); await loadSiteCfg(); }
+    else if (kind === 'founder') { const photo = d._file ? await resizeImage(d._file) : ''; await addDoc(collection(db, 'founders'), {name: d.name, title: d.title, bio: d.bio, order: 1, photo, createdAt: serverTimestamp()}); await renderPortal(); }
+    else if (kind === 'chandaRequest') {
+      await addDoc(collection(db, 'chandaRequests'), {memberUid: cu.uid, memberName: me.name || cu.email || '', memberId: me.memberId || '', month: d.month, amount: Number(d.amount), reference: d.reference || '', status: 'pending', createdAt: serverTimestamp()});
+      alert('অনুরোধ পাঠানো হয়েছে ✔'); await renderPortal();
     } else if (kind === 'ledger') {
       const chanda = d.cat === 'chanda', amount = Math.round(Number(d.amount));
-      if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়');
       const mem = chanda ? (await loadMembers()).find(m => m.uid === d.memberUid) : null;
       await addDoc(collection(db, 'ledger'), {date: d.date, month: d.date.slice(0, 7), type: d.cat === 'expense' ? 'out' : 'in', category: d.cat, memberUid: chanda ? d.memberUid : '', memberName: mem ? mem.name : '', amount, note: d.note, by: cu.uid, createdAt: serverTimestamp()});
       await renderPortal();
-    } else if (kind === 'addMemberIds') {
-      const raw = String(d.ids || '').split(',').map(normId).filter(Boolean);
-      if (!raw.length) throw new Error('কমপক্ষে একটি সদস্য আইডি দিন।');
-      for (const code of [...new Set(raw)]) {
-        await setDoc(doc(db, 'memberIds', code), {
-          used: false, claimedByUid: '', claimedEmail: '', note: d.note || '', createdBy: cu.uid, createdAt: serverTimestamp()
-        }, {merge: true});
-      }
-      alert('সদস্য আইডি লিস্ট আপডেট হয়েছে ✔');
-      await renderPortal();
+    } else if (kind === 'editLedger') {
+      const id = f.dataset.id, amount = Math.round(Number(d.amount));
+      await updateDoc(doc(db, 'ledger', id), {date: d.date, month: d.date.slice(0, 7), type: d.type, amount, note: d.note, updatedAt: serverTimestamp()});
+      $('dlg').close(); alert('হিসাব আপডেট হয়েছে ✔'); await renderPortal();
     }
-  } catch (err) {
-    console.error(err);
-    const extra = err?.code === 'permission-denied' ? '\n\nFirestore Rules-এ chandaRequests / ledger অনুমতি চেক করুন।' : '';
-    alert('সম্পন্ন করা যায়নি: ' + errMsg(err) + extra);
-  }
+  } catch (err) { alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
   btn.disabled = false;
 });
 </script>
