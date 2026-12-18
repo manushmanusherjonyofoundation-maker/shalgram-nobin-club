@@ -24,7 +24,11 @@ header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12
 .mini{padding:6px 16px;font-size:14px;background:#f5d52b;color:#18331f;border-radius:18px}
 @media(min-width:900px){#burger{display:none}#menu{display:flex;position:static;box-shadow:none;max-height:none;overflow:visible;flex-wrap:wrap;justify-content:center;align-items:center;background:linear-gradient(90deg,#064d21,#0b7a2b);padding:0 10px}#menu a{color:#fff;border:0;padding:10px 12px}#menu a:hover{background:#ffffff22}#menu .me{color:#fff}}
 /* hero slider */
-.hero{position:relative;height:clamp(250px,62vw,400px);overflow:hidden}
+.hero{position:relative;height:clamp(250px,62vw,400px);overflow:hidden;background-size:cover;background-position:center}
+.hero.has-cover .slide{background:linear-gradient(120deg,#053d1a99,#0a7a2b88);color:#fff}
+.sec-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sec-grid label{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:#eef7f0;padding:4px 8px;border-radius:6px;margin:0;cursor:pointer}
+.sec-grid input{width:auto;margin:0}
 .slide{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 clamp(48px,7vw,90px);opacity:0;visibility:hidden;transition:opacity .6s}.slide.on{opacity:1;visibility:visible}
 .s1{background:radial-gradient(circle at 15% 15%,#fff 0,#e6f8d4 28%,transparent 62%),radial-gradient(circle at 85% 70%,#8fd96a,transparent 55%),linear-gradient(120deg,#c9f0dc,#74d17f 60%,#33a14a);color:#0a4a1c}
 .s2{background:radial-gradient(circle at 80% 20%,#7fd6ff,transparent 50%),linear-gradient(120deg,#0b6fb3,#18a0c9 60%,#2cc7a3);color:#fff}
@@ -69,6 +73,15 @@ footer.contact{background:#053d1a;color:#d9f3e0;text-align:center;padding:16px 1
 .warnbox{background:#fff6d6;border:1px solid #e6c24f;color:#5c4300;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog::backdrop{background:#0008}dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-weight:bold}
 @media(max-width:700px){.two{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.slide{padding:0 46px 0 40px}.logo{width:56px;height:56px}.about{flex-wrap:wrap}.act{flex-direction:column}.photo{width:100%;max-width:none}.evb{flex-wrap:wrap}.tree{display:none}}
+
+@media print{
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{position:fixed;inset:0;background:#fff;padding:24px;color:#111;z-index:99999}
+}
+.notice-item,.gal-card{border:1px solid #d3e9da;border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fcf9}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gal-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
 </style></head>
 <body>
 <div class="topbar"><div class="wrap" id="topbarWrap">
@@ -136,6 +149,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 </div>
 </main>
 <footer class="contact" id="contact"><p><b id="cfgFooterTitle">শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p id="cfgFooterLine">📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p>© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b id="cfgCreditName">আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
+<div id="printArea" hidden></div>
 <dialog id="dlg"></dialog>
 
 <script>
@@ -186,6 +200,7 @@ const DEFAULT_CFG = {
   phone: '+880 1712 345678',
   email: 'info@shalgramclub.org',
   logo: '',
+  coverPhoto: '',
   about: 'শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন একটি সামাজিক ও মানবিক সংগঠন। আমাদের লক্ষ্য সমাজের অসহায়, গরিব ও দুস্থ মানুষের পাশে দাঁড়ানো এবং একটি মানবিক সমাজ গঠন করা।',
   s1Title: 'শালগ্রাম নবীন ক্লাব\nও স্বেচ্ছাসেবী সংগঠন',
   s1Pill: 'মানুষের পাশে, সমাজের জন্য',
@@ -256,6 +271,8 @@ function applySiteCfg(cfg) {
     document.querySelectorAll('.cfgLogoImg').forEach(im => { im.src = siteCfg.logo; });
   }
   if (siteCfg.actPhoto) $('cfgActPhoto').src = siteCfg.actPhoto;
+  const heroEl = document.querySelector('.hero');
+  if (siteCfg.coverPhoto) { heroEl.style.backgroundImage = `url(${siteCfg.coverPhoto})`; heroEl.classList.add('has-cover'); } else { heroEl.style.backgroundImage = ''; heroEl.classList.remove('has-cover'); }
 }
 
 async function loadSiteCfg() {
@@ -270,6 +287,18 @@ async function loadSiteCfg() {
       applySiteCfg(s.data());
       try { localStorage.setItem('snc_site_cfg', JSON.stringify(siteCfg)); } catch (_) {}
     }
+    const [nSnap, gSnap] = await Promise.all([
+      getDocs(collection(db, 'notices')).catch(() => null),
+      getDocs(collection(db, 'gallery')).catch(() => null)
+    ]);
+    if (nSnap && !nSnap.empty) {
+      const items = nSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      $('cfgNews').innerHTML = items.map(x => `<div class="notice-item"><b>${esc(x.title || 'নোটিশ')}</b><div class="muted">${esc(x.date || '')}</div><p style="margin:4px 0 0">${esc(x.body || '')}</p></div>`).join('');
+    }
+    if (gSnap && !gSnap.empty) {
+      const items = gSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      $('cfgGallery').innerHTML = `<div class="gal-grid">${items.map(x => `<div class="gal-card">${x.photo ? `<img src="${esc(x.photo)}" alt="">` : ''}<b>${esc(x.caption || '')}</b></div>`).join('')}</div>`;
+    }
   } catch (_) {}
 }
 loadSiteCfg();
@@ -277,8 +306,15 @@ loadSiteCfg();
 let cu = null, me = null, members = null, authOpen = false, authMode = 'login', signingUp = false;
 let tab = localStorage.getItem('snc_tab') || 'profile';
 const setTab = k => { tab = k; try { localStorage.setItem('snc_tab', k); } catch (_) {} };
-const isAdmin = () => ['admin', 'superadmin'].includes(me?.role);
+const SECTORS = [['ledger','📒 হিসাব-নিকাশ'],['members','👥 সদস্য ও আইডি'],['founders','🏛️ প্রতিষ্ঠাতা'],['notices','📢 নোটিশ'],['gallery','🖼️ গ্যালারি'],['site','🎨 কভার, লোগো ও সাইট']];
 const isSup = () => me?.role === 'superadmin';
+const canSector = sec => {
+  if (isSup()) return true;
+  if (me?.role !== 'admin') return false;
+  const list = Array.isArray(me?.adminSectors) ? me.adminSectors : [];
+  return list.includes(sec);
+};
+const isAdmin = () => isSup() || (me?.role === 'admin' && (Array.isArray(me?.adminSectors) ? me.adminSectors.length > 0 : true));
 
 function resizeImage(file, size = 240) {
   return new Promise((res, rej) => {
@@ -356,8 +392,11 @@ async function renderPortal() {
   if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।</p>`; return; }
 
   const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা']];
-  if (isAdmin()) T.push(['ledger', '📒 হিসাব-নিকাশ'], ['manage', '🛡️ সদস্য ও আইডি লিস্ট']);
-  if (isSup()) T.push(['site', '⚙️ সম্পূর্ণ সাইট কন্ট্রোল']);
+  if (canSector('ledger')) T.push(['ledger', '📒 হিসাব-নিকাশ']);
+  if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
+  if (canSector('notices')) T.push(['notices', '📢 নোটিশ ম্যানেজার']);
+  if (canSector('gallery')) T.push(['gallery', '🖼️ গ্যালারি ম্যানেজার']);
+  if (canSector('site')) T.push(['site', '⚙️ কভার, লোগো ও সাইট']);
   if (!T.some(t => t[0] === tab)) setTab('profile');
 
   const roleHint = !isAdmin()
@@ -365,7 +404,7 @@ async function renderPortal() {
     : '';
 
   box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span></h2>${roleHint}<div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
-  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab, site: siteTab}[tab])(); }
+  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
   catch (e) { console.error(e); $('tabBody').innerHTML = `<p class="exp">তথ্য আনা যায়নি: ${esc(errMsg(e))}</p>`; }
 }
 
@@ -385,7 +424,7 @@ async function profileTab() {
 }
 
 async function siteTab() {
-  if (!isSup()) return $('tabBody').innerHTML = '<p class="exp">শুধুমাত্র সুপার অ্যাডমিন সম্পূর্ণ সাইট কন্ট্রোল করতে পারেন।</p>';
+  if (!canSector('site')) return $('tabBody').innerHTML = '<p class="exp">আপনার এই সেক্টরে (কভার, লোগো ও সাইট) কাজের অনুমতি নেই।</p>';
   const c = siteCfg;
   $('tabBody').innerHTML = `
     <h3>সম্পূর্ণ হোমপেজ, লোগো, লেখা ও ছবি কন্ট্রোল</h3>
@@ -421,17 +460,53 @@ async function siteTab() {
       <div class="full"><label>কমিটি কার্ড লেখা</label><textarea name="committee" rows="2">${esc(c.committee)}</textarea></div>
       <div class="full"><label>গ্যালারি কার্ড লেখা</label><textarea name="gallery" rows="2">${esc(c.gallery)}</textarea></div>
       <div><label>নতুন লোগো ছবি (ঐচ্ছিক)</label><input type="file" name="logoFile" accept="image/*"></div>
+      <div><label>নতুন কভার ফটো / হিরো ব্যাকগ্রাউন্ড (ঐচ্ছিক)</label><input type="file" name="coverFile" accept="image/*"></div>
       <div><label>নতুন কার্যক্রমের ছবি (ঐচ্ছিক)</label><input type="file" name="actFile" accept="image/*"></div>
       <div class="full"><button type="submit">সব পরিবর্তন সংরক্ষণ করুন</button></div>
     </form>
   `;
 }
 
+
+async function noticesTab() {
+  if (!canSector('notices')) return $('tabBody').innerHTML = '<p class="exp">নোটিশ ম্যানেজ করার অনুমতি নেই।</p>';
+  const s = await getDocs(collection(db, 'notices'));
+  const N = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const today = new Date().toISOString().slice(0, 10);
+  $('tabBody').innerHTML = `
+    <h3>নতুন নোটিশ প্রকাশ করুন</h3>
+    <form data-form="addNotice" class="fg">
+      <div><label>শিরোনাম *</label><input name="title" required placeholder="যেমন: জরুরি সাধারণ সভা"></div>
+      <div><label>তারিখ</label><input type="date" name="date" value="${today}"></div>
+      <div class="full"><label>বিস্তারিত *</label><textarea name="body" rows="3" required></textarea></div>
+      <div class="full"><button type="submit">নোটিশ প্রকাশ করুন</button></div>
+    </form>
+    <h3>প্রকাশিত নোটিশ (${bn(N.length)})</h3>
+    ${N.map(x => `<div class="notice-item"><b>${esc(x.title)}</b> <span class="muted">${esc(x.date || '')}</span><p style="margin:6px 0">${esc(x.body)}</p><button type="button" class="sm danger" data-act="delNotice" data-v="${x.id}">মুছুন</button></div>`).join('') || '<p class="muted">কোনো নোটিশ নেই।</p>'}
+  `;
+}
+
+async function galleryTab() {
+  if (!canSector('gallery')) return $('tabBody').innerHTML = '<p class="exp">গ্যালারি ম্যানেজ করার অনুমতি নেই।</p>';
+  const s = await getDocs(collection(db, 'gallery'));
+  const G = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  $('tabBody').innerHTML = `
+    <h3>গ্যালারিতে নতুন ছবি যোগ করুন</h3>
+    <form data-form="addGallery" class="fg">
+      <div class="full"><label>ক্যাপশন / বিবরণ</label><input name="caption" placeholder="যেমন: শীতবস্ত্র বিতরণ ২০২৬"></div>
+      <div class="full"><label>ছবি নির্বাচন করুন *</label><input type="file" name="photoFile" accept="image/*" required></div>
+      <div class="full"><button type="submit">গ্যালারিতে যোগ করুন</button></div>
+    </form>
+    <h3>গ্যালারির ছবি (${bn(G.length)})</h3>
+    <div class="gal-grid">${G.map(x => `<div class="gal-card">${x.photo ? `<img src="${esc(x.photo)}" alt="">` : ''}<div>${esc(x.caption || '')}</div><button type="button" class="sm danger" style="margin-top:6px" data-act="delGallery" data-v="${x.id}">মুছুন</button></div>`).join('') || '<p class="muted">কোনো ছবি নেই।</p>'}</div>
+  `;
+}
+
 async function foundersTab() {
   const s = await getDocs(collection(db, 'founders'));
   const F = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0));
-  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<b>${esc(f.name)}</b><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${isAdmin() ? `<button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
-    (isAdmin() ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
+  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<b>${esc(f.name)}</b><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${canSector('founders') ? `<button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
+    (canSector('founders') ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
 }
 
 async function membersTab() {
@@ -510,13 +585,35 @@ async function manageTab() {
 
   $('tabBody').innerHTML = `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
     (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="${esc(u.memberId || ('SNC-' + String(nextNo + i).padStart(3, '0')))}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
-    `<h3>সব সদস্য</h3>${isSup() ? '' : '<p class="muted">ভূমিকা (অ্যাডমিন/সদস্য) বদলানো শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা</th><th></th></tr>${rest.map(u => `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`).join('')}</table></div>` +
+    `<h3>সব সদস্য ও বায়োডাটা ফরম লিস্ট (ক্লিক করলে পূর্ণ বায়োডাটা ও PDF প্রিন্ট)</h3>${isSup() ? '<p class="muted">প্রতিটি সদস্যের পাশে <b>বায়োডাটা ফরম</b> চাপলে তার পূর্ণ ফরম সম্পাদনা করা যাবে। অ্যাডমিনদের জন্য আলাদা সেক্টর টিক দিয়ে সেভ করুন।</p>' : '<p class="muted">ভূমিকা ও সেক্টর নির্ধারণ শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা ও সেক্টর</th><th>বায়োডাটা ও অবস্থা</th></tr>${rest.map(u => {
+      const secs = Array.isArray(u.adminSectors) ? u.adminSectors : [];
+      const secBoxes = isSup() && u.role === 'admin'
+        ? `<div class="sec-grid">${SECTORS.map(([sk, sl]) => `<label><input type="checkbox" data-sec-uid="${u.uid}" data-sec="${sk}" ${secs.includes(sk) ? 'checked' : ''}>${sl}</label>`).join('')}</div><button type="button" class="sm" style="margin-top:4px" data-act="saveSectors" data-v="${u.uid}">সেক্টর সেভ</button>`
+        : (u.role === 'admin' ? `<div class="muted">${secs.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ') || 'সব'}</div>` : '');
+      return `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`;
+    }).join('')}</table></div>` +
     idManagerHTML;
 }
 
+let _dlgMember = null;
 function showMember(m) {
+  if (!m) return; _dlgMember = m;
+  $('dlg').innerHTML = `<div style="text-align:center">${avatar(m.photo, 100)}<h2 style="margin:6px 0">${esc(m.name)}</h2><span class="tag">${esc(m.memberId || '')}</span></div><dl>${FIELDS.slice(1).map(([k, l]) => m[k] ? `<dt>${l}</dt><dd>${esc(m[k])}</dd>` : '').join('')}${m.email ? `<dt>ই-মেইল</dt><dd>${esc(m.email)}</dd>` : ''}</dl><p style="text-align:right;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" style="background:#1565c0" data-act="printBiodata" data-v="${esc(m.uid || '')}">🖨️ PDF / প্রিন্ট বায়োডাটা</button><button type="button" onclick="document.getElementById('dlg').close()">বন্ধ করুন</button></p>`;
+  $('dlg').showModal();
+}
+
+function openBiodataForm(m) {
   if (!m) return;
-  $('dlg').innerHTML = `<div style="text-align:center">${avatar(m.photo, 100)}<h2 style="margin:6px 0">${esc(m.name)}</h2><span class="tag">${esc(m.memberId || '')}</span></div><dl>${FIELDS.slice(1).map(([k, l]) => m[k] ? `<dt>${l}</dt><dd>${esc(m[k])}</dd>` : '').join('')}${m.email ? `<dt>ই-মেইল</dt><dd>${esc(m.email)}</dd>` : ''}</dl><p style="text-align:right"><button type="button" onclick="document.getElementById('dlg').close()">বন্ধ করুন</button></p>`;
+  $('dlg').innerHTML = `<h3>সদস্যের বায়োডাটা ফরম (${esc(m.name)})</h3>
+    <form data-form="editMemberBiodata" data-uid="${esc(m.uid)}" class="fg">
+      <div><label>সদস্য আইডি</label><input name="memberId" value="${esc(m.memberId || '')}" placeholder="SNC-002"></div>
+      ${FIELDS.map(([k, l, r]) => field(k, l, m[k], r)).join('')}
+      ${photoField(m.photo)}
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
+        <button type="submit" class="sm">বায়োডাটা সংরক্ষণ</button>
+      </div>
+    </form>`;
   $('dlg').showModal();
 }
 
@@ -535,6 +632,13 @@ document.addEventListener('click', async e => {
     else if (a === 'tab') { setTab(v); await renderPortal(); }
     else if (a === 'member') showMember((await loadMembers()).find(m => m.uid === v));
     else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
+    else if (a === 'editMember') openBiodataForm(window._U.find(m => m.uid === v));
+    else if (a === 'saveSectors') {
+      if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সেক্টর সেভ করতে পারেন।');
+      const checked = [...document.querySelectorAll(`input[data-sec-uid="${v}"]:checked`)].map(el => el.dataset.sec);
+      await updateDoc(doc(db, 'users', v), {adminSectors: checked});
+      members = null; alert('অ্যাডমিন সেক্টর সংরক্ষিত হয়েছে ✔'); await renderPortal();
+    }
     else if (a === 'approve') {
       const id = normId($('mid-' + v).value); if (!id) return alert('সদস্য আইডি দিন');
       const ref = doc(db, 'memberIds', id);
@@ -560,6 +664,31 @@ document.addEventListener('click', async e => {
     }
     else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
     else if (a === 'delFounder') { if (confirm('এই প্রতিষ্ঠাতার তথ্য মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); } }
+    else if (a === 'delNotice') { if (confirm('এই নোটিশ মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'notices', v)); await renderPortal(); await loadSiteCfg(); } }
+    else if (a === 'delGallery') { if (confirm('এই ছবি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'gallery', v)); await renderPortal(); await loadSiteCfg(); } }
+    else if (a === 'printBiodata') {
+      const m = _dlgMember || (window._U || []).find(x => x.uid === v) || (members || []).find(x => x.uid === v);
+      if (!m) return alert('বায়োডাটা পাওয়া যায়নি।');
+      const pa = $('printArea');
+      pa.innerHTML = `
+        <div style="max-width:720px;margin:0 auto;border:2px solid #0a7a2b;border-radius:12px;padding:24px">
+          <div style="display:flex;align-items:center;gap:16px;border-bottom:2px solid #0a7a2b;padding-bottom:14px;margin-bottom:16px">
+            ${avatar(m.photo, 96)}
+            <div>
+              <h1 style="margin:0;color:#0a6a27;font-size:24px">${esc(siteCfg.title.replace(/\n/g,' '))}</h1>
+              <div style="font-weight:700;margin-top:4px">সদস্য বায়োডাটা — ${esc(m.name)} (${esc(m.memberId || 'আইডি নেই')})</div>
+            </div>
+          </div>
+          <table style="width:100%;border-collapse:collapse">
+            ${FIELDS.map(([k, l]) => `<tr><th style="width:35%;text-align:left;padding:8px;border:1px solid #cde3d3">${l}</th><td style="padding:8px;border:1px solid #cde3d3">${esc(m[k] || '—')}</td></tr>`).join('')}
+            <tr><th style="text-align:left;padding:8px;border:1px solid #cde3d3">ই-মেইল</th><td style="padding:8px;border:1px solid #cde3d3">${esc(m.email || '—')}</td></tr>
+          </table>
+          <p style="margin-top:18px;font-size:12px;color:#555">প্রিন্ট/PDF তারিখ: ${new Date().toLocaleDateString('bn-BD')}</p>
+        </div>`;
+      pa.hidden = false;
+      window.print();
+      setTimeout(() => { pa.hidden = true; }, 500);
+    }
   } catch (err) { console.error(err); alert('কাজটি করা যায়নি: ' + errMsg(err)); }
 });
 
@@ -641,13 +770,35 @@ document.addEventListener('submit', async e => {
         stat1: d.stat1, stat2: d.stat2, stat3: d.stat3,
         news: d.news, accounts: d.accounts, committee: d.committee, gallery: d.gallery
       };
+      const coverFile = f.querySelector('input[name=coverFile]')?.files[0] || null;
       if (logoFile) nextCfg.logo = await resizeImage(logoFile, 240);
+      if (coverFile) nextCfg.coverPhoto = await resizeImage(coverFile, 900);
       if (actFile) nextCfg.actPhoto = await resizeImage(actFile, 480);
       await setDoc(doc(db, 'siteConfig', 'home'), {...nextCfg, updatedAt: serverTimestamp(), updatedBy: cu.uid}, {merge: true});
       applySiteCfg(nextCfg);
       try { localStorage.setItem('snc_site_cfg', JSON.stringify(nextCfg)); } catch (_) {}
       alert('সম্পূর্ণ সাইট আপডেট হয়েছে ✔');
       await renderPortal();
+    } else if (kind === 'editMemberBiodata') {
+      if (!canSector('members')) throw new Error('বায়োডাটা সম্পাদনার অনুমতি নেই।');
+      const uid = f.dataset.uid;
+      const data = profileOf(d);
+      const mid = normId(d.memberId);
+      if (mid) data.memberId = mid;
+      if (d._file) data.photo = await resizeImage(d._file);
+      await updateDoc(doc(db, 'users', uid), data);
+      if (mid) await setDoc(doc(db, 'memberIds', mid), {used: true, claimedByUid: uid, claimedAt: serverTimestamp()}, {merge: true});
+      if (uid === cu.uid) { me = {...me, ...data}; updateHeader(); }
+      members = null; $('dlg').close(); alert('সদস্যের বায়োডাটা সংরক্ষিত হয়েছে ✔'); await renderPortal();
+    } else if (kind === 'addNotice') {
+      if (!canSector('notices')) throw new Error('নোটিশ প্রকাশের অনুমতি নেই।');
+      await addDoc(collection(db, 'notices'), {title: d.title, date: d.date || '', body: d.body, by: cu.uid, createdAt: serverTimestamp()});
+      alert('নোটিশ প্রকাশিত হয়েছে ✔'); await renderPortal(); await loadSiteCfg();
+    } else if (kind === 'addGallery') {
+      if (!canSector('gallery')) throw new Error('গ্যালারিতে ছবি যোগের অনুমতি নেই।');
+      const photo = d._file ? await resizeImage(d._file, 640) : '';
+      await addDoc(collection(db, 'gallery'), {caption: d.caption || '', photo, by: cu.uid, createdAt: serverTimestamp()});
+      alert('ছবি গ্যালারিতে যোগ হয়েছে ✔'); await renderPortal(); await loadSiteCfg();
     } else if (kind === 'founder') {
       const photo = d._file ? await resizeImage(d._file) : '';
       await addDoc(collection(db, 'founders'), {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0, photo, createdAt: serverTimestamp()});
