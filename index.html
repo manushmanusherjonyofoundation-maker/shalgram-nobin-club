@@ -92,6 +92,10 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
   .manage-table td{border:0;padding:4px 0;white-space:normal}
   .manage-table td:before{content:attr(data-label) " : ";font-weight:700;color:#075b24}
 }
+/* Floating Admin Panel Switch */
+#adminFloatBtn{position:fixed;right:14px;bottom:16px;z-index:50;background:linear-gradient(135deg,#064d21,#0a7a2b);color:#fff;border:2px solid #ffe27a;border-radius:30px;padding:10px 16px;font-size:14px;box-shadow:0 6px 18px #0004;display:inline-flex;align-items:center;gap:6px}
+#adminFloatBtn:hover{filter:brightness(1.08)}
+.admin-switch-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#eef7f0;border:1px solid #b8dec4;border-radius:10px;padding:8px 12px;margin-bottom:12px}
 </style></head>
 <body>
 <div class="topbar"><div class="wrap" id="topbarWrap">
@@ -108,7 +112,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 </div>
 <nav id="menu" aria-label="প্রধান নেভিগেশন">
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#rules">নীতিমালা</a><a href="#activities">কার্যক্রম</a><a href="#portal">সদস্য এলাকা</a><a href="#committee">কমিটি</a><a href="#news">নোটিশ</a><a href="#accounts">হিসাব-নিকাশ</a><a href="#gallery">গ্যালারি</a><a href="#contact">যোগাযোগ</a>
-<div class="me"><span id="who"></span><button type="button" class="mini loginTrigger" id="topAuth" data-mode="login">সদস্য লগইন</button><button type="button" class="mini loginTrigger" data-mode="admin" style="background:#0a4f22;color:#fff">🛡️ অ্যাডমিন লগইন</button></div>
+<div class="me"><span id="who"></span><button type="button" class="mini loginTrigger" id="topAuth" data-mode="login">সদস্য লগইন</button><button type="button" class="mini loginTrigger" id="topAdminBtn" data-mode="admin" style="background:#0a4f22;color:#fff">🛡️ অ্যাডমিন লগইন</button></div>
 </nav>
 </header>
 
@@ -161,6 +165,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 </div>
 </main>
 <footer class="contact" id="contact"><p><b id="cfgFooterTitle">শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p id="cfgFooterLine">📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p id="cfgFooterCopy">© সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b id="cfgCreditName">আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
+<button type="button" id="adminFloatBtn" hidden>🛠️ অ্যাডমিন প্যানেল</button>
 <div id="printArea" hidden></div>
 <dialog id="dlg"></dialog>
 
@@ -338,6 +343,8 @@ async function loadSiteCfg() {
 loadSiteCfg();
 
 let cu = null, me = null, members = null, authOpen = false, authMode = 'login', signingUp = false;
+let portalOpen = false;
+let adminMode = false;
 let tab = localStorage.getItem('snc_tab') || 'profile';
 const setTab = k => { tab = k; try { localStorage.setItem('snc_tab', k); } catch (_) {} };
 const SECTORS = [['ledger','📒 হিসাব-নিকাশ'],['members','👥 সদস্য ও আইডি'],['founders','🏛️ প্রতিষ্ঠাতা'],['notices','📢 নোটিশ'],['gallery','🖼️ গ্যালারি'],['site','🎨 কভার, লোগো ও সাইট']];
@@ -382,20 +389,108 @@ const avatar = (p, px = 40) => p ? `<img class="ph" style="width:${px}px;height:
 
 function updateHeader() {
   $('who').textContent = cu ? (me?.name || cu.email) + ' ' : '';
-  $('topAuth').textContent = cu ? 'আমার এলাকা' : 'সদস্য লগইন';
+  $('topAuth').textContent = cu ? (portalOpen ? 'সদস্য এলাকা বন্ধ করুন' : 'সদস্য এলাকা') : 'সদস্য লগইন';
+  const admBtn = $('topAdminBtn');
+  if (admBtn) {
+    if (cu && isAdmin()) {
+      admBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ' : '🛠️ অ্যাডমিন প্যানেল';
+      admBtn.hidden = false;
+    } else if (cu) {
+      admBtn.hidden = true;
+    } else {
+      admBtn.textContent = '🛡️ অ্যাডমিন লগইন';
+      admBtn.hidden = false;
+    }
+  }
+  const floatBtn = $('adminFloatBtn');
+  if (floatBtn) {
+    if (cu && isAdmin()) {
+      floatBtn.hidden = false;
+      floatBtn.textContent = (portalOpen && adminMode) ? '👁️ সাধারণ ভিউ (প্যানেল বন্ধ)' : '🛠️ অ্যাডমিন প্যানেল';
+    } else {
+      floatBtn.hidden = true;
+    }
+  }
 }
-document.querySelectorAll('.loginTrigger').forEach(b => b.addEventListener('click', () => {
+
+if ($('adminFloatBtn')) {
+  $('adminFloatBtn').addEventListener('click', async () => {
+    if (!cu || !isAdmin()) return;
+    if (portalOpen && adminMode) {
+      portalOpen = false;
+      adminMode = false;
+      updateHeader();
+      await renderPortal();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    } else {
+      portalOpen = true;
+      adminMode = true;
+      updateHeader();
+      await renderPortal();
+      $('portal').scrollIntoView();
+    }
+  });
+}
+
+document.querySelectorAll('.loginTrigger').forEach(b => b.addEventListener('click', async () => {
   if (!READY) return alert('Firebase সেটআপ এখনো বাকি আছে।');
-  if (!cu) { authOpen = true; authMode = b.dataset.mode || 'login'; renderPortal(); }
+  const mode = b.dataset.mode || 'login';
+  if (!cu) {
+    authOpen = true;
+    authMode = mode;
+    portalOpen = false;
+    await renderPortal();
+    $('portal').scrollIntoView();
+    return;
+  }
+  if (b.id === 'topAdminBtn' && isAdmin()) {
+    if (portalOpen && adminMode) {
+      portalOpen = false;
+      adminMode = false;
+    } else {
+      portalOpen = true;
+      adminMode = true;
+    }
+    updateHeader();
+    await renderPortal();
+    if (portalOpen) $('portal').scrollIntoView();
+    return;
+  }
+  if (b.id === 'topAuth') {
+    portalOpen = !portalOpen;
+    if (!portalOpen) adminMode = false;
+    updateHeader();
+    await renderPortal();
+    if (portalOpen) $('portal').scrollIntoView();
+    return;
+  }
+  portalOpen = true;
+  updateHeader();
+  await renderPortal();
   $('portal').scrollIntoView();
 }));
+
 if (READY) onAuthStateChanged(auth, async u => {
   if (signingUp) return;
   cu = u; me = null; members = null;
-  if (u) { try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); } authOpen = false; }
+  if (u) {
+    try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); }
+    authOpen = false;
+    // সুপার অ্যাডমিন/অ্যাডমিন ঢুকলে ডিফল্টভাবে সাধারণ ভিউ দেখাবে, বাটনে চাপলেই অ্যাডমিন প্যানেল খুলবে
+    if (isAdmin()) {
+      portalOpen = false;
+      adminMode = false;
+    } else {
+      portalOpen = true;
+      adminMode = false;
+    }
+  } else {
+    portalOpen = false;
+    adminMode = false;
+  }
   updateHeader();
   await renderPortal();
-  if (u) $('portal').scrollIntoView();
+  if (u && portalOpen) $('portal').scrollIntoView();
 });
 
 function field(k, l, v, req) {
@@ -433,26 +528,37 @@ function authHTML() {
 
 async function renderPortal() {
   const box = $('portalBody');
-  $('portal').hidden = !(cu || authOpen);
+  $('portal').hidden = !((cu && portalOpen) || authOpen);
   if (!cu) { box.innerHTML = authOpen ? authHTML() : ''; return; }
-  const bar = `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="logout">লগআউট</button></p>`;
+  if (!portalOpen) { box.innerHTML = ''; return; }
+  const bar = `<div class="admin-switch-bar">
+    <div>
+      ${isAdmin() ? `<button type="button" class="sm" style="background:${adminMode ? '#1565c0' : '#0a6a27'}" data-act="toggleAdminMode">${adminMode ? '👁️ সদস্য ভিউতে ফিরুন (এডিট বন্ধ)' : '🛠️ এডিট / অ্যাডমিন মোড চালু করুন'}</button>` : '<span class="muted">সদস্য এলাকা</span>'}
+    </div>
+    <div>
+      <button type="button" class="sm" style="background:#456" data-act="closePortal">✖ বন্ধ করুন</button>
+      <button type="button" class="sm danger" data-act="logout">লগআউট</button>
+    </div>
+  </div>`;
   if (!me) { box.innerHTML = bar + `<h2>প্রোফাইল সম্পূর্ণ করুন</h2><p class="muted">লগইন: ${esc(cu.email)} • UID: <code>${esc(cu.uid)}</code></p>` + formHTML({}, 'complete', 'আবেদন জমা দিন'); return; }
   if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। আপনার <b>${esc(me.memberId || '')}</b> আইডিটি লক করা হয়েছে। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে।</p>`; return; }
   if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।</p>`; return; }
 
   const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা']];
-  if (canSector('ledger')) T.push(['ledger', '📒 হিসাব-নিকাশ']);
-  if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
-  if (canSector('notices')) T.push(['notices', '📢 নোটিশ ম্যানেজার']);
-  if (canSector('gallery')) T.push(['gallery', '🖼️ গ্যালারি ম্যানেজার']);
-  if (canSector('site')) T.push(['site', '⚙️ কভার, লোগো ও সাইট']);
+  if (adminMode) {
+    if (canSector('ledger')) T.push(['ledger', '📒 হিসাব-নিকাশ']);
+    if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
+    if (canSector('notices')) T.push(['notices', '📢 নোটিশ ম্যানেজার']);
+    if (canSector('gallery')) T.push(['gallery', '🖼️ গ্যালারি ম্যানেজার']);
+    if (canSector('site')) T.push(['site', '⚙️ কভার, লোগো ও সাইট']);
+  }
   if (!T.some(t => t[0] === tab)) setTab('profile');
 
   const roleHint = !isAdmin()
     ? `<div class="warnbox"><b>নোট:</b> আপনার অ্যাকাউন্টের বর্তমান ভূমিকা <b>${esc(ROLE[me.role] || me.role || 'সদস্য')}</b> (UID: <code>${esc(cu.uid)}</code>)। সদস্য লিস্ট, আইডি তৈরি ও সম্পূর্ণ সাইট কন্ট্রোল দেখতে Firestore-এ <code>users/${esc(cu.uid)}</code> ডকুমেন্টে <code>role: "superadmin"</code> ও <code>status: "approved"</code> থাকতে হবে।</div>`
     : '';
 
-  box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span></h2>${roleHint}<div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
+  box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span> ${adminMode ? '<span class="tag" style="background:#ffe27a;color:#4a3500">এডিট মোড চালু</span>' : ''}</h2>${roleHint}<div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
   try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
   catch (e) { console.error(e); $('tabBody').innerHTML = `<p class="exp">তথ্য আনা যায়নি: ${esc(errMsg(e))}</p>`; }
 }
@@ -466,7 +572,7 @@ async function loadMembers() {
 }
 
 async function profileTab() {
-  const idInput = isSup()
+  const idInput = (isSup() && adminMode)
     ? `<div style="margin:8px 0;max-width:260px"><label><b>সদস্য আইডি (সুপার অ্যাডমিন এডিট করতে পারবেন)</b></label><input id="myMemberId" value="${esc(me.memberId || 'SNC-001')}" placeholder="SNC-001"></div>`
     : `<p><b>সদস্য আইডি:</b> ${esc(me.memberId || '—')}</p>`;
   $('tabBody').innerHTML = `<p><b>ই-মেইল:</b> ${esc(me.email)} &nbsp; <b>UID:</b> <code>${esc(cu.uid)}</code></p>${idInput}<h3>বায়োডাটা ও ছবি সম্পাদনা</h3>` + formHTML(me, 'edit', 'সংরক্ষণ করুন');
@@ -557,8 +663,31 @@ async function galleryTab() {
 async function foundersTab() {
   const s = await getDocs(collection(db, 'founders'));
   const F = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0));
-  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<b>${esc(f.name)}</b><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${canSector('founders') ? `<button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
-    (canSector('founders') ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
+  window._F = F;
+  const showEdit = canSector('founders') && adminMode;
+  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<br><b>${esc(f.name)}</b><br><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${showEdit ? `<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap"><button type="button" class="sm" style="background:#1565c0" data-act="editFounder" data-v="${f.id}">✏️ সম্পাদনা</button><button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button></div>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
+    (showEdit ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
+}
+
+function openEditFounderModal(f) {
+  if (!f) return;
+  $('dlg').innerHTML = `<h3>প্রতিষ্ঠাতার তথ্য ও ছবি সম্পাদনা</h3>
+    <form data-form="editFounder" data-id="${esc(f.id)}" class="fg">
+      <div><label>নাম *</label><input name="name" required value="${esc(f.name || '')}"></div>
+      <div><label>পদবি</label><input name="title" value="${esc(f.title || '')}"></div>
+      <div><label>ক্রম নম্বর</label><input name="order" type="number" value="${esc(f.order ?? 1)}"></div>
+      <div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3">${esc(f.bio || '')}</textarea></div>
+      <div class="full">
+        <label>প্রোফাইল ছবি / লোগো (নতুন ছবি না দিলে আগের ছবিই থাকবে)</label>
+        ${f.photo ? `<div style="margin-bottom:6px">${avatar(f.photo, 70)}</div>` : ''}
+        <input type="file" name="photoFile" accept="image/*">
+      </div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
+        <button type="submit" class="sm">আপডেট সংরক্ষণ</button>
+      </div>
+    </form>`;
+  $('dlg').showModal();
 }
 
 async function membersTab() {
@@ -687,8 +816,10 @@ document.addEventListener('click', async e => {
   e.preventDefault();
   const a = b.dataset.act, v = b.dataset.v;
   try {
-    if (a === 'logout') { await signOut(auth); authOpen = false; }
+    if (a === 'logout') { await signOut(auth); authOpen = false; portalOpen = false; adminMode = false; }
     else if (a === 'closeAuth') { authOpen = false; await renderPortal(); }
+    else if (a === 'closePortal') { portalOpen = false; adminMode = false; updateHeader(); await renderPortal(); }
+    else if (a === 'toggleAdminMode') { adminMode = !adminMode; updateHeader(); await renderPortal(); }
     else if (a === 'authMode') { authMode = v; await renderPortal(); }
     else if (a === 'reset') {
       const em = $('loginEmail').value.trim(); if (!em) return alert('আগে উপরের ঘরে আপনার ই-মেইল লিখুন।');
@@ -698,6 +829,7 @@ document.addEventListener('click', async e => {
     else if (a === 'member') showMember((await loadMembers()).find(m => m.uid === v));
     else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
     else if (a === 'editMember') openBiodataForm(window._U.find(m => m.uid === v));
+    else if (a === 'editFounder') openEditFounderModal((window._F || []).find(f => f.id === v));
     else if (a === 'saveSectors') {
       if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সেক্টর সেভ করতে পারেন।');
       const checked = [...document.querySelectorAll(`input[data-sec-uid="${v}"]:checked`)].map(el => el.dataset.sec);
@@ -789,7 +921,7 @@ document.addEventListener('submit', async e => {
       const cred = await signInWithEmailAndPassword(auth, d.email, d.password);
       const s = await getDoc(doc(db, 'users', cred.user.uid)), u = s.exists() ? s.data() : null;
       if (!(u && u.status === 'approved' && ['admin', 'superadmin'].includes(u.role))) {
-        await signOut(auth); authOpen = true; authMode = 'admin'; await renderPortal();
+        await signOut(auth); authOpen = true; authMode = 'admin'; portalOpen = false; adminMode = false; await renderPortal();
         alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়। সদস্য হিসেবে লগইন করুন।');
       }
     } else if (kind === 'register') {
@@ -812,7 +944,7 @@ document.addEventListener('submit', async e => {
           tx.update(ref, {used: true, claimedByUid: cred.user.uid, claimedEmail: cred.user.email, claimedAt: serverTimestamp()});
           tx.set(doc(db, 'users', cred.user.uid), userData);
         });
-        cu = cred.user; me = userData; authOpen = false;
+        cu = cred.user; me = userData; authOpen = false; portalOpen = true; adminMode = false;
       } catch (txErr) {
         if (cred?.user) { try { await signOut(auth); } catch (_) {} }
         throw txErr;
@@ -909,6 +1041,15 @@ document.addEventListener('submit', async e => {
     } else if (kind === 'founder') {
       const photo = d._file ? await resizeImage(d._file) : '';
       await addDoc(collection(db, 'founders'), {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0, photo, createdAt: serverTimestamp()});
+      await renderPortal();
+    } else if (kind === 'editFounder') {
+      if (!canSector('founders')) throw new Error('প্রতিষ্ঠাতার তথ্য সম্পাদনার অনুমতি নেই।');
+      const id = f.dataset.id;
+      const updateData = {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0};
+      if (d._file) updateData.photo = await resizeImage(d._file);
+      await updateDoc(doc(db, 'founders', id), updateData);
+      $('dlg').close();
+      alert('প্রতিষ্ঠাতার তথ্য ও ছবি আপডেট হয়েছে ✔');
       await renderPortal();
     } else if (kind === 'ledger') {
       const chanda = d.cat === 'chanda', amount = Math.round(Number(d.amount));
