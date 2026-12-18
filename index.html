@@ -157,7 +157,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 <section class="card" id="gallery"><div class="ch">🖼️ ছবি ও গ্যালারি</div><div class="cb"><p id="cfgGallery">সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।</p></div></section>
 </div>
 
-<div class="fbar"><div class="soc"><a href="#" style="background:#1877f2" aria-label="Facebook">f</a><a href="#" style="background:#e62117" aria-label="YouTube">▶</a><a href="#" style="background:#25d366" aria-label="WhatsApp">✆</a></div><div class="pillbtn">💛 মানবতার সেবায় এগিয়ে আসুন</div></div>
+<div class="fbar"><div class="soc"><a id="socFb" href="#" hidden style="background:#1877f2" aria-label="Facebook">f</a><a id="socYt" href="#" hidden style="background:#e62117" aria-label="YouTube">▶</a><a id="socWa" href="#" hidden style="background:#25d366" aria-label="WhatsApp">✆</a></div><div class="pillbtn">💛 মানবতার সেবায় এগিয়ে আসুন</div></div>
 </div>
 </main>
 <footer class="contact" id="contact"><p><b id="cfgFooterTitle">শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p id="cfgFooterLine">📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p id="cfgFooterCopy">© সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b id="cfgCreditName">আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
@@ -239,7 +239,10 @@ const DEFAULT_CFG = {
   committee: 'কমিটির সদস্যদের তথ্য এখানে যোগ করা যাবে। প্রতিষ্ঠাতাবৃন্দের পরিচিতি শুধু অনুমোদিত সদস্যরা সদস্য এলাকায় দেখতে পান।',
   gallery: 'সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।',
   creditName: 'আলামিন হোসেন বিদ্যুৎ',
-  estDate: ''
+  estDate: '',
+  facebook: '',
+  youtube: '',
+  whatsapp: ''
 };
 let siteCfg = {...DEFAULT_CFG};
 
@@ -280,6 +283,12 @@ function applySiteCfg(cfg) {
   setText('cfgFooterTitle', siteCfg.title.replace(/\n/g, ' '));
   setHtml('cfgFooterLine', `📍 ${esc(siteCfg.location)} &nbsp; 📞 ${esc(siteCfg.phone)} &nbsp; ✉️ ${esc(siteCfg.email)}`);
   setText('cfgCreditName', siteCfg.creditName);
+  const httpUrl = u => { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; };
+  const waUrl = v => { v = String(v || '').trim(); if (/^https?:\/\//i.test(v)) return v; const dg = v.replace(/\D/g, ''); return dg ? 'https://wa.me/' + dg : ''; };
+  [['socFb', httpUrl(siteCfg.facebook)], ['socYt', httpUrl(siteCfg.youtube)], ['socWa', waUrl(siteCfg.whatsapp)]].forEach(([id, url]) => {
+    const a = $(id); if (!a) return;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false; } else { a.hidden = true; }
+  });
   setText('cfgFooterCopy', (siteCfg.estDate ? 'স্থাপিত: ' + siteCfg.estDate + ' • ' : '') + '© সর্বস্বত্ব সংরক্ষিত');
   if (siteCfg.logo) {
     const logoEl = $('cfgLogo');
@@ -477,6 +486,9 @@ async function siteTab() {
       <div><label>ই-মেইল</label><input name="email" value="${esc(c.email)}"></div>
       <div><label>ক্রেডিট নাম (ফুটার)</label><input name="creditName" value="${esc(c.creditName)}"></div>
       <div><label>স্থাপিত তারিখ / সাল (ফুটার)</label><input name="estDate" value="${esc(c.estDate)}" placeholder="যেমন: ১৫ মার্চ ২০২০"></div>
+      <div class="full"><label>ফেসবুক পেজের লিংক</label><input name="facebook" type="url" value="${esc(c.facebook)}" placeholder="https://www.facebook.com/..."></div>
+      <div class="full"><label>ইউটিউব চ্যানেলের লিংক</label><input name="youtube" type="url" value="${esc(c.youtube)}" placeholder="https://www.youtube.com/..."></div>
+      <div class="full"><label>হোয়াটসঅ্যাপ নম্বর (বা লিংক)</label><input name="whatsapp" value="${esc(c.whatsapp)}" placeholder="যেমন: 8801712345678"></div>
       <div class="full"><label>আমাদের সম্পর্কে লেখা</label><textarea name="about" rows="3">${esc(c.about)}</textarea></div>
       <div><label>স্লাইড ১ শিরোনাম</label><input name="s1Title" value="${esc(c.s1Title.replace(/\n/g, ' '))}"></div>
       <div><label>স্লাইড ১ উক্তি</label><input name="s1Quote" value="${esc(c.s1Quote)}"></div>
@@ -828,7 +840,7 @@ document.addEventListener('submit', async e => {
       const nextCfg = {
         ...siteCfg,
         title: d.title, slogan: d.slogan, location: d.location, phone: d.phone, email: d.email,
-        creditName: d.creditName, estDate: d.estDate, about: d.about,
+        creditName: d.creditName, estDate: d.estDate, facebook: d.facebook, youtube: d.youtube, whatsapp: d.whatsapp, about: d.about,
         s1Title: d.s1Title, s1Quote: d.s1Quote,
         s2Title: d.s2Title, s2Quote: d.s2Quote,
         s3Title: d.s3Title, s3Quote: d.s3Quote,
