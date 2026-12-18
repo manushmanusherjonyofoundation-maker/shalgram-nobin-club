@@ -762,7 +762,15 @@ async function mineTab() {
 
 async function chandaReqTab() {
   if (!canSector('ledger')) return $('tabBody').innerHTML = '<p class="exp">চাঁদার অনুরোধ যাচাই করার অনুমতি নেই।</p>';
-  const s = await getDocs(collection(db, 'chandaRequests'));
+  let s;
+  try {
+    s = await getDocs(collection(db, 'chandaRequests'));
+  } catch (err) {
+    if (err?.code === 'permission-denied') {
+      return $('tabBody').innerHTML = `<div class="warnbox"><b>Firestore Rules অনুমতি নেই (chandaRequests):</b> Firebase Console → Firestore Database → Rules-এ <code>chandaRequests</code>-এর জন্য <code>read</code> ও <code>update</code> অনুমতি যুক্ত করে Publish করুন।</div>`;
+    }
+    throw err;
+  }
   const R = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
   window._CR = R;
   const pending = R.filter(x => x.status === 'pending');
@@ -1188,7 +1196,11 @@ document.addEventListener('submit', async e => {
       alert('সদস্য আইডি লিস্ট আপডেট হয়েছে ✔');
       await renderPortal();
     }
-  } catch (err) { console.error(err); alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
+  } catch (err) {
+    console.error(err);
+    const extra = err?.code === 'permission-denied' ? '\n\nFirestore Rules-এ chandaRequests / ledger অনুমতি চেক করুন।' : '';
+    alert('সম্পন্ন করা যায়নি: ' + errMsg(err) + extra);
+  }
   btn.disabled = false;
 });
 </script>
