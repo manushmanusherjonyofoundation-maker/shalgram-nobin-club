@@ -150,7 +150,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a,button'))m.classList.remov
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,runTransaction,collection,query,where,getDocs,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ====== ধাপ ১: Firebase থেকে পাওয়া config এখানে বসান (README দেখুন) ====== */
 const firebaseConfig = {
@@ -177,8 +177,11 @@ const BLOOD = ['', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 const ROLE = {member: 'সদস্য', admin: 'অ্যাডমিন', superadmin: 'সুপার অ্যাডমিন'};
 const ERR = {'auth/email-already-in-use': 'এই ই-মেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।', 'auth/invalid-credential': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/wrong-password': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/user-not-found': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/weak-password': 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', 'auth/invalid-email': 'ই-মেইল ঠিক নয়।', 'auth/too-many-requests': 'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।', 'auth/network-request-failed': 'ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'permission-denied': 'এই কাজের অনুমতি নেই।'};
 const errMsg = e => ERR[e.code] || e.message || e.code || 'অজানা সমস্যা';
+const normId = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '');
 
-let cu = null, me = null, tab = 'profile', members = null, authOpen = false, authMode = 'login', signingUp = false;
+let cu = null, me = null, members = null, authOpen = false, authMode = 'login', signingUp = false;
+let tab = localStorage.getItem('snc_tab') || 'profile';
+const setTab = k => { tab = k; try { localStorage.setItem('snc_tab', k); } catch (_) {} };
 const isAdmin = () => ['admin', 'superadmin'].includes(me?.role);
 const isSup = () => me?.role === 'superadmin';
 
@@ -227,7 +230,11 @@ function field(k, l, v, req) {
 }
 const photoField = cur => `<div class="full"><label>প্রোফাইল ছবি</label>${cur ? avatar(cur, 70) : ''}<input type="file" name="photoFile" accept="image/*"></div>`;
 function formHTML(v, kind, btn) {
-  const cred = kind === 'register' ? `<div><label>ই-মেইল *</label><input type="email" name="email" required autocomplete="email"></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>` : '';
+  const cred = kind === 'register'
+    ? `<div><label>সদস্য আইডি * (অ্যাডমিনের দেওয়া)</label><input type="text" name="memberId" required placeholder="যেমন: SNC-002" style="text-transform:uppercase"></div>
+       <div><label>ই-মেইল *</label><input type="email" name="email" required autocomplete="email"></div>
+       <div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>`
+    : '';
   return `<form data-form="${kind}" class="fg">${FIELDS.map(([k, l, r]) => field(k, l, v[k], r)).join('')}${cred}${photoField(v.photo)}<div class="full"><button type="submit">${btn}</button></div></form>`;
 }
 function readForm(f) {
@@ -242,7 +249,7 @@ function authHTML() {
   const tabs = `<div class="tabs"><button type="button" class="${authMode === 'login' ? 'on' : ''}" data-act="authMode" data-v="login">🔑 লগইন</button><button type="button" class="${authMode === 'signup' ? 'on' : ''}" data-act="authMode" data-v="signup">📝 নতুন সদস্য আবেদন</button><button type="button" class="${authMode === 'admin' ? 'on' : ''}" data-act="authMode" data-v="admin">🛡️ অ্যাডমিন লগইন</button></div>`;
   const body = authMode !== 'signup'
     ? `<form data-form="login" class="fg"><div><label>ই-মেইল</label><input type="email" name="email" id="loginEmail" required autocomplete="email"></div><div><label>পাসওয়ার্ড</label><input type="password" name="password" required autocomplete="current-password"></div><div class="full"><button type="submit">লগইন করুন</button> <button type="button" class="sm" style="background:#456" data-act="reset">পাসওয়ার্ড ভুলে গেছেন?</button></div></form>`
-    : `<p class="muted">আপনার তথ্য দিয়ে আবেদন করুন। অ্যাডমিন অনুমোদন দিলে আপনি ওই ই-মেইল ও পাসওয়ার্ড দিয়ে সদস্য এলাকায় ঢুকতে পারবেন এবং সদস্য তালিকায় আপনার নাম যুক্ত হবে।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
+    : `<p class="muted">অ্যাডমিনের দেওয়া <b>সদস্য আইডি</b> (যেমন: SNC-002), নিজের ই-মেইল ও পাসওয়ার্ড দিয়ে আবেদন করুন। একবার এই আইডি দিয়ে অ্যাকাউন্ট খুললে আইডিটি লক হয়ে যাবে—দ্বিতীয় কেউ তা ব্যবহার করতে পারবে না।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
   const shown = authMode === 'admin' ? '<p class="muted">শুধু অ্যাডমিন ও সুপার অ্যাডমিনের জন্য। সাধারণ সদস্য এখান দিয়ে ঢুকতে পারবে না।</p>' + body.replace('data-form="login"', 'data-form="adminlogin"').replace('লগইন করুন', 'অ্যাডমিন হিসেবে লগইন') : body;
   return `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="closeAuth">✖ বন্ধ করুন</button></p><h2>${authMode === 'admin' ? 'অ্যাডমিন প্রবেশ' : 'সদস্য প্রবেশ'}</h2>${tabs}${shown}`;
 }
@@ -254,11 +261,11 @@ async function renderPortal() {
   if (!cu) { box.innerHTML = authOpen ? authHTML() : ''; return; }
   const bar = `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="logout">লগআউট</button></p>`;
   if (!me) { box.innerHTML = bar + `<h2>প্রোফাইল সম্পূর্ণ করুন</h2><p class="muted">লগইন: ${esc(cu.email)}</p>` + formHTML({}, 'complete', 'আবেদন জমা দিন'); return; }
-  if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে। পরে আবার লগইন করে দেখুন।</p>`; return; }
+  if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। আপনার <b>${esc(me.memberId || '')}</b> আইডিটি লক করা হয়েছে। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে।</p>`; return; }
   if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>`; return; }
   const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা']];
   if (isAdmin()) T.push(['ledger', '📒 হিসাব-নিকাশ'], ['manage', '🛡️ সদস্য ব্যবস্থাপনা']);
-  if (!T.some(t => t[0] === tab)) tab = 'profile';
+  if (!T.some(t => t[0] === tab)) setTab('profile');
   box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span></h2><div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
   try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab}[tab])(); }
   catch (e) { console.error(e); $('tabBody').innerHTML = '<p class="exp">তথ্য আনা যায়নি। আপনার এই অংশ দেখার অনুমতি নাও থাকতে পারে।</p>'; }
@@ -329,14 +336,39 @@ async function ledgerTab() {
 }
 
 async function manageTab() {
-  const s = await getDocs(collection(db, 'users'));
+  const [s, idSnap] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'memberIds'))]);
   const U = s.docs.map(d => ({uid: d.id, ...d.data()}));
   window._U = U;
+  const idList = idSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => a.id.localeCompare(b.id));
   const pend = U.filter(u => u.status === 'pending'), rest = U.filter(u => u.status !== 'pending').sort((a, b) => (a.memberId || '').localeCompare(b.memberId || ''));
   const nextNo = U.filter(u => u.memberId).length + 1;
+
+  const idManagerHTML = `
+    <h3>সদস্য আইডি তালিকা তৈরি ও পরিচালনা (একবারই লক হবে)</h3>
+    <p class="muted">এখানে আইডি তৈরি করে রাখুন (যেমন: <code>SNC-001, SNC-002, SNC-003, SNC-004</code>)। সদস্য প্রথমবার রেজিস্ট্রেশনে আইডি দিলে সেটি তার অ্যাকাউন্টে লক হয়ে যাবে।</p>
+    <form data-form="addMemberIds" class="fg" style="margin-bottom:12px">
+      <div><label>নতুন সদস্য আইডি (একাধিক হলে কমা দিন) *</label><input name="ids" required placeholder="যেমন: SNC-002, SNC-003, SNC-004"></div>
+      <div><label>নোট / কার জন্য সংরক্ষিত (ঐচ্ছিক)</label><input name="note" placeholder="যেমন: প্রাথমিক সদস্য তালিকা"></div>
+      <div class="full"><button type="submit">লিস্টে আইডি যোগ করুন</button></div>
+    </form>
+    <div class="scroll" style="margin-bottom:18px"><table>
+      <tr><th>আইডি</th><th>অবস্থা</th><th>লকড ই-মেইল / UID</th><th>নোট</th><th>অ্যাকশন</th></tr>
+      ${idList.map(x => `<tr>
+        <td><b>${esc(x.id)}</b></td>
+        <td>${x.used ? '<span class="exp">লকড</span>' : '<span class="inc">খালি</span>'}</td>
+        <td>${esc(x.claimedEmail || x.claimedByUid || '—')}</td>
+        <td>${esc(x.note || '—')}</td>
+        <td>
+          ${x.used ? `<button type="button" class="sm" data-act="unlockId" data-v="${esc(x.id)}">আনলক</button>` : ''}
+          <button type="button" class="sm danger" data-act="delId" data-v="${esc(x.id)}">মুছুন</button>
+        </td>
+      </tr>`).join('') || '<tr><td colspan="5">এখনো কোনো আইডি যোগ করা হয়নি।</td></tr>'}
+    </table></div>`;
+
   $('tabBody').innerHTML = `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
-    (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="SNC-${String(nextNo + i).padStart(3, '0')}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
-    `<h3>সব সদস্য</h3>${isSup() ? '' : '<p class="muted">ভূমিকা (অ্যাডমিন/সদস্য) বদলানো শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা</th><th></th></tr>${rest.map(u => `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`).join('')}</table></div>`;
+    (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="${esc(u.memberId || ('SNC-' + String(nextNo + i).padStart(3, '0')))}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
+    `<h3>সব সদস্য</h3>${isSup() ? '' : '<p class="muted">ভূমিকা (অ্যাডমিন/সদস্য) বদলানো শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা</th><th></th></tr>${rest.map(u => `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`).join('')}</table></div>` +
+    idManagerHTML;
 }
 
 /* ---------- Biodata dialog ---------- */
@@ -359,12 +391,32 @@ document.addEventListener('click', async e => {
       const em = $('loginEmail').value.trim(); if (!em) return alert('আগে উপরের ঘরে আপনার ই-মেইল লিখুন।');
       await sendPasswordResetEmail(auth, em); alert('পাসওয়ার্ড রিসেটের লিংক ই-মেইলে পাঠানো হয়েছে (স্প্যাম ফোল্ডারও দেখুন)।');
     }
-    else if (a === 'tab') { tab = v; await renderPortal(); }
+    else if (a === 'tab') { setTab(v); await renderPortal(); }
     else if (a === 'member') showMember((await loadMembers()).find(m => m.uid === v));
     else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
-    else if (a === 'approve') { const id = $('mid-' + v).value.trim(); if (!id) return alert('সদস্য আইডি দিন'); await updateDoc(doc(db, 'users', v), {status: 'approved', memberId: id, approvedAt: serverTimestamp()}); members = null; await renderPortal(); }
+    else if (a === 'approve') {
+      const id = normId($('mid-' + v).value); if (!id) return alert('সদস্য আইডি দিন');
+      const ref = doc(db, 'memberIds', id);
+      const snap = await getDoc(ref);
+      if (snap.exists() && snap.data()?.used && snap.data()?.claimedByUid && snap.data()?.claimedByUid !== v) {
+        return alert('এই সদস্য আইডিটি ইতিমধ্যে অন্য সদস্যের নামে লক করা আছে।');
+      }
+      await updateDoc(doc(db, 'users', v), {status: 'approved', memberId: id, approvedAt: serverTimestamp()});
+      await setDoc(ref, {used: true, claimedByUid: v, claimedAt: serverTimestamp()}, {merge: true});
+      members = null; await renderPortal();
+    }
     else if (a === 'reject' || a === 'suspend') { if (confirm('নিশ্চিত?')) { await updateDoc(doc(db, 'users', v), {status: 'rejected'}); members = null; await renderPortal(); } }
     else if (a === 'restore') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'unlockId') {
+      if (!confirm(`${v} আইডিটি আনলক করবেন?`)) return;
+      await updateDoc(doc(db, 'memberIds', v), {used: false, claimedByUid: '', claimedEmail: ''});
+      await renderPortal();
+    }
+    else if (a === 'delId') {
+      if (!confirm(`${v} আইডিটি তালিকা থেকে মুছবেন?`)) return;
+      await deleteDoc(doc(db, 'memberIds', v));
+      await renderPortal();
+    }
     else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
     else if (a === 'delFounder') { if (confirm('এই প্রতিষ্ঠাতার তথ্য মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); } }
   } catch (err) { console.error(err); alert('কাজটি করা যায়নি: ' + errMsg(err)); }
@@ -391,13 +443,36 @@ document.addEventListener('submit', async e => {
         alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়। সদস্য হিসেবে লগইন করুন।');
       }
     } else if (kind === 'register') {
+      const memberId = normId(d.memberId);
+      if (!memberId) throw new Error('সদস্য আইডি দিন।');
+      const idSnap = await getDoc(doc(db, 'memberIds', memberId));
+      if (!idSnap.exists()) throw new Error('এই সদস্য আইডিটি বৈধ নয়। অ্যাডমিনের কাছ থেকে সঠিক আইডি নিন।');
+      if (idSnap.data()?.used) throw new Error('এই সদস্য আইডিটি ইতিমধ্যে ব্যবহৃত ও লক করা হয়েছে।');
+
       signingUp = true;
+      let cred;
       try {
-        const cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
+        cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
         const photo = d._file ? await resizeImage(d._file) : '';
-        const data = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId: '', createdAt: serverTimestamp()};
-        await setDoc(doc(db, 'users', cred.user.uid), data);
-        cu = cred.user; me = data; authOpen = false;
+        const userData = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId, createdAt: serverTimestamp()};
+        await runTransaction(db, async (tx) => {
+          const ref = doc(db, 'memberIds', memberId);
+          const snap = await tx.get(ref);
+          if (!snap.exists() || snap.data()?.used) {
+            throw new Error('এই সদস্য আইডিটি ইতিমধ্যে ব্যবহৃত ও লক করা হয়েছে।');
+          }
+          tx.update(ref, {
+            used: true,
+            claimedByUid: cred.user.uid,
+            claimedEmail: cred.user.email,
+            claimedAt: serverTimestamp()
+          });
+          tx.set(doc(db, 'users', cred.user.uid), userData);
+        });
+        cu = cred.user; me = userData; authOpen = false;
+      } catch (txErr) {
+        if (cred?.user) { try { await signOut(auth); } catch (_) {} }
+        throw txErr;
       } finally { signingUp = false; }
       updateHeader(); await renderPortal();
     } else if (kind === 'complete') {
@@ -416,6 +491,21 @@ document.addEventListener('submit', async e => {
       if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়');
       const mem = chanda ? (await loadMembers()).find(m => m.uid === d.memberUid) : null;
       await addDoc(collection(db, 'ledger'), {date: d.date, month: d.date.slice(0, 7), type: d.cat === 'expense' ? 'out' : 'in', category: d.cat, memberUid: chanda ? d.memberUid : '', memberName: mem ? mem.name : '', amount, note: d.note, by: cu.uid, createdAt: serverTimestamp()});
+      await renderPortal();
+    } else if (kind === 'addMemberIds') {
+      const raw = String(d.ids || '').split(',').map(normId).filter(Boolean);
+      if (!raw.length) throw new Error('কমপক্ষে একটি সদস্য আইডি দিন।');
+      for (const code of [...new Set(raw)]) {
+        await setDoc(doc(db, 'memberIds', code), {
+          used: false,
+          claimedByUid: '',
+          claimedEmail: '',
+          note: d.note || '',
+          createdBy: cu.uid,
+          createdAt: serverTimestamp()
+        }, {merge: true});
+      }
+      alert('সদস্য আইডি লিস্ট আপডেট হয়েছে ✔');
       await renderPortal();
     }
   } catch (err) { console.error(err); alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
