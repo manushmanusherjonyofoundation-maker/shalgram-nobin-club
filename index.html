@@ -728,6 +728,59 @@ async function adminsTab() {
     </table></div>`;
 }
 
+function buildChandaStatusSection(ms, L, prefix = 'adm') {
+  const curMonth = new Date().toISOString().slice(0, 7);
+  const monthKeys = [...new Set([
+    curMonth,
+    ...L.map(x => x.month || (x.date || '').slice(0, 7)).filter(Boolean)
+  ])].sort().reverse();
+  const paidByMonth = {};
+  L.forEach(x => {
+    if (x.type === 'in' && x.memberUid) {
+      const mKey = x.month || (x.date || '').slice(0, 7) || curMonth;
+      (paidByMonth[mKey] ??= {})[x.memberUid] = (paidByMonth[mKey][x.memberUid] || 0) + Number(x.amount || 0);
+    }
+  });
+  const rowsHtml = (mKey) => {
+    const pm = paidByMonth[mKey] || {};
+    const paidCount = ms.filter(m => (pm[m.uid] || 0) > 0).length;
+    const unpaidList = ms.filter(m => !((pm[m.uid] || 0) > 0));
+    return `
+      <div class="stats" style="margin-bottom:10px">
+        <div>মোট সদস্য<b>${bn(ms.length)} জন</b></div>
+        <div>জমা দিয়েছে (✅)<b class="inc">${bn(paidCount)} জন</b></div>
+        <div>বাকি / দেয়নি (❌)<b class="exp">${bn(unpaidList.length)} জন</b></div>
+      </div>
+      <div class="scroll"><table class="manage-table"><thead><tr><th>আইডি</th><th>সদস্য</th><th>চাঁদা স্ট্যাটাস</th></tr></thead><tbody>
+        ${ms.map(m => {
+          const ok = (pm[m.uid] || 0) > 0;
+          return `<tr>
+            <td data-label="আইডি">${esc(m.memberId || '—')}</td>
+            <td data-label="সদস্য">${esc(m.name || '—')}</td>
+            <td data-label="চাঁদা স্ট্যাটাস">${ok ? '<span class="inc">✅ দিয়েছে</span>' : '<span class="exp">❌ দেয়নি</span>'}</td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="3">কোনো সদস্য নেই</td></tr>'}
+      </table></div>`;
+  };
+  const selId = `${prefix}StatusMonthSel`;
+  const boxId = `${prefix}StatusBox`;
+  const html = `
+    <h3>মাসভিত্তিক সদস্য চাঁদা স্ট্যাটাস (✅ জমা / ❌ বাকি)</h3>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <label for="${selId}" style="margin:0;font-weight:700">মাস নির্বাচন করুন:</label>
+      <select id="${selId}" style="width:auto;margin:0">
+        ${monthKeys.map(k => `<option value="${esc(k)}" ${k === curMonth ? 'selected' : ''}>${monthLabel(k)}</option>`).join('')}
+      </select>
+    </div>
+    <div id="${boxId}">${rowsHtml(curMonth)}</div>
+  `;
+  const bind = () => {
+    const sel = $(selId);
+    if (sel) sel.addEventListener('change', () => { $(boxId).innerHTML = rowsHtml(sel.value); });
+  };
+  return { html, bind };
+}
+
 async function mineTab() {
   const [lSnap, rSnap] = await Promise.all([
     getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid))),
@@ -758,6 +811,21 @@ async function mineTab() {
     (L.length ? `<div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td>${esc(x.date || '')}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">এখনো কোনো চাঁদা জমার রেকর্ড নেই।</p>') +
     `<h3>আমার পাঠানো অনুরোধসমূহ</h3>` +
     (R.length ? `<div class="scroll"><table><tr><th>মাস</th><th>পরিমাণ</th><th>রেফারেন্স</th><th>অবস্থা</th></tr>${R.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.reference || '—')}</td><td>${statusBadge(x.status)}</td></tr>`).join('')}</table></div>` : '<p class="muted">কোনো অনুরোধ পাঠানো হয়নি।</p>');
+
+  try {
+    const [ms, allLedSnap] = await Promise.all([
+      loadMembers(),
+      getDocs(collection(db, 'ledger'))
+    ]);
+    const allL = allLedSnap.docs.map(d => d.data());
+    const st = buildChandaStatusSection(ms, allL, 'mem');
+    $('tabBody').innerHTML += st.html;
+    st.bind();
+  } catch (err) {
+    if (err?.code === 'permission-denied') {
+      $('tabBody').innerHTML += `<div class="warnbox" style="margin-top:12px"><b>নোট:</b> সদস্যদের সবার চাঁদা স্ট্যাটাস দেখার জন্য Firestore Rules-এ অনুমোদিত সদস্যদের <code>ledger</code> ও <code>users</code> (approved) পড়ার অনুমতি থাকতে হবে।</div>`;
+    }
+  }
 }
 
 async function chandaReqTab() {
@@ -795,26 +863,72 @@ async function chandaReqTab() {
 
 async function ledgerTab() {
   const [s, ms] = await Promise.all([getDocs(collection(db, 'ledger')), loadMembers()]);
-  const L = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => b.date.localeCompare(a.date));
+  const L = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  window._L = L;
+  window._MS = ms;
   const by = {}; let tin = 0, tout = 0;
-  L.forEach(x => { const m = by[x.month] ??= {i: 0, o: 0}; if (x.type === 'in') { m.i += x.amount; tin += x.amount; } else { m.o += x.amount; tout += x.amount; } });
+  L.forEach(x => {
+    const amt = Number(x.amount || 0);
+    const mKey = x.month || (x.date || '').slice(0, 7) || new Date().toISOString().slice(0, 7);
+    const m = by[mKey] ??= {i: 0, o: 0};
+    if (x.type === 'in') { m.i += amt; tin += amt; } else { m.o += amt; tout += amt; }
+  });
+  const bal = tin - tout;
   const today = new Date().toISOString().slice(0, 10);
-  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা<b class="inc">${taka(tin)}</b></div><div>মোট খরচ<b class="exp">${taka(tout)}</b></div><div>বর্তমান তহবিল<b>${taka(tin - tout)}</b></div></div>
-  <h3>নতুন এন্ট্রি</h3>
+  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা / তহবিল<b class="inc">${taka(tin)}</b></div><div>মোট খরচ<b class="exp">${taka(tout)}</b></div><div>বর্তমান ব্যালেন্স<b class="${bal < 0 ? 'exp' : 'inc'}">${taka(bal)}</b></div></div>
+  <h3>নতুন জমা বা খরচ যুক্ত করুন</h3>
   <form data-form="ledger" class="fg">
     <div><label>তারিখ *</label><input type="date" name="date" required value="${today}"></div>
-    <div><label>ধরন *</label><select name="cat" id="catSel"><option value="chanda">সদস্যের চাঁদা (জমা)</option><option value="donation">অনুদান (জমা)</option><option value="other_in">অন্যান্য জমা</option><option value="expense">খরচ</option></select></div>
+    <div><label>ধরন *</label><select name="cat" id="catSel"><option value="chanda">সদস্যের চাঁদা (জমা)</option><option value="donation">অনুদান (জমা)</option><option value="other_in">অন্যান্য জমা</option><option value="expense">খরচ (তহবিল থেকে মাইনাস হবে)</option></select></div>
     <div id="memWrap"><label>সদস্য *</label><select name="memberUid">${ms.map(m => `<option value="${esc(m.uid)}">${esc(m.name)} (${esc(m.memberId || '')})</option>`).join('')}</select></div>
-    <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required></div>
-    <div class="full"><label>বিবরণ</label><input name="note" placeholder="যেমন: ডিসেম্বর মাসের চাঁদা / ত্রাণ ক্রয়"></div>
+    <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required placeholder="যেমন: ১০"></div>
+    <div class="full"><label>বিবরণ (খরচ হলে কী কিনেছেন লিখুন)</label><input name="note" placeholder="যেমন: খাতা ক্রয় / ডিসেম্বর মাসের চাঁদা"></div>
     <div class="full"><button type="submit">যোগ করুন</button></div>
   </form>
   <h3>মাসভিত্তিক সারসংক্ষেপ</h3>
-  <div class="scroll"><table><tr><th>মাস</th><th>জমা</th><th>খরচ</th><th>উদ্বৃত্ত</th></tr>${Object.keys(by).sort().reverse().map(k => `<tr><td>${monthLabel(k)}</td><td class="inc">${taka(by[k].i)}</td><td class="exp">${taka(by[k].o)}</td><td>${taka(by[k].i - by[k].o)}</td></tr>`).join('') || '<tr><td colspan="4">কোনো এন্ট্রি নেই</td></tr>'}</table></div>
-  <h3>সব এন্ট্রি</h3>
-  <div class="scroll"><table><tr><th>তারিখ</th><th>ধরন</th><th>সদস্য</th><th>পরিমাণ</th><th>বিবরণ</th><th></th></tr>${L.map(x => `<tr><td>${esc(x.date)}</td><td>${x.type === 'in' ? 'জমা' : 'খরচ'}</td><td>${esc(x.memberName || '')}</td><td class="${x.type === 'in' ? 'inc' : 'exp'}">${taka(x.amount)}</td><td>${esc(x.note)}</td><td><button type="button" class="sm danger" data-act="delLedger" data-v="${x.id}">মুছুন</button></td></tr>`).join('')}</table></div>`;
+  <div class="scroll"><table><tr><th>মাস</th><th>জমা</th><th>খরচ</th><th>ব্যালেন্স / উদ্বৃত্ত</th></tr>${Object.keys(by).sort().reverse().map(k => { const u = by[k].i - by[k].o; return `<tr><td>${monthLabel(k)}</td><td class="inc">${taka(by[k].i)}</td><td class="exp">${taka(by[k].o)}</td><td class="${u < 0 ? 'exp' : 'inc'}">${taka(u)}</td></tr>`; }).join('') || '<tr><td colspan="4">কোনো এন্ট্রি নেই</td></tr>'}</table></div>
+  const admStatus = buildChandaStatusSection(ms, L, 'adm');
+
+  $('tabBody').innerHTML += admStatus.html + `
+  <h3>সব এন্ট্রি (সম্পাদনা বা ডিলিট করুন)</h3>
+  <div class="scroll"><table class="manage-table"><thead><tr><th>তারিখ</th><th>ধরন</th><th>সদস্য</th><th>পরিমাণ</th><th>বিবরণ</th><th>অ্যাকশন</th></tr></thead><tbody>${L.map(x => `<tr><td data-label="তারিখ">${esc(x.date || '')}</td><td data-label="ধরন">${x.type === 'in' ? '<span class="inc">জমা</span>' : '<span class="exp">খরচ</span>'}</td><td data-label="সদস্য">${esc(x.memberName || '—')}</td><td data-label="পরিমাণ" class="${x.type === 'in' ? 'inc' : 'exp'}">${x.type === 'in' ? '+' : '-'}${taka(x.amount)}</td><td data-label="বিবরণ">${esc(x.note || '—')}</td><td data-label="অ্যাকশন"><div class="member-actions"><button type="button" class="sm" style="background:#1565c0" data-act="editLedger" data-v="${esc(x.id)}">✏️ সম্পাদনা</button><button type="button" class="sm danger" data-act="delLedger" data-v="${esc(x.id)}">🗑️ মুছুন</button></div></td></tr>`).join('') || '<tr><td colspan="6">কোনো এন্ট্রি নেই</td></tr>'}</tbody></table></div>`;
+  admStatus.bind();
   const sync = () => $('memWrap').hidden = $('catSel').value !== 'chanda';
   $('catSel').addEventListener('change', sync); sync();
+}
+
+function openEditLedgerModal(entry) {
+  if (!entry) return;
+  const ms = window._MS || [];
+  const curCat = entry.type === 'out' ? 'expense' : (entry.category || 'chanda');
+  const today = new Date().toISOString().slice(0, 10);
+  $('dlg').innerHTML = `<h3>হিসাবের এন্ট্রি সম্পাদনা</h3>
+    <form data-form="editLedger" data-id="${esc(entry.id)}" class="fg">
+      <div><label>তারিখ *</label><input type="date" name="date" required value="${esc(entry.date || today)}"></div>
+      <div><label>ধরন *</label><select name="cat" id="editCatSel">
+        <option value="chanda" ${curCat === 'chanda' ? 'selected' : ''}>সদস্যের চাঁদা (জমা)</option>
+        <option value="donation" ${curCat === 'donation' ? 'selected' : ''}>অনুদান (জমা)</option>
+        <option value="other_in" ${curCat === 'other_in' ? 'selected' : ''}>অন্যান্য জমা</option>
+        <option value="expense" ${curCat === 'expense' ? 'selected' : ''}>খরচ (মাইনাস)</option>
+      </select></div>
+      <div id="editMemWrap"><label>সদস্য</label><select name="memberUid">
+        <option value="">— কেউ নয় —</option>
+        ${ms.map(m => `<option value="${esc(m.uid)}" ${entry.memberUid === m.uid ? 'selected' : ''}>${esc(m.name)} (${esc(m.memberId || '')})</option>`).join('')}
+      </select></div>
+      <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required value="${esc(entry.amount || 0)}"></div>
+      <div class="full"><label>বিবরণ</label><input name="note" value="${esc(entry.note || '')}" placeholder="যেমন: খাতা ক্রয়"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
+        <button type="submit" class="sm">আপডেট সংরক্ষণ</button>
+      </div>
+    </form>`;
+  const syncEdit = () => {
+    const w = $('editMemWrap'), s = $('editCatSel');
+    if (w && s) w.hidden = s.value !== 'chanda';
+  };
+  $('editCatSel').addEventListener('change', syncEdit);
+  syncEdit();
+  $('dlg').showModal();
 }
 
 async function manageTab() {
@@ -913,6 +1027,7 @@ document.addEventListener('click', async e => {
     else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
     else if (a === 'editMember') openBiodataForm(window._U.find(m => m.uid === v));
     else if (a === 'editFounder') openEditFounderModal((window._F || []).find(f => f.id === v));
+    else if (a === 'editLedger') openEditLedgerModal((window._L || []).find(x => x.id === v));
     else if (a === 'saveSectors') {
       if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সেক্টর সেভ করতে পারেন।');
       const checked = [...document.querySelectorAll(`input[data-sec-uid="${v}"]:checked`)].map(el => el.dataset.sec);
@@ -1178,6 +1293,28 @@ document.addEventListener('submit', async e => {
         createdAt: serverTimestamp()
       });
       alert('চাঁদা জমার অনুরোধ পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে হিসাব যুক্ত হবে ✔');
+      await renderPortal();
+    } else if (kind === 'editLedger') {
+      if (!canSector('ledger')) throw new Error('হিসাব সম্পাদনার অনুমতি নেই।');
+      const id = f.dataset.id;
+      const amount = Math.round(Number(d.amount));
+      if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়');
+      const chanda = d.cat === 'chanda';
+      const mem = chanda ? (await loadMembers()).find(m => m.uid === d.memberUid) : null;
+      await updateDoc(doc(db, 'ledger', id), {
+        date: d.date,
+        month: d.date.slice(0, 7),
+        type: d.cat === 'expense' ? 'out' : 'in',
+        category: d.cat,
+        memberUid: chanda ? (d.memberUid || '') : '',
+        memberName: mem ? mem.name : '',
+        amount,
+        note: d.note || '',
+        updatedBy: cu.uid,
+        updatedAt: serverTimestamp()
+      });
+      $('dlg').close();
+      alert('হিসাবের এন্ট্রি আপডেট হয়েছে ✔');
       await renderPortal();
     } else if (kind === 'ledger') {
       const chanda = d.cat === 'chanda', amount = Math.round(Number(d.amount));
