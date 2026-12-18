@@ -158,7 +158,7 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 <div class="fbar"><div class="soc"><a href="#" style="background:#1877f2" aria-label="Facebook">f</a><a href="#" style="background:#e62117" aria-label="YouTube">▶</a><a href="#" style="background:#25d366" aria-label="WhatsApp">✆</a></div><div class="pillbtn">💛 মানবতার সেবায় এগিয়ে আসুন</div></div>
 </div>
 </main>
-<footer class="contact" id="contact"><p><b id="cfgFooterTitle">শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p id="cfgFooterLine">📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p>© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b id="cfgCreditName">আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
+<footer class="contact" id="contact"><p><b id="cfgFooterTitle">শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p id="cfgFooterLine">📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p id="cfgFooterCopy">© সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b id="cfgCreditName">আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
 <div id="printArea" hidden></div>
 <dialog id="dlg"></dialog>
 
@@ -236,7 +236,8 @@ const DEFAULT_CFG = {
   accounts: 'মাসিক জমা-খরচের বিস্তারিত হিসাব শুধু অ্যাডমিন প্যানেলে দেখা যায়। প্রত্যেক সদস্য নিজের চাঁদার হিসাব নিজে দেখতে পারেন।',
   committee: 'কমিটির সদস্যদের তথ্য এখানে যোগ করা যাবে। প্রতিষ্ঠাতাবৃন্দের পরিচিতি শুধু অনুমোদিত সদস্যরা সদস্য এলাকায় দেখতে পান।',
   gallery: 'সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।',
-  creditName: 'আলামিন হোসেন বিদ্যুৎ'
+  creditName: 'আলামিন হোসেন বিদ্যুৎ',
+  estDate: ''
 };
 let siteCfg = {...DEFAULT_CFG};
 
@@ -277,6 +278,7 @@ function applySiteCfg(cfg) {
   setText('cfgFooterTitle', siteCfg.title.replace(/\n/g, ' '));
   setHtml('cfgFooterLine', `📍 ${esc(siteCfg.location)} &nbsp; 📞 ${esc(siteCfg.phone)} &nbsp; ✉️ ${esc(siteCfg.email)}`);
   setText('cfgCreditName', siteCfg.creditName);
+  setText('cfgFooterCopy', (siteCfg.estDate ? 'স্থাপিত: ' + siteCfg.estDate + ' • ' : '') + '© সর্বস্বত্ব সংরক্ষিত');
   if (siteCfg.logo) {
     const logoEl = $('cfgLogo');
     if (logoEl) logoEl.src = siteCfg.logo;
@@ -472,6 +474,7 @@ async function siteTab() {
       <div><label>ফোন</label><input name="phone" value="${esc(c.phone)}"></div>
       <div><label>ই-মেইল</label><input name="email" value="${esc(c.email)}"></div>
       <div><label>ক্রেডিট নাম (ফুটার)</label><input name="creditName" value="${esc(c.creditName)}"></div>
+      <div><label>স্থাপিত তারিখ / সাল (ফুটার)</label><input name="estDate" value="${esc(c.estDate)}" placeholder="যেমন: ১৫ মার্চ ২০২০"></div>
       <div class="full"><label>আমাদের সম্পর্কে লেখা</label><textarea name="about" rows="3">${esc(c.about)}</textarea></div>
       <div><label>স্লাইড ১ শিরোনাম</label><input name="s1Title" value="${esc(c.s1Title.replace(/\n/g, ' '))}"></div>
       <div><label>স্লাইড ১ উক্তি</label><input name="s1Quote" value="${esc(c.s1Quote)}"></div>
@@ -823,7 +826,7 @@ document.addEventListener('submit', async e => {
       const nextCfg = {
         ...siteCfg,
         title: d.title, slogan: d.slogan, location: d.location, phone: d.phone, email: d.email,
-        creditName: d.creditName, about: d.about,
+        creditName: d.creditName, estDate: d.estDate, about: d.about,
         s1Title: d.s1Title, s1Quote: d.s1Quote,
         s2Title: d.s2Title, s2Quote: d.s2Quote,
         s3Title: d.s3Title, s3Quote: d.s3Quote,
