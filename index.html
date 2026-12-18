@@ -177,7 +177,6 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,updateDoc,runTransaction,collection,query,where,getDocs,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/* ====== ধাপ ১: Firebase থেকে পাওয়া config ====== */
 const firebaseConfig = {
   apiKey: "AIzaSyBt4L-NktLCaKxGkUDcwYCFf8mKjbcsavM",
   authDomain: "shalgram-nobin-club.firebaseapp.com",
@@ -243,46 +242,58 @@ let siteCfg = {...DEFAULT_CFG};
 
 function applySiteCfg(cfg) {
   siteCfg = {...DEFAULT_CFG, ...(cfg || {})};
-  $('cfgLocation').textContent = siteCfg.location;
-  $('cfgPhone').textContent = siteCfg.phone;
-  $('cfgEmail').textContent = siteCfg.email;
-  $('cfgTitle').innerHTML = esc(siteCfg.title).replace(/\n/g, '<br>');
-  $('cfgSlogan').textContent = siteCfg.slogan;
-  $('cfgAbout').textContent = siteCfg.about;
-  $('s1Title').innerHTML = esc(siteCfg.s1Title).replace(/\n/g, '<br>');
-  $('s1Pill').textContent = siteCfg.s1Pill;
-  $('s1Quote').textContent = siteCfg.s1Quote;
-  $('s2Title').innerHTML = esc(siteCfg.s2Title).replace(/\n/g, '<br>');
-  $('s2Quote').textContent = siteCfg.s2Quote;
-  $('s3Title').innerHTML = esc(siteCfg.s3Title).replace(/\n/g, '<br>');
-  $('s3Quote').textContent = siteCfg.s3Quote;
-  $('s4Title').textContent = siteCfg.s4Title;
-  $('s4Quote').textContent = siteCfg.s4Quote;
-  $('cfgActTitle').textContent = siteCfg.actTitle;
-  $('cfgActText').textContent = siteCfg.actText;
-  $('cfgActDate').textContent = siteCfg.actDate;
-  $('cfgEvDay').textContent = siteCfg.evDay;
-  $('cfgEvMonth').innerHTML = esc(siteCfg.evMonth).replace(/\n/g, '<br>');
-  $('cfgEvTitle').textContent = siteCfg.evTitle;
-  $('cfgEvPlace').textContent = siteCfg.evPlace;
-  $('cfgEvTime').textContent = siteCfg.evTime;
-  $('cfgStat1').textContent = siteCfg.stat1;
-  $('cfgStat2').textContent = siteCfg.stat2;
-  $('cfgStat3').textContent = siteCfg.stat3;
-  $('cfgNews').textContent = siteCfg.news;
-  $('cfgAccounts').textContent = siteCfg.accounts;
-  $('cfgCommittee').textContent = siteCfg.committee;
-  $('cfgGallery').textContent = siteCfg.gallery;
-  $('cfgFooterTitle').textContent = siteCfg.title.replace(/\n/g, ' ');
-  $('cfgFooterLine').innerHTML = `📍 ${esc(siteCfg.location)} &nbsp; 📞 ${esc(siteCfg.phone)} &nbsp; ✉️ ${esc(siteCfg.email)}`;
-  $('cfgCreditName').textContent = siteCfg.creditName;
+  const setText = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+  const setHtml = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
+  setText('cfgLocation', siteCfg.location);
+  setText('cfgPhone', siteCfg.phone);
+  setText('cfgEmail', siteCfg.email);
+  setHtml('cfgTitle', esc(siteCfg.title).replace(/\n/g, '<br>'));
+  setText('cfgSlogan', siteCfg.slogan);
+  setText('cfgAbout', siteCfg.about);
+  setHtml('s1Title', esc(siteCfg.s1Title).replace(/\n/g, '<br>'));
+  setText('s1Pill', siteCfg.s1Pill);
+  setText('s1Quote', siteCfg.s1Quote);
+  setHtml('s2Title', esc(siteCfg.s2Title).replace(/\n/g, '<br>'));
+  setText('s2Quote', siteCfg.s2Quote);
+  setHtml('s3Title', esc(siteCfg.s3Title).replace(/\n/g, '<br>'));
+  setText('s3Quote', siteCfg.s3Quote);
+  setText('s4Title', siteCfg.s4Title);
+  setText('s4Quote', siteCfg.s4Quote);
+  setText('cfgActTitle', siteCfg.actTitle);
+  setText('cfgActText', siteCfg.actText);
+  setText('cfgActDate', siteCfg.actDate);
+  setText('cfgEvDay', siteCfg.evDay);
+  setHtml('cfgEvMonth', esc(siteCfg.evMonth).replace(/\n/g, '<br>'));
+  setText('cfgEvTitle', siteCfg.evTitle);
+  setText('cfgEvPlace', siteCfg.evPlace);
+  setText('cfgEvTime', siteCfg.evTime);
+  setText('cfgStat1', siteCfg.stat1);
+  setText('cfgStat2', siteCfg.stat2);
+  setText('cfgStat3', siteCfg.stat3);
+  setText('cfgNews', siteCfg.news);
+  setText('cfgAccounts', siteCfg.accounts);
+  setText('cfgCommittee', siteCfg.committee);
+  setText('cfgGallery', siteCfg.gallery);
+  setText('cfgFooterTitle', siteCfg.title.replace(/\n/g, ' '));
+  setHtml('cfgFooterLine', `📍 ${esc(siteCfg.location)} &nbsp; 📞 ${esc(siteCfg.phone)} &nbsp; ✉️ ${esc(siteCfg.email)}`);
+  setText('cfgCreditName', siteCfg.creditName);
   if (siteCfg.logo) {
-    $('cfgLogo').src = siteCfg.logo;
+    const logoEl = $('cfgLogo');
+    if (logoEl) logoEl.src = siteCfg.logo;
     document.querySelectorAll('.cfgLogoImg').forEach(im => { im.src = siteCfg.logo; });
   }
-  if (siteCfg.actPhoto) $('cfgActPhoto').src = siteCfg.actPhoto;
+  const actEl = $('cfgActPhoto');
+  if (siteCfg.actPhoto && actEl) actEl.src = siteCfg.actPhoto;
   const heroEl = document.querySelector('.hero');
-  if (siteCfg.coverPhoto) { heroEl.style.backgroundImage = `url(${siteCfg.coverPhoto})`; heroEl.classList.add('has-cover'); } else { heroEl.style.backgroundImage = ''; heroEl.classList.remove('has-cover'); }
+  if (heroEl) {
+    if (siteCfg.coverPhoto) {
+      heroEl.style.backgroundImage = `url(${siteCfg.coverPhoto})`;
+      heroEl.classList.add('has-cover');
+    } else {
+      heroEl.style.backgroundImage = '';
+      heroEl.classList.remove('has-cover');
+    }
+  }
 }
 
 async function loadSiteCfg() {
@@ -334,6 +345,21 @@ function resizeImage(file, size = 240) {
       c.width = c.height = size;
       c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
       URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।'));
+    img.src = url;
+  });
+}
+function resizeBanner(file, maxW = 1200) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, maxW / (img.width || maxW));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
     };
     img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।'));
     img.src = url;
@@ -440,7 +466,7 @@ async function siteTab() {
     <h3>সম্পূর্ণ হোমপেজ, লোগো, লেখা ও ছবি কন্ট্রোল</h3>
     <p class="muted">এখানে যা বদলাবেন তা Firestore (<code>siteConfig/home</code>)-এ সেভ হবে এবং সাথে সাথে পুরো ওয়েবসাইটে দেখা যাবে।</p>
     <form data-form="siteCfg" class="fg">
-      <div><label>সংগঠনের নাম (নতুন লাইনে \n দিন)</label><textarea name="title" rows="2">${esc(c.title)}</textarea></div>
+      <div><label>সংগঠনের নাম (নতুন লাইনে \\n দিন)</label><textarea name="title" rows="2">${esc(c.title)}</textarea></div>
       <div><label>স্লোগান</label><input name="slogan" value="${esc(c.slogan)}"></div>
       <div><label>অবস্থান</label><input name="location" value="${esc(c.location)}"></div>
       <div><label>ফোন</label><input name="phone" value="${esc(c.phone)}"></div>
@@ -476,7 +502,6 @@ async function siteTab() {
     </form>
   `;
 }
-
 
 async function noticesTab() {
   if (!canSector('notices')) return $('tabBody').innerHTML = '<p class="exp">নোটিশ ম্যানেজ করার অনুমতি নেই।</p>';
@@ -613,7 +638,7 @@ async function manageTab() {
       const secBoxes = isSup() && u.role === 'admin'
         ? `<div class="sec-grid">${SECTORS.map(([sk, sl]) => `<label><input type="checkbox" data-sec-uid="${u.uid}" data-sec="${sk}" ${secs.includes(sk) ? 'checked' : ''}>${sl}</label>`).join('')}</div><button type="button" class="sm" style="margin-top:4px" data-act="saveSectors" data-v="${u.uid}">সেক্টর সেভ</button>`
         : (u.role === 'admin' ? `<div class="muted">${secs.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ') || 'সব'}</div>` : '');
-      return `<tr><td data-label="আইডি">${esc(u.memberId || '')}</td><td data-label="নাম"><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td data-label="অবস্থা">${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td data-label="ভূমিকা ও সেক্টর"><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td data-label="বায়োডাটা ও অবস্থা"><div class="member-actions"><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button><button type="button" class="sm" style="background:#0a6a27" data-act="printBiodata" data-v="${u.uid}">🖨️ PDF</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</div></td></tr>`;
+      return `<tr><td data-label="আইডি">${esc(u.memberId || '')}</td><td data-label="নাম"><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td data-label="অবস্থা">${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td data-label="ভূমিকা ও সেক্টর"><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td data-label="বায়োডাটা ও অবস্থা"><div class="member-actions"><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button><button type="button" class="sm" style="background:#0a6a27" data-act="printBiodata" data-v="${u.uid}">🖨️ PDF</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}${isSup() && u.uid !== cu.uid ? `<button type="button" class="sm danger" data-act="delMember" data-v="${u.uid}">🗑️ মুছুন</button>` : ''}</div></td></tr>`;
     }).join('')}</tbody></table></div>` +
     idManagerHTML;
 }
@@ -675,6 +700,21 @@ document.addEventListener('click', async e => {
     }
     else if (a === 'reject' || a === 'suspend') { if (confirm('নিশ্চিত?')) { await updateDoc(doc(db, 'users', v), {status: 'rejected'}); members = null; await renderPortal(); } }
     else if (a === 'restore') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'delMember') {
+      if (!isSup()) return alert('শুধু সুপার অ্যাডমিন সদস্য ডিলিট করতে পারেন।');
+      if (v === cu.uid) return alert('নিজের অ্যাকাউন্ট এখান থেকে ডিলিট করা যাবে না।');
+      const target = (window._U || []).find(x => x.uid === v);
+      const label = target?.name ? `${target.name} (${target.memberId || v})` : v;
+      if (!confirm(`${label} — এই সদস্যকে তালিকা থেকে স্থায়ীভাবে মুছে ফেলবেন?`)) return;
+      await deleteDoc(doc(db, 'users', v));
+      if (target?.memberId) {
+        const mid = normId(target.memberId);
+        await setDoc(doc(db, 'memberIds', mid), {used: false, claimedByUid: '', claimedEmail: ''}, {merge: true}).catch(() => {});
+      }
+      members = null;
+      alert('সদস্য মুছে ফেলা হয়েছে ✔');
+      await renderPortal();
+    }
     else if (a === 'unlockId') {
       if (!confirm(`${v} আইডিটি আনলক করবেন?`)) return;
       await updateDoc(doc(db, 'memberIds', v), {used: false, claimedByUid: '', claimedEmail: ''});
@@ -795,7 +835,7 @@ document.addEventListener('submit', async e => {
       };
       const coverFile = f.querySelector('input[name=coverFile]')?.files[0] || null;
       if (logoFile) nextCfg.logo = await resizeImage(logoFile, 240);
-      if (coverFile) nextCfg.coverPhoto = await resizeImage(coverFile, 900);
+      if (coverFile) nextCfg.coverPhoto = await resizeBanner(coverFile, 1200);
       if (actFile) nextCfg.actPhoto = await resizeImage(actFile, 480);
       await setDoc(doc(db, 'siteConfig', 'home'), {...nextCfg, updatedAt: serverTimestamp(), updatedBy: cu.uid}, {merge: true});
       applySiteCfg(nextCfg);
