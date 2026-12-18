@@ -82,6 +82,16 @@ dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog
 .notice-item,.gal-card{border:1px solid #d3e9da;border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fcf9}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .gal-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
+
+.add-member-box{border:1px solid #b8dec4;background:#f4fbf6;border-radius:12px;padding:14px;margin-bottom:18px}
+.member-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+@media(max-width:700px){
+  .manage-table thead{display:none}
+  .manage-table,.manage-table tbody,.manage-table tr,.manage-table td{display:block;width:100%}
+  .manage-table tr{border:1px solid #cfe7d5;border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}
+  .manage-table td{border:0;padding:4px 0;white-space:normal}
+  .manage-table td:before{content:attr(data-label) " : ";font-weight:700;color:#075b24}
+}
 </style></head>
 <body>
 <div class="topbar"><div class="wrap" id="topbarWrap">
@@ -583,15 +593,28 @@ async function manageTab() {
       </tr>`).join('') || '<tr><td colspan="5">এখনো কোনো আইডি যোগ করা হয়নি।</td></tr>'}
     </table></div>`;
 
-  $('tabBody').innerHTML = `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
+  const addMemberFormHTML = canSector('members') ? `
+    <div class="add-member-box">
+      <h3 style="margin-top:0">➕ নতুন সদস্য সরাসরি যোগ করুন (অ্যাডমিন ফরম)</h3>
+      <p class="muted">Auth অ্যাকাউন্ট ছাড়াই সরাসরি সদস্যের নাম, আইডি, ঠিকানা ও বায়োডাটা <code>users</code> তালিকায় যুক্ত হবে। আইডি দিলে <code>memberIds</code>-এও লক হয়ে যাবে।</p>
+      <form data-form="addMemberDirect" class="fg">
+        <div><label>সদস্য আইডি *</label><input name="memberId" required placeholder="যেমন: SNC-003" style="text-transform:uppercase"></div>
+        <div><label>ই-মেইল (ঐচ্ছিক)</label><input type="email" name="email" placeholder="member@example.com"></div>
+        ${FIELDS.map(([k, l, r]) => field(k, l, '', r)).join('')}
+        ${photoField('')}
+        <div class="full"><button type="submit">নতুন সদস্য যুক্ত করুন</button></div>
+      </form>
+    </div>` : '';
+
+  $('tabBody').innerHTML = addMemberFormHTML + `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
     (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="${esc(u.memberId || ('SNC-' + String(nextNo + i).padStart(3, '0')))}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
-    `<h3>সব সদস্য ও বায়োডাটা ফরম লিস্ট (ক্লিক করলে পূর্ণ বায়োডাটা ও PDF প্রিন্ট)</h3>${isSup() ? '<p class="muted">প্রতিটি সদস্যের পাশে <b>বায়োডাটা ফরম</b> চাপলে তার পূর্ণ ফরম সম্পাদনা করা যাবে। অ্যাডমিনদের জন্য আলাদা সেক্টর টিক দিয়ে সেভ করুন।</p>' : '<p class="muted">ভূমিকা ও সেক্টর নির্ধারণ শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা ও সেক্টর</th><th>বায়োডাটা ও অবস্থা</th></tr>${rest.map(u => {
+    `<h3>সব সদস্য ও বায়োডাটা ফরম লিস্ট (ক্লিক করলে পূর্ণ বায়োডাটা ও PDF প্রিন্ট)</h3>${isSup() ? '<p class="muted">প্রতিটি সদস্যের পাশে <b>বায়োডাটা ফরম</b> চাপলে তার পূর্ণ ফরম সম্পাদনা করা যাবে। অ্যাডমিনদের জন্য আলাদা সেক্টর টিক দিয়ে সেভ করুন।</p>' : '<p class="muted">ভূমিকা ও সেক্টর নির্ধারণ শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll" style="margin-bottom:18px"><table class="manage-table"><thead><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা ও সেক্টর</th><th>বায়োডাটা ও অবস্থা</th></tr></thead><tbody>${rest.map(u => {
       const secs = Array.isArray(u.adminSectors) ? u.adminSectors : [];
       const secBoxes = isSup() && u.role === 'admin'
         ? `<div class="sec-grid">${SECTORS.map(([sk, sl]) => `<label><input type="checkbox" data-sec-uid="${u.uid}" data-sec="${sk}" ${secs.includes(sk) ? 'checked' : ''}>${sl}</label>`).join('')}</div><button type="button" class="sm" style="margin-top:4px" data-act="saveSectors" data-v="${u.uid}">সেক্টর সেভ</button>`
         : (u.role === 'admin' ? `<div class="muted">${secs.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ') || 'সব'}</div>` : '');
-      return `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`;
-    }).join('')}</table></div>` +
+      return `<tr><td data-label="আইডি">${esc(u.memberId || '')}</td><td data-label="নাম"><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td data-label="অবস্থা">${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td data-label="ভূমিকা ও সেক্টর"><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${secBoxes}</td><td data-label="বায়োডাটা ও অবস্থা"><div class="member-actions"><button type="button" class="sm" style="background:#1565c0" data-act="editMember" data-v="${u.uid}">📝 বায়োডাটা ফরম</button><button type="button" class="sm" style="background:#0a6a27" data-act="printBiodata" data-v="${u.uid}">🖨️ PDF</button>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</div></td></tr>`;
+    }).join('')}</tbody></table></div>` +
     idManagerHTML;
 }
 
@@ -778,6 +801,33 @@ document.addEventListener('submit', async e => {
       applySiteCfg(nextCfg);
       try { localStorage.setItem('snc_site_cfg', JSON.stringify(nextCfg)); } catch (_) {}
       alert('সম্পূর্ণ সাইট আপডেট হয়েছে ✔');
+      await renderPortal();
+    } else if (kind === 'addMemberDirect') {
+      if (!canSector('members')) throw new Error('নতুন সদস্য যোগ করার অনুমতি নেই।');
+      const mid = normId(d.memberId);
+      if (!mid) throw new Error('সদস্য আইডি দিন।');
+      const docId = 'manual_' + mid.toLowerCase().replace(/[^a-z0-9_-]/g, '_') + '_' + Date.now().toString(36);
+      const photo = d._file ? await resizeImage(d._file) : '';
+      const userData = {
+        ...profileOf(d),
+        email: d.email || '',
+        photo,
+        memberId: mid,
+        role: 'member',
+        status: 'approved',
+        adminSectors: [],
+        createdBy: cu.uid,
+        createdAt: serverTimestamp()
+      };
+      await setDoc(doc(db, 'users', docId), userData);
+      await setDoc(doc(db, 'memberIds', mid), {
+        used: true,
+        claimedByUid: docId,
+        claimedEmail: d.email || '',
+        claimedAt: serverTimestamp()
+      }, {merge: true});
+      members = null;
+      alert('নতুন সদস্য সরাসরি যুক্ত হয়েছে ✔');
       await renderPortal();
     } else if (kind === 'editMemberBiodata') {
       if (!canSector('members')) throw new Error('বায়োডাটা সম্পাদনার অনুমতি নেই।');
