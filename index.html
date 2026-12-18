@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন — মানুষের পাশে, সমাজের জন্য।">
+<meta name="theme-color" content="#0a7a2b">
+<title>শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(180deg,#d9f2e1,#f4fbf6 35%,#e3f4ea);color:#143a22;font-family:'Noto Sans Bengali','Hind Siliguri',Arial,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 12px}.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:#0a7a2b;color:#fff}
+input,select,textarea{padding:12px;border:1px solid #c3dccb;border-radius:8px;width:100%;margin-bottom:8px;font:inherit;background:#fff}
+/* topbar + header */
+.topbar{background:linear-gradient(90deg,#064d21,#0b7a2b);color:#fff;font-size:13px}.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;padding:8px 12px}.topbar span{display:inline-flex;align-items:center;gap:6px}
+header.head{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #0a5a2a2a}
+.head .row{display:flex;align-items:center;gap:12px;padding:10px 12px;max-width:1100px;margin:0 auto}
+.logo{position:relative;width:66px;height:66px;flex:none;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #cfe9d6}.logo svg,.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ttl{flex:1;text-align:center}.ttl h1{margin:0;font-size:clamp(20px,5.4vw,36px);line-height:1.2;color:#0a6a27;font-weight:800}
+.ttl p{margin:3px 0 0;font-size:clamp(12px,3.2vw,17px);font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center}.ttl p:before,.ttl p:after{content:'';height:1px;width:clamp(14px,6vw,48px);background:#143a22}
+#burger{background:linear-gradient(#1aa84a,#0a7a2b);width:48px;height:48px;border-radius:10px;padding:0;display:grid;place-content:center;gap:5px;flex:none}#burger i{display:block;width:24px;height:3px;background:#fff;border-radius:2px}
+#menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 22px #0a3a1a40;padding:6px 14px 14px;max-height:78vh;overflow:auto}#menu.open{display:grid}
+#menu a{padding:11px 8px;text-decoration:none;font-weight:700;color:#0a5a22;border-bottom:1px solid #e1f0e5}#menu .me{padding:10px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.mini{padding:6px 16px;font-size:14px;background:#f5d52b;color:#18331f;border-radius:18px}
+@media(min-width:900px){#burger{display:none}#menu{display:flex;position:static;box-shadow:none;max-height:none;overflow:visible;flex-wrap:wrap;justify-content:center;align-items:center;background:linear-gradient(90deg,#064d21,#0b7a2b);padding:0 10px}#menu a{color:#fff;border:0;padding:10px 12px}#menu a:hover{background:#ffffff22}#menu .me{color:#fff}}
+/* hero slider */
+.hero{position:relative;height:clamp(250px,62vw,400px);overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 clamp(48px,7vw,90px);opacity:0;visibility:hidden;transition:opacity .6s}.slide.on{opacity:1;visibility:visible}
+.s1{background:radial-gradient(circle at 15% 15%,#fff 0,#e6f8d4 28%,transparent 62%),radial-gradient(circle at 85% 70%,#8fd96a,transparent 55%),linear-gradient(120deg,#c9f0dc,#74d17f 60%,#33a14a);color:#0a4a1c}
+.s2{background:radial-gradient(circle at 80% 20%,#7fd6ff,transparent 50%),linear-gradient(120deg,#0b6fb3,#18a0c9 60%,#2cc7a3);color:#fff}
+.s3{background:radial-gradient(circle at 80% 25%,#ffe27a,transparent 50%),linear-gradient(120deg,#e8590c,#f59f00 65%,#ffd43b);color:#fff}
+.s4{background:radial-gradient(circle at 80% 25%,#d0a7ff,transparent 50%),linear-gradient(120deg,#6a1b9a,#9c4dcc 60%,#e65a9b);color:#fff}
+.st{flex:1;min-width:0}.st h2{margin:0 0 8px;font-size:clamp(22px,6vw,44px);line-height:1.2;font-weight:800}.st q{display:block;font-weight:700;font-size:clamp(13px,3.6vw,20px);margin:8px 0 12px;quotes:"“" "”"}
+.pill{display:inline-block;background:#0a6a27;color:#fff;border-radius:22px;padding:4px 16px;font-weight:800;font-size:clamp(13px,3.6vw,20px)}
+.cta{display:inline-block;background:#0a6a27;color:#fff;border-radius:24px;padding:9px 20px;text-decoration:none;font-weight:800;font-size:clamp(13px,3.4vw,17px);border:2px solid #fff;box-shadow:0 4px 10px #0003}.s2 .cta,.s4 .cta{background:#fff;color:#0b5a8a}.s3 .cta{background:#fff;color:#c2410c}
+.art{width:clamp(100px,32vw,290px);flex:none;font-size:clamp(70px,22vw,180px);text-align:center;line-height:1;filter:drop-shadow(0 6px 8px #0003)}.art svg{width:100%;height:auto}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#0d3d1acc;color:#fff;padding:0;font-size:24px;line-height:1;z-index:3;border:2px solid #fff}#prev{left:8px}#next{right:8px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:3}.dots button{width:13px;height:13px;padding:0;border-radius:50%;background:#fff;opacity:.6;border:0}.dots button.on{background:#0a7a2b;opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px #fff}
+/* quick actions */
+.qa{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;box-shadow:0 8px 20px #0a5a2a2a;margin:-18px 0 12px;position:relative;z-index:4;overflow:hidden}
+.qi{background:none;color:#143a22;border-radius:0;padding:12px 2px;text-align:center;text-decoration:none;font-weight:800;font-size:clamp(11px,3.3vw,16px);border-left:1px solid #d9eadf;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}.qi:first-child{border-left:0}.qi svg{width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px)}.qi:nth-child(1) svg{fill:#0b7a2b}.qi:nth-child(2) svg{fill:#e0263c}.qi:nth-child(3) svg{fill:#1565c0}.qi:nth-child(4) svg{fill:#e8590c}.qi:hover{background:#f1faf4}
+.mbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;background:linear-gradient(90deg,#fff7d6,#ffe9a8);border:1px solid #f1d56a;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:700}.mbar button{padding:8px 18px;border-radius:20px}.mbar .alt{background:#1565c0}
+/* cards */
+.card{background:#fff;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;margin:14px 0;overflow:hidden;scroll-margin-top:90px}
+.ch{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#0a6e27,#1fa34d);color:#fff;padding:10px 14px;font-weight:800;font-size:clamp(17px,4.4vw,24px)}.ch .ic{width:1.3em;height:1.3em}.ch a{margin-left:auto;font-size:.65em;text-decoration:none;color:#fff;white-space:nowrap}.ch.b{background:linear-gradient(90deg,#1259a8,#1e88e5)}.ch.o{background:linear-gradient(90deg,#d9480f,#fb8c00)}.ch.p{background:linear-gradient(90deg,#6a1b9a,#b04fc4)}
+.cb{padding:14px}.cb p{margin:0 0 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.about{display:flex;gap:14px;align-items:center}.about .logo{width:clamp(90px,26vw,130px);height:clamp(90px,26vw,130px)}
+.ghost{display:inline-block;border:2px solid #0a7a2b;color:#0a6a27;border-radius:22px;padding:4px 16px;font-weight:800;text-decoration:none;background:#f0faf3}
+.act{display:flex;gap:14px;align-items:flex-start}.photo{position:relative;width:38%;max-width:240px;aspect-ratio:4/3;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#2e9e5b,#1e88e5);display:grid;place-items:center;font-size:48px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.act h3{margin:0 0 4px;font-size:clamp(18px,4.6vw,26px)}.date{color:#0a6a27;font-weight:700;display:flex;gap:6px;align-items:center}
+.ev{background:linear-gradient(100deg,#d3f1d9,#eefaf1 55%,#bfe9c7);border:1px solid #cfe9d6;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;margin:14px 0;padding:12px 14px;position:relative;overflow:hidden}
+.evh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(18px,4.8vw,26px);color:#0a5a22}.evh .ic{width:1.3em;height:1.3em;color:#0a6a27}.evh a{margin-left:auto;font-size:.62em;color:#0a6a27;text-decoration:none}
+.evb{display:flex;align-items:center;gap:14px;margin-top:8px}.dbox{background:#a8dfb3;border-radius:10px;padding:8px 14px;text-align:center;font-weight:800;color:#0a5a22;line-height:1.25;font-size:clamp(16px,4.2vw,22px)}.dbox b{display:block;font-size:2em}
+.evd{flex:1;border-left:1px solid #9bcfa6;padding-left:14px}.evd h3{margin:0;font-size:clamp(18px,4.8vw,26px)}.evd div{display:flex;gap:6px;align-items:center;color:#2a5a3a}.tree{width:clamp(80px,26vw,200px);flex:none}
+.nums{background:linear-gradient(90deg,#064d21,#0b7a2b);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;margin:14px 0;overflow:hidden}.nums div{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 6px;border-left:1px solid #ffffff44;font-size:clamp(11px,3vw,15px)}.nums div:first-child{border:0}.nums b{display:block;font-size:clamp(18px,5.2vw,30px);line-height:1.1}.nums .e{font-size:clamp(24px,7vw,40px)}
+.fbar{background:linear-gradient(90deg,#064d21,#0a7a2b);color:#fff;border-radius:14px 14px 0 0;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 12px}.soc{display:flex;gap:10px}.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;text-decoration:none;box-shadow:0 3px 8px #0005}
+.pillbtn{border:2px solid #86e38f;border-radius:30px;padding:10px 20px;background:linear-gradient(#1fb351,#0a7a2b);color:#fff;font-weight:800;font-size:clamp(14px,3.8vw,19px)}
+footer.contact{background:#053d1a;color:#d9f3e0;text-align:center;padding:16px 12px 22px;font-size:14px}footer.contact p{margin:3px 0}footer.contact .credit{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff33;color:#bfe9c9;font-size:13px}footer.contact .credit b{color:#ffe27a;font-size:15px}
+/* member area (portal) */
+.portal{margin:14px 0;padding:16px;background:#fff;border:2px solid #9fd8b0;border-radius:14px;box-shadow:0 6px 18px #0a5a2a22;scroll-margin-top:90px}.portal h2{margin-top:0;color:#08752c}
+.portal article{background:#f7fcf8;border:1px solid #d3e9da;border-radius:12px;padding:12px}.person{text-align:center}
+.muted{color:#64816d;font-size:13px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e4f3eb;color:#075b24;border-radius:20px;padding:9px 16px}.tabs button.on{background:#08752c;color:#fff}
+.fg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px}.fg label{font-size:13px;color:#456;display:block}.fg .full{grid-column:1/-1}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e1efe5;text-align:left;white-space:nowrap}th{background:#e4f3eb;color:#075b24}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.mbtn{background:#f1f8f3;color:#075b24;border:1px solid #d3e9da;text-align:left;border-radius:10px;display:flex;gap:10px;align-items:center;padding:8px 12px}.mbtn small{display:block;font-weight:normal;color:#64816d}
+.ph{border-radius:50%;object-fit:cover;background:#e4f3eb;display:inline-grid;place-items:center;flex:none;overflow:hidden}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tag{font-size:11px;background:#e4f3eb;color:#075b24;border-radius:10px;padding:2px 8px;font-weight:normal}.inc{color:#0a7a2f}.exp{color:#c0392b}.danger{background:#c0392b}.sm{padding:6px 12px;font-size:13px;margin:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats div{background:#f1f8f3;border-radius:10px;padding:12px;text-align:center}.stats b{display:block;font-size:20px}input[type=file]{padding:8px}
+dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog::backdrop{background:#0008}dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-weight:bold}
+@media(max-width:700px){.two{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.slide{padding:0 46px 0 40px}.logo{width:56px;height:56px}.about{flex-wrap:wrap}.act{flex-direction:column}.photo{width:100%;max-width:none}.evb{flex-wrap:wrap}.tree{display:none}}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap">
+<span><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>আদমদীঘি, বগুড়া</span>
+<span><svg class="ic" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+880 1712 345678</span>
+<span><svg class="ic" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>info@shalgramclub.org</span>
+</div></div>
+
+<header class="head">
+<div class="row">
+<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0b7a2b" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="#fff" stroke="#f08a00" stroke-width="2.5"/><circle cx="50" cy="33" r="7" fill="#1e88e5"/><path d="M38 52c0-9 5-14 12-14s12 5 12 14z" fill="#1e88e5"/><circle cx="33" cy="42" r="5" fill="#f08a00"/><circle cx="67" cy="42" r="5" fill="#f08a00"/><path d="M24 60c10 10 22 12 26 8-4-8-16-10-26-8zM76 60c-10 10-22 12-26 8 4-8 16-10 26-8z" fill="#2e9e3f"/><path d="M50 62v14" stroke="#2e9e3f" stroke-width="3"/></svg><img src="logo.png" alt="লোগো" onerror="this.remove()"></div>
+<div class="ttl"><h1>শালগ্রাম নবীন ক্লাব<br>ও স্বেচ্ছাসেবী সংগঠন</h1><p>মানুষের পাশে, সমাজের জন্য</p></div>
+<button id="burger" type="button" aria-label="মেনু"><i></i><i></i><i></i></button>
+</div>
+<nav id="menu" aria-label="প্রধান নেভিগেশন">
+<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#activities">কার্যক্রম</a><a href="#portal">সদস্য এলাকা</a><a href="#committee">কমিটি</a><a href="#news">নোটিশ</a><a href="#accounts">হিসাব-নিকাশ</a><a href="#gallery">গ্যালারি</a><a href="#contact">যোগাযোগ</a>
+<div class="me"><span id="who"></span><button type="button" class="mini loginTrigger" id="topAuth" data-mode="login">সদস্য লগইন</button><button type="button" class="mini loginTrigger" data-mode="admin" style="background:#0a4f22;color:#fff">🛡️ অ্যাডমিন লগইন</button></div>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero" aria-label="স্লাইডার">
+<div class="slide s1"><div class="st"><h2>শালগ্রাম নবীন ক্লাব<br>ও স্বেচ্ছাসেবী সংগঠন</h2><span class="pill">মানুষের পাশে, সমাজের জন্য</span><q>সেবাই আমাদের লক্ষ্য, সমাজ উন্নয়নই আমাদের অঙ্গীকার</q><a class="cta" href="#about">আমাদের সম্পর্কে জানুন →</a></div>
+<div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="148" rx="52" ry="20" fill="#6b4423"/><ellipse cx="100" cy="142" rx="44" ry="14" fill="#8a5a2f"/><path d="M100 146V84" stroke="#3a9a3c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M100 104C70 100 54 80 58 56c26 0 42 20 42 48z" fill="#3fae49"/><path d="M100 88c30-4 50-24 46-52-28 3-46 24-46 52z" fill="#74c943"/><path d="M26 140c8 40 44 52 74 40 30 12 66 0 74-40-14 22-40 30-74 24-34 6-60-2-74-24z" fill="#f3c8a2"/></svg></div></div>
+<div class="slide s2"><div class="st"><h2>সদস্য হোন<br>সেবার পথে এগিয়ে চলুন</h2><q>আপনার অংশগ্রহণই আমাদের শক্তি</q><button type="button" class="cta loginTrigger" data-mode="signup">সদস্য হতে আবেদন করুন →</button></div><div class="art">👥</div></div>
+<div class="slide s3"><div class="st"><h2>সহযোগিতা করুন<br>মানুষের পাশে দাঁড়ান</h2><q>আপনার ছোট সাহায্য কারও বড় ভরসা</q><a class="cta" href="#contact">যোগাযোগ করুন →</a></div><div class="art">💛</div></div>
+<div class="slide s4"><div class="st"><h2>আমাদের কার্যক্রম</h2><q>শীতবস্ত্র বিতরণ, বৃক্ষরোপণ ও আরও অনেক কিছু</q><a class="cta" href="#activities">কার্যক্রম দেখুন →</a></div><div class="art">📸</div></div>
+<button class="arr" id="prev" type="button" aria-label="আগের">‹</button><button class="arr" id="next" type="button" aria-label="পরের">›</button>
+<div class="dots" id="dots"></div>
+</section>
+
+<div class="wrap">
+<div class="qa">
+<button type="button" class="qi loginTrigger" data-mode="signup" id="apply"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>সদস্য হোন</button>
+<a class="qi" href="#contact"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>সহযোগিতা করুন</a>
+<a class="qi" href="#activities"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>আমাদের কার্যক্রম</a>
+<a class="qi" href="#contact"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>যোগাযোগ</a>
+</div>
+
+<div class="mbar">🔑 সদস্যদের জন্য: <button type="button" class="loginTrigger" data-mode="login">লগইন</button><button type="button" class="alt loginTrigger" data-mode="signup">নতুন সদস্য আবেদন</button></div>
+
+<section class="portal" id="portal" hidden><div id="portalBody"></div></section>
+
+<section class="card" id="about"><div class="ch"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>আমাদের সম্পর্কে</div>
+<div class="cb about"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0b7a2b" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="#fff" stroke="#f08a00" stroke-width="2.5"/><circle cx="50" cy="33" r="7" fill="#1e88e5"/><path d="M38 52c0-9 5-14 12-14s12 5 12 14z" fill="#1e88e5"/><circle cx="33" cy="42" r="5" fill="#f08a00"/><circle cx="67" cy="42" r="5" fill="#f08a00"/><path d="M24 60c10 10 22 12 26 8-4-8-16-10-26-8zM76 60c-10 10-22 12-26 8 4-8 16-10 26-8z" fill="#2e9e3f"/><path d="M50 62v14" stroke="#2e9e3f" stroke-width="3"/></svg><img src="logo.png" alt="" onerror="this.remove()"></div>
+<div style="flex:1;min-width:200px"><p>শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন একটি সামাজিক ও মানবিক সংগঠন। আমাদের লক্ষ্য সমাজের অসহায়, গরিব ও দুস্থ মানুষের পাশে দাঁড়ানো এবং একটি মানবিক সমাজ গঠন করা।</p><a class="ghost" href="#contact">বিস্তারিত জানুন →</a></div></div></section>
+
+<section class="card" id="activities"><div class="ch"><svg class="ic" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>সাম্প্রতিক কার্যক্রম<a href="#activities">সব দেখুন →</a></div>
+<div class="cb act"><div class="photo">🧥<img src="activity.jpg" alt="" onerror="this.remove()"></div><div><h3>শীতবস্ত্র বিতরণ কর্মসূচি</h3><p>সংগঠনের উদ্যোগে অসহায় মানুষের মাঝে শীতবস্ত্র বিতরণ করা হয়েছে।</p><div class="date"><svg class="ic" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>১৬ জানুয়ারি, ২০২৬</div></div></div></section>
+
+<section class="ev"><div class="evh"><svg class="ic" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>আসন্ন অনুষ্ঠান<a href="#activities">সব দেখুন →</a></div>
+<div class="evb"><div class="dbox"><b>২৫</b>ডিসেম্বর<br>২০২৬</div><div class="evd"><h3>বৃক্ষরোপণ কর্মসূচি</h3><div><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>আদমদীঘি, বগুড়া</div><div><svg class="ic" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>সকাল ১০:০০ টা</div></div>
+<svg class="tree" viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="112" rx="100" ry="16" fill="#6cc04a"/><rect x="94" y="62" width="12" height="50" rx="4" fill="#7a4a24"/><circle cx="100" cy="42" r="30" fill="#2e9e3f"/><circle cx="76" cy="58" r="22" fill="#3fae49"/><circle cx="126" cy="58" r="22" fill="#3fae49"/><circle cx="100" cy="30" r="20" fill="#56bd4a"/></svg></div></section>
+
+<div class="nums"><div><span class="e">👥</span><span><b>১০০+</b>সদস্য</span></div><div><span class="e">🤝</span><span><b>৫০+</b>স্বেচ্ছাসেবক</span></div><div><span class="e">🏆</span><span><b>২০+</b>সামাজিক কার্যক্রম</span></div></div>
+
+<div class="two">
+<section class="card" id="news"><div class="ch b">📢 নোটিশ ও সংবাদ</div><div class="cb"><p>গুরুত্বপূর্ণ ঘোষণা ও সদস্যদের জন্য নোটিশ এখানে প্রকাশিত হবে।</p></div></section>
+<section class="card" id="accounts"><div class="ch o">💰 হিসাব-নিকাশ</div><div class="cb"><p>মাসিক জমা-খরচের বিস্তারিত হিসাব শুধু অ্যাডমিন প্যানেলে দেখা যায়। প্রত্যেক সদস্য নিজের চাঁদার হিসাব নিজে দেখতে পারেন।</p></div></section>
+<section class="card" id="committee"><div class="ch p">🏛️ কমিটি ও প্রতিষ্ঠাতা</div><div class="cb"><p>কমিটির সদস্যদের তথ্য এখানে যোগ করা যাবে। প্রতিষ্ঠাতাবৃন্দের পরিচিতি শুধু অনুমোদিত সদস্যরা সদস্য এলাকায় দেখতে পান।</p></div></section>
+<section class="card" id="gallery"><div class="ch">🖼️ ছবি ও গ্যালারি</div><div class="cb"><p>সংগঠনের অনুষ্ঠান ও মানবিক কার্যক্রমের ছবি এখানে প্রকাশ করা হবে।</p></div></section>
+</div>
+
+<div class="fbar"><div class="soc"><a href="#" style="background:#1877f2" aria-label="Facebook">f</a><a href="#" style="background:#e62117" aria-label="YouTube">▶</a><a href="#" style="background:#25d366" aria-label="WhatsApp">✆</a></div><div class="pillbtn">💛 মানবতার সেবায় এগিয়ে আসুন</div></div>
+</div>
+</main>
+<footer class="contact" id="contact"><p><b>শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</b></p><p>📍 আদমদীঘি, বগুড়া &nbsp; 📞 +880 1712 345678 &nbsp; ✉️ info@shalgramclub.org</p><p>© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p><p class="credit">ওয়েবসাইট তৈরি করেছেন <b>আলামিন হোসেন বিদ্যুৎ</b><br>প্রতিষ্ঠাতা, শালগ্রাম নবীন ক্লাব ও স্বেচ্ছাসেবী সংগঠন</p></footer>
+<dialog id="dlg"></dialog>
+
+<script>
+(function(){
+const s=[...document.querySelectorAll('.slide')],d=document.getElementById('dots');let i=0,t;
+s.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','স্লাইড '+(k+1));b.onclick=()=>go(k);d.appendChild(b)});
+function go(n){i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k===i));[...d.children].forEach((x,k)=>x.classList.toggle('on',k===i));clearInterval(t);t=setInterval(()=>go(i+1),5000)}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);go(0);
+const m=document.getElementById('menu');document.getElementById('burger').onclick=()=>m.classList.toggle('open');
+m.addEventListener('click',e=>{if(e.target.closest('a,button'))m.classList.remove('open')});
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ====== ধাপ ১: Firebase থেকে পাওয়া config এখানে বসান (README দেখুন) ====== */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+/* ================================================================== */
+
+const READY = !firebaseConfig.apiKey.startsWith("YOUR");
+let auth, db;
+if (READY) { const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn = n => Number(n || 0).toLocaleString('bn-BD');
+const taka = n => '৳ ' + bn(n);
+const monthLabel = m => { const [y, mm] = m.split('-'); return new Date(+y, +mm - 1, 1).toLocaleDateString('bn-BD', {month: 'long', year: 'numeric'}); };
+const FIELDS = [['name','নাম',1],['fatherName','পিতার নাম'],['motherName','মাতার নাম'],['dob','জন্ম তারিখ'],['blood','রক্তের গ্রুপ'],['phone','মোবাইল নম্বর',1],['address','ঠিকানা',1],['occupation','পেশা'],['education','শিক্ষাগত যোগ্যতা']];
+const BLOOD = ['', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+const ROLE = {member: 'সদস্য', admin: 'অ্যাডমিন', superadmin: 'সুপার অ্যাডমিন'};
+const ERR = {'auth/email-already-in-use': 'এই ই-মেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।', 'auth/invalid-credential': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/wrong-password': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/user-not-found': 'ই-মেইল বা পাসওয়ার্ড ভুল।', 'auth/weak-password': 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', 'auth/invalid-email': 'ই-মেইল ঠিক নয়।', 'auth/too-many-requests': 'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন।', 'auth/network-request-failed': 'ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'permission-denied': 'এই কাজের অনুমতি নেই।'};
+const errMsg = e => ERR[e.code] || e.message || e.code || 'অজানা সমস্যা';
+
+let cu = null, me = null, tab = 'profile', members = null, authOpen = false, authMode = 'login', signingUp = false;
+const isAdmin = () => ['admin', 'superadmin'].includes(me?.role);
+const isSup = () => me?.role === 'superadmin';
+
+/* ---------- ছবি: ছোট করে (২৪০×২৪০) ডাটাবেজেই রাখা হয়, আলাদা স্টোরেজ লাগে না ---------- */
+function resizeImage(file, size = 240) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = size;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => rej(new Error('ছবিটি পড়া যায়নি, অন্য ছবি দিন।'));
+    img.src = url;
+  });
+}
+const avatar = (p, px = 40) => p ? `<img class="ph" style="width:${px}px;height:${px}px" src="${esc(p)}" alt="">` : `<span class="ph" style="width:${px}px;height:${px}px">👤</span>`;
+
+/* ---------- Auth ---------- */
+function updateHeader() {
+  $('who').textContent = cu ? (me?.name || cu.email) + ' ' : '';
+  $('topAuth').textContent = cu ? 'আমার এলাকা' : 'সদস্য লগইন';
+}
+document.querySelectorAll('.loginTrigger').forEach(b => b.addEventListener('click', () => {
+  if (!READY) return alert('Firebase সেটআপ এখনো বাকি আছে। README.md ফাইলটি দেখুন।');
+  if (!cu) { authOpen = true; authMode = b.dataset.mode || 'login'; renderPortal(); }
+  $('portal').scrollIntoView();
+}));
+if (READY) onAuthStateChanged(auth, async u => {
+  if (signingUp) return;
+  cu = u; me = null; members = null;
+  if (u) { try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); } authOpen = false; }
+  updateHeader();
+  await renderPortal();
+  if (u) $('portal').scrollIntoView();
+});
+
+/* ---------- Forms ---------- */
+function field(k, l, v, req) {
+  v = v || '';
+  if (k === 'blood') return `<div><label>${l}</label><select name="blood">${BLOOD.map(b => `<option ${b === v ? 'selected' : ''}>${b}</option>`).join('')}</select></div>`;
+  if (k === 'address') return `<div class="full"><label>${l}${req ? ' *' : ''}</label><textarea name="address" rows="2" ${req ? 'required' : ''}>${esc(v)}</textarea></div>`;
+  const t = k === 'dob' ? 'date' : k === 'phone' ? 'tel' : 'text';
+  return `<div><label>${l}${req ? ' *' : ''}</label><input name="${k}" type="${t}" ${req ? 'required' : ''} value="${esc(v)}"></div>`;
+}
+const photoField = cur => `<div class="full"><label>প্রোফাইল ছবি</label>${cur ? avatar(cur, 70) : ''}<input type="file" name="photoFile" accept="image/*"></div>`;
+function formHTML(v, kind, btn) {
+  const cred = kind === 'register' ? `<div><label>ই-মেইল *</label><input type="email" name="email" required autocomplete="email"></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input type="password" name="password" minlength="6" required autocomplete="new-password"></div>` : '';
+  return `<form data-form="${kind}" class="fg">${FIELDS.map(([k, l, r]) => field(k, l, v[k], r)).join('')}${cred}${photoField(v.photo)}<div class="full"><button type="submit">${btn}</button></div></form>`;
+}
+function readForm(f) {
+  const o = {};
+  for (const [k, v] of new FormData(f).entries()) { if (v instanceof File) continue; o[k] = k === 'password' ? String(v) : String(v).trim(); }
+  o._file = f.querySelector('input[type=file]')?.files[0] || null;
+  return o;
+}
+const profileOf = d => Object.fromEntries(FIELDS.map(([k]) => [k, d[k] || '']));
+
+function authHTML() {
+  const tabs = `<div class="tabs"><button type="button" class="${authMode === 'login' ? 'on' : ''}" data-act="authMode" data-v="login">🔑 লগইন</button><button type="button" class="${authMode === 'signup' ? 'on' : ''}" data-act="authMode" data-v="signup">📝 নতুন সদস্য আবেদন</button><button type="button" class="${authMode === 'admin' ? 'on' : ''}" data-act="authMode" data-v="admin">🛡️ অ্যাডমিন লগইন</button></div>`;
+  const body = authMode !== 'signup'
+    ? `<form data-form="login" class="fg"><div><label>ই-মেইল</label><input type="email" name="email" id="loginEmail" required autocomplete="email"></div><div><label>পাসওয়ার্ড</label><input type="password" name="password" required autocomplete="current-password"></div><div class="full"><button type="submit">লগইন করুন</button> <button type="button" class="sm" style="background:#456" data-act="reset">পাসওয়ার্ড ভুলে গেছেন?</button></div></form>`
+    : `<p class="muted">আপনার তথ্য দিয়ে আবেদন করুন। অ্যাডমিন অনুমোদন দিলে আপনি ওই ই-মেইল ও পাসওয়ার্ড দিয়ে সদস্য এলাকায় ঢুকতে পারবেন এবং সদস্য তালিকায় আপনার নাম যুক্ত হবে।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
+  const shown = authMode === 'admin' ? '<p class="muted">শুধু অ্যাডমিন ও সুপার অ্যাডমিনের জন্য। সাধারণ সদস্য এখান দিয়ে ঢুকতে পারবে না।</p>' + body.replace('data-form="login"', 'data-form="adminlogin"').replace('লগইন করুন', 'অ্যাডমিন হিসেবে লগইন') : body;
+  return `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="closeAuth">✖ বন্ধ করুন</button></p><h2>${authMode === 'admin' ? 'অ্যাডমিন প্রবেশ' : 'সদস্য প্রবেশ'}</h2>${tabs}${shown}`;
+}
+
+/* ---------- Portal ---------- */
+async function renderPortal() {
+  const box = $('portalBody');
+  $('portal').hidden = !(cu || authOpen);
+  if (!cu) { box.innerHTML = authOpen ? authHTML() : ''; return; }
+  const bar = `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="logout">লগআউট</button></p>`;
+  if (!me) { box.innerHTML = bar + `<h2>প্রোফাইল সম্পূর্ণ করুন</h2><p class="muted">লগইন: ${esc(cu.email)}</p>` + formHTML({}, 'complete', 'আবেদন জমা দিন'); return; }
+  if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে। পরে আবার লগইন করে দেখুন।</p>`; return; }
+  if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>`; return; }
+  const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা']];
+  if (isAdmin()) T.push(['ledger', '📒 হিসাব-নিকাশ'], ['manage', '🛡️ সদস্য ব্যবস্থাপনা']);
+  if (!T.some(t => t[0] === tab)) tab = 'profile';
+  box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span></h2><div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
+  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab}[tab])(); }
+  catch (e) { console.error(e); $('tabBody').innerHTML = '<p class="exp">তথ্য আনা যায়নি। আপনার এই অংশ দেখার অনুমতি নাও থাকতে পারে।</p>'; }
+}
+
+async function loadMembers() {
+  if (!members) {
+    const s = await getDocs(query(collection(db, 'users'), where('status', '==', 'approved')));
+    members = s.docs.map(d => ({uid: d.id, ...d.data()})).sort((a, b) => (a.memberId || '').localeCompare(b.memberId || ''));
+  }
+  return members;
+}
+
+/* ---------- Tabs ---------- */
+async function profileTab() {
+  $('tabBody').innerHTML = `<p><b>সদস্য আইডি:</b> ${esc(me.memberId || '—')} &nbsp; <b>ই-মেইল:</b> ${esc(me.email)}</p><h3>বায়োডাটা ও ছবি সম্পাদনা</h3>` + formHTML(me, 'edit', 'সংরক্ষণ করুন');
+}
+
+async function foundersTab() {
+  const s = await getDocs(collection(db, 'founders'));
+  const F = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0));
+  $('tabBody').innerHTML = `<div class="fgrid">${F.map(f => `<article class="person">${avatar(f.photo, 90)}<b>${esc(f.name)}</b><small>${esc(f.title)}</small><p style="font-size:13px;margin:6px 0">${esc(f.bio)}</p>${isAdmin() ? `<button type="button" class="sm danger" data-act="delFounder" data-v="${f.id}">মুছুন</button>` : ''}</article>`).join('') || '<p class="muted">এখনো কোনো প্রতিষ্ঠাতার তথ্য যোগ করা হয়নি।</p>'}</div>` +
+    (isAdmin() ? `<h3>নতুন প্রতিষ্ঠাতা যোগ করুন</h3><form data-form="founder" class="fg"><div><label>নাম *</label><input name="name" required></div><div><label>পদবি</label><input name="title" placeholder="যেমন: প্রতিষ্ঠাতা সভাপতি"></div><div><label>ক্রম নম্বর</label><input name="order" type="number" value="${F.length + 1}"></div><div class="full"><label>পরিচিতি</label><textarea name="bio" rows="3"></textarea></div>${photoField('')}<div class="full"><button type="submit">যোগ করুন</button></div></form>` : '');
+}
+
+async function membersTab() {
+  const list = await loadMembers();
+  $('tabBody').innerHTML = `<input id="mSearch" type="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন" aria-label="সদস্য খুঁজুন"><p class="muted">নামের উপর ক্লিক করলে বায়োডাটা দেখা যাবে। মোট ${bn(list.length)} জন।</p><div class="mlist" id="mlist"></div>`;
+  const draw = q => {
+    q = q.toLowerCase();
+    const r = list.filter(m => [m.name, m.memberId, m.phone].join(' ').toLowerCase().includes(q));
+    $('mlist').innerHTML = r.map(m => `<button type="button" class="mbtn" data-act="member" data-v="${esc(m.uid)}">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></button>`).join('') || '<p class="muted">কাউকে পাওয়া যায়নি।</p>';
+  };
+  draw('');
+  $('mSearch').addEventListener('input', e => draw(e.target.value));
+}
+
+async function mineTab() {
+  const s = await getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid)));
+  const L = s.docs.map(d => d.data()).sort((a, b) => b.date.localeCompare(a.date));
+  const total = L.reduce((t, x) => t + x.amount, 0);
+  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা দিয়েছেন<b class="inc">${taka(total)}</b></div></div>` +
+    (L.length ? `<div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month)}</td><td>${esc(x.date)}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note)}</td></tr>`).join('')}</table></div>` : '<p class="muted">এখনো কোনো চাঁদা জমার রেকর্ড নেই।</p>');
+}
+
+async function ledgerTab() {
+  const [s, ms] = await Promise.all([getDocs(collection(db, 'ledger')), loadMembers()]);
+  const L = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => b.date.localeCompare(a.date));
+  const by = {}; let tin = 0, tout = 0;
+  L.forEach(x => { const m = by[x.month] ??= {i: 0, o: 0}; if (x.type === 'in') { m.i += x.amount; tin += x.amount; } else { m.o += x.amount; tout += x.amount; } });
+  const today = new Date().toISOString().slice(0, 10);
+  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা<b class="inc">${taka(tin)}</b></div><div>মোট খরচ<b class="exp">${taka(tout)}</b></div><div>বর্তমান তহবিল<b>${taka(tin - tout)}</b></div></div>
+  <h3>নতুন এন্ট্রি</h3>
+  <form data-form="ledger" class="fg">
+    <div><label>তারিখ *</label><input type="date" name="date" required value="${today}"></div>
+    <div><label>ধরন *</label><select name="cat" id="catSel"><option value="chanda">সদস্যের চাঁদা (জমা)</option><option value="donation">অনুদান (জমা)</option><option value="other_in">অন্যান্য জমা</option><option value="expense">খরচ</option></select></div>
+    <div id="memWrap"><label>সদস্য *</label><select name="memberUid">${ms.map(m => `<option value="${esc(m.uid)}">${esc(m.name)} (${esc(m.memberId || '')})</option>`).join('')}</select></div>
+    <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required></div>
+    <div class="full"><label>বিবরণ</label><input name="note" placeholder="যেমন: ডিসেম্বর মাসের চাঁদা / ত্রাণ ক্রয়"></div>
+    <div class="full"><button type="submit">যোগ করুন</button></div>
+  </form>
+  <h3>মাসভিত্তিক সারসংক্ষেপ</h3>
+  <div class="scroll"><table><tr><th>মাস</th><th>জমা</th><th>খরচ</th><th>উদ্বৃত্ত</th></tr>${Object.keys(by).sort().reverse().map(k => `<tr><td>${monthLabel(k)}</td><td class="inc">${taka(by[k].i)}</td><td class="exp">${taka(by[k].o)}</td><td>${taka(by[k].i - by[k].o)}</td></tr>`).join('') || '<tr><td colspan="4">কোনো এন্ট্রি নেই</td></tr>'}</table></div>
+  <h3>সব এন্ট্রি</h3>
+  <div class="scroll"><table><tr><th>তারিখ</th><th>ধরন</th><th>সদস্য</th><th>পরিমাণ</th><th>বিবরণ</th><th></th></tr>${L.map(x => `<tr><td>${esc(x.date)}</td><td>${x.type === 'in' ? 'জমা' : 'খরচ'}</td><td>${esc(x.memberName || '')}</td><td class="${x.type === 'in' ? 'inc' : 'exp'}">${taka(x.amount)}</td><td>${esc(x.note)}</td><td><button type="button" class="sm danger" data-act="delLedger" data-v="${x.id}">মুছুন</button></td></tr>`).join('')}</table></div>`;
+  const sync = () => $('memWrap').hidden = $('catSel').value !== 'chanda';
+  $('catSel').addEventListener('change', sync); sync();
+}
+
+async function manageTab() {
+  const s = await getDocs(collection(db, 'users'));
+  const U = s.docs.map(d => ({uid: d.id, ...d.data()}));
+  window._U = U;
+  const pend = U.filter(u => u.status === 'pending'), rest = U.filter(u => u.status !== 'pending').sort((a, b) => (a.memberId || '').localeCompare(b.memberId || ''));
+  const nextNo = U.filter(u => u.memberId).length + 1;
+  $('tabBody').innerHTML = `<h3>অনুমোদনের অপেক্ষায় (${bn(pend.length)})</h3>` +
+    (pend.map((u, i) => `<article style="margin-bottom:8px;display:flex;gap:10px"><div>${avatar(u.photo, 56)}</div><div style="flex:1"><b>${esc(u.name)}</b> <span class="muted">${esc(u.email)} • ${esc(u.phone)}</span><br><span class="muted">${esc(u.address)}</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="mid-${u.uid}" style="width:130px;margin:0" value="SNC-${String(nextNo + i).padStart(3, '0')}" aria-label="সদস্য আইডি"><button type="button" class="sm" data-act="approve" data-v="${u.uid}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="reject" data-v="${u.uid}">❌ প্রত্যাখ্যান</button></div></div></article>`).join('') || '<p class="muted">কোনো নতুন আবেদন নেই।</p>') +
+    `<h3>সব সদস্য</h3>${isSup() ? '' : '<p class="muted">ভূমিকা (অ্যাডমিন/সদস্য) বদলানো শুধু সুপার অ্যাডমিন করতে পারেন।</p>'}<div class="scroll"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>ভূমিকা</th><th></th></tr>${rest.map(u => `<tr><td>${esc(u.memberId || '')}</td><td><a href="#" data-act="member2" data-v="${u.uid}">${esc(u.name)}</a></td><td>${u.status === 'approved' ? 'সক্রিয়' : 'বন্ধ'}</td><td><select data-role="${u.uid}" style="margin:0;width:auto" ${isSup() && u.uid !== cu.uid ? '' : 'disabled'}>${Object.entries(ROLE).map(([k, l]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td>${u.uid === cu.uid || (u.role === 'superadmin' && !isSup()) ? '' : u.status === 'approved' ? `<button type="button" class="sm danger" data-act="suspend" data-v="${u.uid}">বন্ধ করুন</button>` : `<button type="button" class="sm" data-act="restore" data-v="${u.uid}">চালু করুন</button>`}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- Biodata dialog ---------- */
+function showMember(m) {
+  if (!m) return;
+  $('dlg').innerHTML = `<div style="text-align:center">${avatar(m.photo, 100)}<h2 style="margin:6px 0">${esc(m.name)}</h2><span class="tag">${esc(m.memberId || '')}</span></div><dl>${FIELDS.slice(1).map(([k, l]) => m[k] ? `<dt>${l}</dt><dd>${esc(m[k])}</dd>` : '').join('')}${m.email ? `<dt>ই-মেইল</dt><dd>${esc(m.email)}</dd>` : ''}</dl><p style="text-align:right"><button type="button" onclick="document.getElementById('dlg').close()">বন্ধ করুন</button></p>`;
+  $('dlg').showModal();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  e.preventDefault();
+  const a = b.dataset.act, v = b.dataset.v;
+  try {
+    if (a === 'logout') { await signOut(auth); authOpen = false; }
+    else if (a === 'closeAuth') { authOpen = false; await renderPortal(); }
+    else if (a === 'authMode') { authMode = v; await renderPortal(); }
+    else if (a === 'reset') {
+      const em = $('loginEmail').value.trim(); if (!em) return alert('আগে উপরের ঘরে আপনার ই-মেইল লিখুন।');
+      await sendPasswordResetEmail(auth, em); alert('পাসওয়ার্ড রিসেটের লিংক ই-মেইলে পাঠানো হয়েছে (স্প্যাম ফোল্ডারও দেখুন)।');
+    }
+    else if (a === 'tab') { tab = v; await renderPortal(); }
+    else if (a === 'member') showMember((await loadMembers()).find(m => m.uid === v));
+    else if (a === 'member2') showMember(window._U.find(m => m.uid === v));
+    else if (a === 'approve') { const id = $('mid-' + v).value.trim(); if (!id) return alert('সদস্য আইডি দিন'); await updateDoc(doc(db, 'users', v), {status: 'approved', memberId: id, approvedAt: serverTimestamp()}); members = null; await renderPortal(); }
+    else if (a === 'reject' || a === 'suspend') { if (confirm('নিশ্চিত?')) { await updateDoc(doc(db, 'users', v), {status: 'rejected'}); members = null; await renderPortal(); } }
+    else if (a === 'restore') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
+    else if (a === 'delFounder') { if (confirm('এই প্রতিষ্ঠাতার তথ্য মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); } }
+  } catch (err) { console.error(err); alert('কাজটি করা যায়নি: ' + errMsg(err)); }
+});
+
+document.addEventListener('change', async e => {
+  const uid = e.target.dataset?.role; if (!uid) return;
+  try { await updateDoc(doc(db, 'users', uid), {role: e.target.value}); members = null; } catch (err) { alert('ভূমিকা বদলানো যায়নি: ' + errMsg(err)); }
+});
+
+document.addEventListener('submit', async e => {
+  const f = e.target, kind = f.dataset.form; if (!kind) return;
+  e.preventDefault();
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  try {
+    const d = readForm(f);
+    if (kind === 'login') {
+      await signInWithEmailAndPassword(auth, d.email, d.password);
+    } else if (kind === 'adminlogin') {
+      const cred = await signInWithEmailAndPassword(auth, d.email, d.password);
+      const s = await getDoc(doc(db, 'users', cred.user.uid)), u = s.exists() ? s.data() : null;
+      if (!(u && u.status === 'approved' && ['admin', 'superadmin'].includes(u.role))) {
+        await signOut(auth); authOpen = true; authMode = 'admin'; await renderPortal();
+        alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়। সদস্য হিসেবে লগইন করুন।');
+      }
+    } else if (kind === 'register') {
+      signingUp = true;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
+        const photo = d._file ? await resizeImage(d._file) : '';
+        const data = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId: '', createdAt: serverTimestamp()};
+        await setDoc(doc(db, 'users', cred.user.uid), data);
+        cu = cred.user; me = data; authOpen = false;
+      } finally { signingUp = false; }
+      updateHeader(); await renderPortal();
+    } else if (kind === 'complete') {
+      const photo = d._file ? await resizeImage(d._file) : '';
+      const data = {...profileOf(d), email: cu.email, photo, status: 'pending', role: 'member', memberId: '', createdAt: serverTimestamp()};
+      await setDoc(doc(db, 'users', cu.uid), data); me = data; await renderPortal();
+    } else if (kind === 'edit') {
+      const data = profileOf(d); if (d._file) data.photo = await resizeImage(d._file);
+      await updateDoc(doc(db, 'users', cu.uid), data); me = {...me, ...data}; members = null; updateHeader(); alert('সংরক্ষিত হয়েছে ✔'); await renderPortal();
+    } else if (kind === 'founder') {
+      const photo = d._file ? await resizeImage(d._file) : '';
+      await addDoc(collection(db, 'founders'), {name: d.name, title: d.title || '', bio: d.bio || '', order: Number(d.order) || 0, photo, createdAt: serverTimestamp()});
+      await renderPortal();
+    } else if (kind === 'ledger') {
+      const chanda = d.cat === 'chanda', amount = Math.round(Number(d.amount));
+      if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়');
+      const mem = chanda ? (await loadMembers()).find(m => m.uid === d.memberUid) : null;
+      await addDoc(collection(db, 'ledger'), {date: d.date, month: d.date.slice(0, 7), type: d.cat === 'expense' ? 'out' : 'in', category: d.cat, memberUid: chanda ? d.memberUid : '', memberName: mem ? mem.name : '', amount, note: d.note, by: cu.uid, createdAt: serverTimestamp()});
+      await renderPortal();
+    }
+  } catch (err) { console.error(err); alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
+  btn.disabled = false;
+});
+</script>
+</body></html>
