@@ -544,9 +544,12 @@ async function renderPortal() {
   if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। আপনার <b>${esc(me.memberId || '')}</b> আইডিটি লক করা হয়েছে। অ্যাডমিন অনুমোদন দিলে এখানে সদস্য এলাকা চালু হবে।</p>`; return; }
   if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2><p>আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।</p>`; return; }
 
-  const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা']];
+  const T = [['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['mine', '💰 আমার চাঁদা'], ['admins', '🛡️ অ্যাডমিন লিস্ট']];
   if (adminMode) {
-    if (canSector('ledger')) T.push(['ledger', '📒 হিসাব-নিকাশ']);
+    if (canSector('ledger')) {
+      T.push(['chandaReq', '📥 চাঁদার অনুরোধ']);
+      T.push(['ledger', '📒 হিসাব-নিকাশ']);
+    }
     if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
     if (canSector('notices')) T.push(['notices', '📢 নোটিশ ম্যানেজার']);
     if (canSector('gallery')) T.push(['gallery', '🖼️ গ্যালারি ম্যানেজার']);
@@ -559,7 +562,7 @@ async function renderPortal() {
     : '';
 
   box.innerHTML = bar + `<h2>সদস্য এলাকা <span class="tag">${ROLE[me.role] || 'সদস্য'}</span> <span class="tag">${esc(me.memberId || 'আইডি নেই')}</span> ${adminMode ? '<span class="tag" style="background:#ffe27a;color:#4a3500">এডিট মোড চালু</span>' : ''}</h2>${roleHint}<div class="tabs">${T.map(([k, l]) => `<button type="button" data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tabBody">লোড হচ্ছে…</div>`;
-  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
+  try { await ({profile: profileTab, founders: foundersTab, members: membersTab, mine: mineTab, admins: adminsTab, chandaReq: chandaReqTab, ledger: ledgerTab, manage: manageTab, notices: noticesTab, gallery: galleryTab, site: siteTab}[tab])(); }
   catch (e) { console.error(e); $('tabBody').innerHTML = `<p class="exp">তথ্য আনা যায়নি: ${esc(errMsg(e))}</p>`; }
 }
 
@@ -702,12 +705,84 @@ async function membersTab() {
   $('mSearch').addEventListener('input', e => draw(e.target.value));
 }
 
+async function adminsTab() {
+  const list = await loadMembers();
+  const admins = list.filter(u => ['admin', 'superadmin'].includes(u.role) && u.status === 'approved');
+  $('tabBody').innerHTML = `
+    <h3>অ্যাডমিন প্যানেল লিস্ট (${bn(admins.length)} জন)</h3>
+    <p class="muted">Firestore-এ যাঁদের <code>role</code> হিসেবে <code>admin</code> বা <code>superadmin</code> এবং <code>status: "approved"</code> নির্ধারণ করা আছে, তাঁদের তালিকা নিচে দেখানো হলো।</p>
+    <div class="scroll"><table>
+      <tr><th>আইডি</th><th>নাম</th><th>ভূমিকা</th><th>দায়িত্বপ্রাপ্ত সেক্টর</th><th>যোগাযোগ</th></tr>
+      ${admins.map(u => {
+        const secs = Array.isArray(u.adminSectors) && u.adminSectors.length
+          ? u.adminSectors.map(sk => SECTORS.find(x => x[0] === sk)?.[1] || sk).join(', ')
+          : (u.role === 'superadmin' ? 'সব সেক্টর (পূর্ণ নিয়ন্ত্রণ)' : 'নির্ধারিত নয়');
+        return `<tr>
+          <td><b>${esc(u.memberId || '—')}</b></td>
+          <td><div style="display:flex;align-items:center;gap:8px">${avatar(u.photo, 32)}<span>${esc(u.name || u.email || '—')}</span></div></td>
+          <td><span class="tag">${esc(ROLE[u.role] || u.role)}</span></td>
+          <td>${esc(secs)}</td>
+          <td>${esc(u.phone || u.email || '—')}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="5">কোনো অনুমোদিত অ্যাডমিন পাওয়া যায়নি।</td></tr>'}
+    </table></div>`;
+}
+
 async function mineTab() {
-  const s = await getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid)));
-  const L = s.docs.map(d => d.data()).sort((a, b) => b.date.localeCompare(a.date));
-  const total = L.reduce((t, x) => t + x.amount, 0);
-  $('tabBody').innerHTML = `<div class="stats"><div>মোট জমা দিয়েছেন<b class="inc">${taka(total)}</b></div></div>` +
-    (L.length ? `<div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month)}</td><td>${esc(x.date)}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note)}</td></tr>`).join('')}</table></div>` : '<p class="muted">এখনো কোনো চাঁদা জমার রেকর্ড নেই।</p>');
+  const [lSnap, rSnap] = await Promise.all([
+    getDocs(query(collection(db, 'ledger'), where('memberUid', '==', cu.uid))),
+    getDocs(query(collection(db, 'chandaRequests'), where('memberUid', '==', cu.uid))).catch(() => ({docs: []}))
+  ]);
+  const L = lSnap.docs.map(d => d.data()).filter(x => x.type !== 'out').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const R = rSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const total = L.reduce((t, x) => t + Number(x.amount || 0), 0);
+  const curMonth = new Date().toISOString().slice(0, 7);
+  const statusBadge = st => st === 'approved'
+    ? '<span class="tag" style="background:#d4edda;color:#0a5a2b">অনুমোদিত</span>'
+    : st === 'rejected'
+      ? '<span class="tag" style="background:#f8d7da;color:#842029">বাতিল</span>'
+      : '<span class="tag" style="background:#fff3cd;color:#7a5200">অপেক্ষমাণ</span>';
+  $('tabBody').innerHTML =
+    `<div class="stats"><div>মোট অনুমোদিত জমা<b class="inc">${taka(total)}</b></div><div>অপেক্ষমাণ অনুরোধ<b>${bn(R.filter(x => x.status === 'pending').length)}</b></div><div>মোট এন্ট্রি<b>${bn(L.length)}</b></div></div>
+    <div class="add-member-box">
+      <h3 style="margin-top:0">💸 চাঁদা জমার অনুরোধ পাঠান</h3>
+      <p class="muted">সদস্য (নারী-পুরুষ উভয়ই) এখান থেকে মাস, পরিমাণ ও রেফারেন্স/মাধ্যম দিয়ে অনুরোধ পাঠাতে পারবেন। অ্যাডমিন যাচাই করে অনুমোদন দিলে আপনার <b>মোট অনুমোদিত জমা</b>-য় যুক্ত হবে।</p>
+      <form data-form="chandaRequest" class="fg">
+        <div><label>মাস *</label><input type="month" name="month" required value="${curMonth}"></div>
+        <div><label>পরিমাণ (টাকা) *</label><input type="number" name="amount" min="1" step="1" required placeholder="যেমন: ২০০"></div>
+        <div class="full"><label>মাধ্যম / TRX বা রসিদ রেফারেন্স</label><input name="reference" placeholder="যেমন: বিকাশ TRX12345 / নগদ হাতে হাতে"></div>
+        <div class="full"><button type="submit">অনুরোধ পাঠান</button></div>
+      </form>
+    </div>
+    <h3>আমার অনুমোদিত চাঁদা</h3>` +
+    (L.length ? `<div class="scroll"><table><tr><th>মাস</th><th>তারিখ</th><th>পরিমাণ</th><th>বিবরণ</th></tr>${L.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td>${esc(x.date || '')}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">এখনো কোনো চাঁদা জমার রেকর্ড নেই।</p>') +
+    `<h3>আমার পাঠানো অনুরোধসমূহ</h3>` +
+    (R.length ? `<div class="scroll"><table><tr><th>মাস</th><th>পরিমাণ</th><th>রেফারেন্স</th><th>অবস্থা</th></tr>${R.map(x => `<tr><td>${monthLabel(x.month || curMonth)}</td><td class="inc">${taka(x.amount)}</td><td>${esc(x.reference || '—')}</td><td>${statusBadge(x.status)}</td></tr>`).join('')}</table></div>` : '<p class="muted">কোনো অনুরোধ পাঠানো হয়নি।</p>');
+}
+
+async function chandaReqTab() {
+  if (!canSector('ledger')) return $('tabBody').innerHTML = '<p class="exp">চাঁদার অনুরোধ যাচাই করার অনুমতি নেই।</p>';
+  const s = await getDocs(collection(db, 'chandaRequests'));
+  const R = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  window._CR = R;
+  const pending = R.filter(x => x.status === 'pending');
+  $('tabBody').innerHTML = `
+    <h3>অপেক্ষমাণ চাঁদার অনুরোধ (${bn(pending.length)})</h3>
+    <p class="muted">অনুমোদন চাপলে স্বয়ংক্রিয়ভাবে <code>ledger</code> কালেকশনে <code>memberUid</code> সহ জমা এন্ট্রি যুক্ত হবে।</p>
+    <div class="scroll"><table>
+      <tr><th>সদস্য</th><th>আইডি</th><th>মাস</th><th>পরিমাণ</th><th>রেফারেন্স</th><th>অ্যাকশন</th></tr>
+      ${pending.map(x => `<tr>
+        <td>${esc(x.memberName || '—')}</td>
+        <td>${esc(x.memberId || '—')}</td>
+        <td>${monthLabel(x.month || new Date().toISOString().slice(0, 7))}</td>
+        <td class="inc">${taka(x.amount)}</td>
+        <td>${esc(x.reference || '—')}</td>
+        <td>
+          <button type="button" class="sm" data-act="approveChanda" data-v="${esc(x.id)}">✅ অনুমোদন</button>
+          <button type="button" class="sm danger" data-act="rejectChanda" data-v="${esc(x.id)}">❌ বাতিল</button>
+        </td>
+      </tr>`).join('') || '<tr><td colspan="6">কোনো অপেক্ষমাণ অনুরোধ নেই।</td></tr>'}
+    </table></div>`;
 }
 
 async function ledgerTab() {
@@ -875,6 +950,34 @@ document.addEventListener('click', async e => {
       await renderPortal();
     }
     else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
+    else if (a === 'approveChanda') {
+      if (!canSector('ledger')) return alert('অনুমোদনের অনুমতি নেই।');
+      const r = (window._CR || []).find(x => x.id === v);
+      if (!r || r.status !== 'pending') return alert('অনুরোধটি পাওয়া যায়নি।');
+      const today = new Date().toISOString().slice(0, 10);
+      const month = r.month || today.slice(0, 7);
+      await addDoc(collection(db, 'ledger'), {
+        date: today,
+        month,
+        type: 'in',
+        category: 'chanda',
+        memberUid: r.memberUid,
+        memberName: r.memberName || '',
+        amount: Number(r.amount || 0),
+        note: `অনুমোদিত চাঁদা (${r.reference || 'সদস্য অনুরোধ'})`,
+        by: cu.uid,
+        createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'chandaRequests', v), {status: 'approved', reviewedBy: cu.uid, reviewedAt: serverTimestamp()});
+      alert('চাঁদা অনুমোদন হয়ে Ledger-এ যুক্ত হয়েছে ✔');
+      await renderPortal();
+    }
+    else if (a === 'rejectChanda') {
+      if (!canSector('ledger')) return alert('বাতিল করার অনুমতি নেই।');
+      if (!confirm('এই চাঁদার অনুরোধ বাতিল করবেন?')) return;
+      await updateDoc(doc(db, 'chandaRequests', v), {status: 'rejected', reviewedBy: cu.uid, reviewedAt: serverTimestamp()});
+      await renderPortal();
+    }
     else if (a === 'delFounder') { if (confirm('এই প্রতিষ্ঠাতার তথ্য মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'founders', v)); await renderPortal(); } }
     else if (a === 'delNotice') { if (confirm('এই নোটিশ মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'notices', v)); await renderPortal(); await loadSiteCfg(); } }
     else if (a === 'delGallery') { if (confirm('এই ছবি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'gallery', v)); await renderPortal(); await loadSiteCfg(); } }
@@ -1050,6 +1153,23 @@ document.addEventListener('submit', async e => {
       await updateDoc(doc(db, 'founders', id), updateData);
       $('dlg').close();
       alert('প্রতিষ্ঠাতার তথ্য ও ছবি আপডেট হয়েছে ✔');
+      await renderPortal();
+    } else if (kind === 'chandaRequest') {
+      if (!me || me.status !== 'approved') throw new Error('শুধু অনুমোদিত সদস্যরা অনুরোধ পাঠাতে পারেন।');
+      const amount = Math.round(Number(d.amount));
+      if (!(amount > 0)) throw new Error('পরিমাণ ঠিক নয়।');
+      const month = String(d.month || new Date().toISOString().slice(0, 7)).trim();
+      await addDoc(collection(db, 'chandaRequests'), {
+        memberUid: cu.uid,
+        memberName: me.name || cu.email || '',
+        memberId: me.memberId || '',
+        month,
+        amount,
+        reference: d.reference || '',
+        status: 'pending',
+        createdAt: serverTimestamp()
+      });
+      alert('চাঁদা জমার অনুরোধ পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে হিসাব যুক্ত হবে ✔');
       await renderPortal();
     } else if (kind === 'ledger') {
       const chanda = d.cat === 'chanda', amount = Math.round(Number(d.amount));
