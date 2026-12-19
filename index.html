@@ -87,6 +87,12 @@ dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-we
 .gal-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
 .add-member-box{border:1px solid #b8dec4;background:#f4fbf6;border-radius:12px;padding:14px;margin-bottom:18px}
 .member-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.role-box{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:8px;background:#f4fbf6;border:1px solid #cfe7d5;border-radius:8px}
+.role-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.role-row select{width:auto;min-width:140px;margin:0;padding:6px 8px;font-size:13px}
+.sector-checks{display:flex;flex-wrap:wrap;gap:6px}
+.sector-checks label{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:#fff;border:1px solid #cfe7d5;border-radius:6px;padding:3px 7px;margin:0;cursor:pointer}
+.sector-checks input{width:auto;margin:0}
 @media(max-width:700px){
   .manage-table thead{display:none}
   .manage-table,.manage-table tbody,.manage-table tr,.manage-table td{display:block;width:100%}
@@ -740,6 +746,24 @@ async function manageTab() {
             <button type="button" class="sm" style="background:#1565c0" data-act="editBio" data-v="${esc(u.uid)}">✏️ এডিট</button>
             ${u.status === 'pending' ? `<button type="button" class="sm" data-act="approve" data-v="${esc(u.uid)}">✅ অনুমোদন</button>` : ''}
             ${canDel ? `<button type="button" class="sm danger" data-act="delMember" data-v="${esc(u.uid)}">🗑️ মুছুন</button>` : '<span class="muted">সুরক্ষিত</span>'}
+            ${isSup() ? `
+              <div class="role-box" data-role-uid="${esc(u.uid)}">
+                <div class="role-row">
+                  <select class="role-sel" aria-label="ভূমিকা">
+                    <option value="member" ${(u.role || 'member') === 'member' ? 'selected' : ''}>সদস্য (member)</option>
+                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>অ্যাডমিন (admin)</option>
+                    <option value="superadmin" ${u.role === 'superadmin' ? 'selected' : ''}>সুপার অ্যাডমিন (superadmin)</option>
+                  </select>
+                  <button type="button" class="sm" style="background:#6a1b9a" data-act="saveRole" data-v="${esc(u.uid)}">🛡️ রোল সংরক্ষণ</button>
+                </div>
+                <div class="sector-checks">
+                  ${SECTORS.map(([sk, sl]) => {
+                    const checked = Array.isArray(u.adminSectors) ? u.adminSectors.includes(sk) : (u.role === 'admin');
+                    return `<label><input type="checkbox" class="sec-chk" value="${esc(sk)}" ${checked ? 'checked' : ''}>${esc(sl)}</label>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
           </td>
         </tr>`;
       }).join('') || '<tr><td colspan="4">কোনো সদস্য নেই।</td></tr>'}</tbody>
@@ -767,6 +791,26 @@ document.addEventListener('click', async e => {
     else if (a === 'printBio') { printBiodata(window._bioTarget); }
     else if (a === 'editBioFromModal') { if (window._bioTarget) openEditBiodataModal(window._bioTarget); }
     else if (a === 'approve') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'saveRole') {
+      if (!isSup()) return alert('শুধু সুপার অ্যাডমিন রোল পরিবর্তন করতে পারেন।');
+      const target = (window._U || []).find(x => x.uid === v);
+      if (!target) return;
+      const box = document.querySelector(`.role-box[data-role-uid="${CSS.escape(v)}"]`);
+      const nextRole = box?.querySelector('.role-sel')?.value || 'member';
+      const nextSectors = [...(box?.querySelectorAll('.sec-chk:checked') || [])].map(c => c.value);
+      if (v === cu.uid && nextRole !== 'superadmin') return alert('নিজের সুপার অ্যাডমিন রোল নামানো যাবে না।');
+      if (target.role === 'superadmin' && nextRole !== 'superadmin') {
+        const supCount = (window._U || []).filter(x => x.role === 'superadmin').length;
+        if (supCount <= 1) return alert('শেষ সুপার অ্যাডমিনের রোল নামানো যাবে না।');
+      }
+      await updateDoc(doc(db, 'users', v), {
+        role: nextRole,
+        adminSectors: nextRole === 'admin' ? nextSectors : (nextRole === 'superadmin' ? SECTORS.map(s => s[0]) : [])
+      });
+      members = null;
+      alert(`"${target.name || target.memberId || 'সদস্য'}"-এর রোল (${ROLE[nextRole] || nextRole}) আপডেট হয়েছে ✔`);
+      await renderPortal();
+    }
     else if (a === 'delMember') {
       const target = (window._U || []).find(x => x.uid === v);
       if (!target) return;
