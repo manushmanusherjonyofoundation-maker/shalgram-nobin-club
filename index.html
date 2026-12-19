@@ -68,12 +68,19 @@ footer.contact{background:#053d1a;color:#d9f3e0;text-align:center;padding:16px 1
 .warnbox{background:#fff6d6;border:1px solid #e6c24f;color:#5c4300;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .paid-badge{display:inline-block;background:#d4edda;color:#0a5a2b;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
 .unpaid-badge{display:inline-block;background:#fde2e4;color:#9b1c1c;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
-dialog{border:0;border-radius:14px;max-width:480px;width:92%;padding:20px}dialog::backdrop{background:#0008}dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-weight:bold}
+dialog{border:0;border-radius:14px;max-width:540px;width:94%;padding:20px;max-height:90vh;overflow:auto}dialog::backdrop{background:#0008}
+dialog dt{font-size:12px;color:#64816d;margin-top:8px}dialog dd{margin:0;font-weight:bold}
+.bio-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.bio-table th,.bio-table td{border:1px solid #cfe7d5;padding:8px 10px;text-align:left;white-space:normal}
+.bio-table th{background:#f1f8f3;color:#075b24;width:36%}
+.bio-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid #0a7a2b;padding-bottom:12px;margin-bottom:14px}
+.bio-head img.bphoto{width:84px;height:84px;border-radius:10px;object-fit:cover;border:2px solid #cfe7d5;flex:none}
+.bio-head .bplaceholder{width:84px;height:84px;border-radius:10px;background:#e4f3eb;display:grid;place-items:center;font-size:36px;flex:none}
 @media(max-width:700px){.two{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.slide{padding:0 46px 0 40px}.logo{width:56px;height:56px}.about{flex-wrap:wrap}.act{flex-direction:column}.photo{width:100%;max-width:none}.evb{flex-wrap:wrap}.tree{display:none}}
 @media print{
   body *{visibility:hidden!important}
   #printArea,#printArea *{visibility:visible!important}
-  #printArea{position:fixed;inset:0;background:#fff;padding:24px;color:#111;z-index:99999}
+  #printArea{display:block!important;position:fixed;inset:0;background:#fff;padding:24px;color:#111;z-index:99999}
 }
 .notice-item,.gal-card{border:1px solid #d3e9da;border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fcf9}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -306,6 +313,72 @@ function resizeBanner(file, maxW = 1200) {
 }
 const avatar = (p, px = 40) => p ? `<img class="ph" style="width:${px}px;height:${px}px" src="${esc(p)}" alt="">` : `<span class="ph" style="width:${px}px;height:${px}px">👤</span>`;
 
+function buildBiodataHTML(m, forPrint = false) {
+  if (!m) return '<p>তথ্য পাওয়া যায়নি।</p>';
+  const photoEl = m.photo
+    ? `<img class="bphoto" src="${esc(m.photo)}" alt="">`
+    : `<div class="bplaceholder">👤</div>`;
+  const rows = [
+    ['সদস্য আইডি', m.memberId || '—'],
+    ['পূর্ণ নাম', m.name || '—'],
+    ['পিতার নাম', m.fatherName || '—'],
+    ['মাতার নাম', m.motherName || '—'],
+    ['জন্ম তারিখ', m.dob || '—'],
+    ['রক্তের গ্রুপ', m.blood || '—'],
+    ['মোবাইল নম্বর', m.phone || '—'],
+    ['ই-মেইল', m.email || '—'],
+    ['ঠিকানা', m.address || '—'],
+    ['পেশা', m.occupation || '—'],
+    ['শিক্ষাগত যোগ্যতা', m.education || '—'],
+    ['পদবি / ভূমিকা', ROLE[m.role] || 'সদস্য']
+  ];
+  const header = forPrint
+    ? `<div class="bio-head">${photoEl}<div><h2 style="margin:0;color:#0a6a27">${esc(siteCfg.title.replace(/\n/g, ' '))}</h2><div style="font-size:13px;color:#456">${esc(siteCfg.location)} • ${esc(siteCfg.phone)}</div><div style="margin-top:4px;font-weight:700">সদস্য বায়োডাটা ফর্ম</div></div></div>`
+    : `<div class="bio-head">${photoEl}<div><h3 style="margin:0;color:#0a6a27">${esc(m.name || '—')}</h3><div class="muted">আইডি: <b>${esc(m.memberId || '—')}</b> • ${esc(ROLE[m.role] || 'সদস্য')}</div></div></div>`;
+  return `${header}<table class="bio-table">${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${forPrint ? `<div style="margin-top:36px;display:flex;justify-content:space-between;font-size:13px"><span>সদস্যের স্বাক্ষর</span><span>সভাপতি / সাধারণ সম্পাদকের স্বাক্ষর</span></div>` : ''}`;
+}
+
+function printBiodata(m) {
+  if (!m) return;
+  const pa = $('printArea');
+  pa.innerHTML = buildBiodataHTML(m, true);
+  pa.hidden = false;
+  window.print();
+  setTimeout(() => { pa.hidden = true; }, 400);
+}
+
+function openViewBiodataModal(m) {
+  if (!m) return;
+  window._bioTarget = m;
+  const canEdit = (m.uid === cu?.uid) || (canSector('members') && adminMode);
+  $('dlg').innerHTML = `${buildBiodataHTML(m, false)}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button type="button" class="sm" style="background:#0a6a27" data-act="printBio">📄 PDF ডাউনলোড / প্রিন্ট</button>
+      ${canEdit ? `<button type="button" class="sm" style="background:#1565c0" data-act="editBioFromModal">✏️ সম্পাদনা করুন</button>` : ''}
+      <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বন্ধ</button>
+    </div>`;
+  $('dlg').showModal();
+}
+
+function openEditBiodataModal(m) {
+  if (!m) return;
+  window._bioTarget = m;
+  const idRow = canSector('members') && adminMode
+    ? `<div><label>সদস্য আইডি</label><input type="text" name="memberId" value="${esc(m.memberId || '')}" style="text-transform:uppercase"></div>`
+    : '';
+  $('dlg').innerHTML = `<h3 style="margin-top:0;color:#0a6a27">বায়োডাটা সম্পাদনা (${esc(m.name || m.memberId || '')})</h3>
+    <form data-form="editMemberBio" data-uid="${esc(m.uid || cu.uid)}" class="fg">
+      ${idRow}
+      ${FIELDS.map(([k, l, r]) => field(k, l, m[k], r)).join('')}
+      ${photoField(m.photo)}
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sm danger" onclick="document.getElementById('dlg').close()">বাতিল</button>
+        <button type="submit" class="sm">💾 সংরক্ষণ করুন</button>
+      </div>
+    </form>`;
+  $('dlg').showModal();
+}
+
 function updateHeader() {
   $('who').textContent = cu ? (me?.name || cu.email) + ' ' : '';
   $('topAuth').textContent = cu ? (portalOpen ? 'সদস্য এলাকা বন্ধ করুন' : 'সদস্য এলাকা') : 'সদস্য লগইন';
@@ -346,7 +419,7 @@ if (READY) onAuthStateChanged(auth, async u => {
   if (signingUp) return;
   cu = u; me = null; members = null;
   if (u) {
-    try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); }
+    try { const s = await getDoc(doc(db, 'users', u.uid)); me = s.exists() ? {uid: u.uid, ...s.data()} : null; } catch (e) { console.error(e); }
     authOpen = false;
     if (isAdmin()) { portalOpen = false; adminMode = false; } else { portalOpen = true; adminMode = false; }
   } else { portalOpen = false; adminMode = false; }
@@ -397,7 +470,7 @@ async function renderPortal() {
   if (me.status === 'pending') { box.innerHTML = bar + `<h2>আপনার আবেদন অপেক্ষমাণ ⏳</h2><p>ধন্যবাদ, ${esc(me.name)}। অ্যাডমিন অনুমোদন দিলে সদস্য এলাকা চালু হবে।</p>`; return; }
   if (me.status !== 'approved') { box.innerHTML = bar + `<h2>প্রবেশাধিকার নেই</h2>`; return; }
 
-  const T = [['payments', '📊 পেমেন্ট স্ট্যাটাস'], ['mine', '💰 আমার চাঁদা'], ['profile', '👤 আমার প্রোফাইল'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['admins', '🛡️ অ্যাডমিন লিস্ট']];
+  const T = [['payments', '📊 পেমেন্ট স্ট্যাটাস'], ['mine', '💰 আমার চাঁদা'], ['profile', '👤 আমার প্রোফাইল ও বায়োডাটা'], ['founders', '🏛️ প্রতিষ্ঠাতাবৃন্দ'], ['members', '👥 সদস্য তালিকা'], ['admins', '🛡️ অ্যাডমিন লিস্ট']];
   if (adminMode) {
     if (canSector('ledger')) { T.push(['chandaReq', '📥 চাঁদার অনুরোধ']); T.push(['ledger', '📒 হিসাব-নিকাশ (সম্পাদনা)']); }
     if (canSector('members')) T.push(['manage', '🛡️ সদস্য ও বায়োডাটা লিস্ট']);
@@ -547,7 +620,17 @@ function openEditLedgerModal(item) {
 
 async function profileTab() {
   const idInput = (isSup() && adminMode) ? `<div style="margin:8px 0;max-width:260px"><label><b>সদস্য আইডি</b></label><input id="myMemberId" value="${esc(me.memberId || 'SNC-001')}"></div>` : `<p><b>সদস্য আইডি:</b> ${esc(me.memberId || '—')}</p>`;
-  $('tabBody').innerHTML = `<p><b>ই-মেইল:</b> ${esc(me.email)}</p>${idInput}<h3>বায়োডাটা ও ছবি সম্পাদনা</h3>` + formHTML(me, 'edit', 'সংরক্ষণ করুন');
+  $('tabBody').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <p style="margin:0"><b>ই-মেইল:</b> ${esc(me.email)}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="sm" style="background:#0a6a27" data-act="printMyBio">📄 আমার বায়োডাটা PDF ডাউনলোড</button>
+        <button type="button" class="sm" style="background:#1565c0" data-act="viewMyBio">👁️ বায়োডাটা প্রিভিউ</button>
+      </div>
+    </div>
+    ${idInput}
+    <h3>বায়োডাটা ও ছবি সম্পাদনা ও সংরক্ষণ</h3>
+    ${formHTML(me, 'edit', 'সংরক্ষণ করুন')}`;
 }
 async function siteTab() {
   if (!canSector('site')) return $('tabBody').innerHTML = '<p class="exp">অনুমতি নেই।</p>';
@@ -653,6 +736,8 @@ async function manageTab() {
           <td data-label="নাম">${esc(u.name || '—')}</td>
           <td data-label="অবস্থা">${u.status === 'approved' ? '<span class="paid-badge">অনুমোদিত</span>' : '<span class="unpaid-badge">' + esc(u.status || 'pending') + '</span>'}</td>
           <td data-label="অ্যাকশন" class="member-actions">
+            <button type="button" class="sm" style="background:#0a6a27" data-act="viewBio" data-v="${esc(u.uid)}">👁️ বায়োডাটা / PDF</button>
+            <button type="button" class="sm" style="background:#1565c0" data-act="editBio" data-v="${esc(u.uid)}">✏️ এডিট</button>
             ${u.status === 'pending' ? `<button type="button" class="sm" data-act="approve" data-v="${esc(u.uid)}">✅ অনুমোদন</button>` : ''}
             ${canDel ? `<button type="button" class="sm danger" data-act="delMember" data-v="${esc(u.uid)}">🗑️ মুছুন</button>` : '<span class="muted">সুরক্ষিত</span>'}
           </td>
@@ -674,7 +759,13 @@ document.addEventListener('click', async e => {
     else if (a === 'authMode') { authMode = v; await renderPortal(); }
     else if (a === 'reset') { const em = $('loginEmail').value.trim(); if (!em) return alert('ই-মেইল লিখুন।'); await sendPasswordResetEmail(auth, em); alert('লিংক পাঠানো হয়েছে।'); }
     else if (a === 'tab') { setTab(v); await renderPortal(); }
-    else if (a === 'member') { const m = (await loadMembers()).find(x => x.uid === v); if (m) { $('dlg').innerHTML = `<h3>${esc(m.name)}</h3><p>আইডি: ${esc(m.memberId || '—')}</p><p>মোবাইল: ${esc(m.phone || '—')}</p><button onclick="document.getElementById('dlg').close()">বন্ধ</button>`; $('dlg').showModal(); } }
+    else if (a === 'member') { const m = (await loadMembers()).find(x => x.uid === v); if (m) openViewBiodataModal(m); }
+    else if (a === 'viewMyBio') { openViewBiodataModal({...me, uid: cu.uid}); }
+    else if (a === 'printMyBio') { printBiodata({...me, uid: cu.uid}); }
+    else if (a === 'viewBio') { const u = (window._U || []).find(x => x.uid === v); if (u) openViewBiodataModal(u); }
+    else if (a === 'editBio') { const u = (window._U || []).find(x => x.uid === v); if (u) openEditBiodataModal(u); }
+    else if (a === 'printBio') { printBiodata(window._bioTarget); }
+    else if (a === 'editBioFromModal') { if (window._bioTarget) openEditBiodataModal(window._bioTarget); }
     else if (a === 'approve') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
     else if (a === 'delMember') {
       const target = (window._U || []).find(x => x.uid === v);
@@ -751,14 +842,27 @@ document.addEventListener('submit', async e => {
         tx.update(idRef, {used: true, claimedBy: cred.user.uid, claimedEmail: cred.user.email, claimedAt: serverTimestamp()});
         tx.set(doc(db, 'users', cred.user.uid), userData);
       });
-      cu = cred.user; me = userData; signingUp = false; portalOpen = true; updateHeader(); await renderPortal();
+      cu = cred.user; me = {uid: cred.user.uid, ...userData}; signingUp = false; portalOpen = true; updateHeader(); await renderPortal();
     } else if (kind === 'complete') {
       const photo = d._file ? await resizeImage(d._file) : '';
       const data = {...profileOf(d), email: cu.email, photo, status: 'pending', role: 'member', memberId: '', createdAt: serverTimestamp()};
-      await setDoc(doc(db, 'users', cu.uid), data); me = data; await renderPortal();
+      await setDoc(doc(db, 'users', cu.uid), data); me = {uid: cu.uid, ...data}; await renderPortal();
     } else if (kind === 'edit') {
       const data = profileOf(d); if (d._file) data.photo = await resizeImage(d._file);
-      await updateDoc(doc(db, 'users', cu.uid), data); me = {...me, ...data}; alert('সংরক্ষিত হয়েছে ✔'); await renderPortal();
+      const myMid = $('myMemberId')?.value;
+      if (myMid && isSup() && adminMode) data.memberId = normId(myMid);
+      await updateDoc(doc(db, 'users', cu.uid), data); me = {...me, ...data}; members = null; alert('সংরক্ষিত হয়েছে ✔'); await renderPortal();
+    } else if (kind === 'editMemberBio') {
+      const targetUid = f.dataset.uid || cu.uid;
+      const data = profileOf(d);
+      if (d._file) data.photo = await resizeImage(d._file);
+      if (d.memberId && canSector('members') && adminMode) data.memberId = normId(d.memberId);
+      await updateDoc(doc(db, 'users', targetUid), data);
+      if (targetUid === cu.uid) me = {...me, ...data};
+      members = null;
+      $('dlg').close();
+      alert('সদস্যের বায়োডাটা সংরক্ষিত হয়েছে ✔');
+      await renderPortal();
     } else if (kind === 'siteCfg') {
       const nextCfg = {...siteCfg, title: d.title, slogan: d.slogan, location: d.location, phone: d.phone, email: d.email, creditName: d.creditName, about: d.about};
       const logoFile = f.querySelector('input[name=logoFile]')?.files[0]; const coverFile = f.querySelector('input[name=coverFile]')?.files[0];
