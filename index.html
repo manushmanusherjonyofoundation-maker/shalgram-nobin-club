@@ -355,6 +355,7 @@ function printBiodata(m) {
 
 function openViewBiodataModal(m) {
   if (!m) return;
+  if (m.uid !== cu?.uid && !canSector('members')) return alert('অন্য সদস্যদের বায়োডাটা দেখার অনুমতি শুধু অ্যাডমিনের রয়েছে।');
   window._bioTarget = m;
   const canEdit = (m.uid === cu?.uid) || (canSector('members') && adminMode);
   $('dlg').innerHTML = `${buildBiodataHTML(m, false)}
@@ -671,8 +672,16 @@ async function foundersTab() {
 }
 async function membersTab() {
   const list = await loadMembers();
-  $('tabBody').innerHTML = `<input id="mSearch" type="search" placeholder="নাম, আইডি বা মোবাইল দিয়ে খুঁজুন"><div class="mlist" id="mlist"></div>`;
-  const draw = q => { q = q.toLowerCase(); const r = list.filter(m => [m.name, m.memberId, m.phone].join(' ').toLowerCase().includes(q)); $('mlist').innerHTML = r.map(m => `<button type="button" class="mbtn" data-act="member" data-v="${esc(m.uid)}">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></button>`).join(''); };
+  const canOpenBio = canSector('members');
+  $('tabBody').innerHTML = `<input id="mSearch" type="search" placeholder="নাম বা আইডি দিয়ে খুঁজুন"><div class="mlist" id="mlist"></div>`;
+  const draw = q => {
+    q = q.toLowerCase();
+    const r = list.filter(m => [m.name, m.memberId, canOpenBio ? m.phone : ''].join(' ').toLowerCase().includes(q));
+    $('mlist').innerHTML = r.map(m => canOpenBio
+      ? `<button type="button" class="mbtn" data-act="member" data-v="${esc(m.uid)}">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></button>`
+      : `<div class="mbtn" style="cursor:default">${avatar(m.photo)}<span>${esc(m.name)}<small>${esc(m.memberId || '')}</small></span></div>`
+    ).join('');
+  };
   draw(''); $('mSearch').addEventListener('input', e => draw(e.target.value));
 }
 async function adminsTab() {
@@ -783,7 +792,7 @@ document.addEventListener('click', async e => {
     else if (a === 'authMode') { authMode = v; await renderPortal(); }
     else if (a === 'reset') { const em = $('loginEmail').value.trim(); if (!em) return alert('ই-মেইল লিখুন।'); await sendPasswordResetEmail(auth, em); alert('লিংক পাঠানো হয়েছে।'); }
     else if (a === 'tab') { setTab(v); await renderPortal(); }
-    else if (a === 'member') { const m = (await loadMembers()).find(x => x.uid === v); if (m) openViewBiodataModal(m); }
+    else if (a === 'member') { if (!canSector('members')) return alert('অন্য সদস্যদের বায়োডাটা দেখার অনুমতি শুধু অ্যাডমিনের রয়েছে।'); const m = (await loadMembers()).find(x => x.uid === v); if (m) openViewBiodataModal(m); }
     else if (a === 'viewMyBio') { openViewBiodataModal({...me, uid: cu.uid}); }
     else if (a === 'printMyBio') { printBiodata({...me, uid: cu.uid}); }
     else if (a === 'viewBio') { const u = (window._U || []).find(x => x.uid === v); if (u) openViewBiodataModal(u); }
