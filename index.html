@@ -379,7 +379,7 @@ function authHTML() {
   const tabs = `<div class="tabs"><button type="button" class="${authMode === 'login' ? 'on' : ''}" data-act="authMode" data-v="login">🔑 লগইন</button><button type="button" class="${authMode === 'signup' ? 'on' : ''}" data-act="authMode" data-v="signup">📝 নতুন সদস্য আবেদন</button><button type="button" class="${authMode === 'admin' ? 'on' : ''}" data-act="authMode" data-v="admin">🛡️ অ্যাডমিন লগইন</button></div>`;
   const body = authMode !== 'signup'
     ? `<form data-form="login" class="fg"><div><label>ই-মেইল</label><input type="email" name="email" id="loginEmail" required autocomplete="email"></div><div><label>পাসওয়ার্ড</label><input type="password" name="password" required autocomplete="current-password"></div><div class="full"><button type="submit">লগইন করুন</button> <button type="button" class="sm" style="background:#456" data-act="reset">পাসওয়ার্ড ভুলে গেছেন?</button></div></form>`
-    : `<p class="muted">অ্যাডমিনের দেওয়া <b>সদস্য আইডি</b> (যেমন: SNC-002), নিজের ই-মেইল ও পাসওয়ার্ড দিয়ে আবেদন করুন।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
+    : `<p class="muted">অ্যাডমিনের দেওয়া <b>সদস্য আইডি</b> (যেমন: SNC-002), নিজের ই-মেইল ও পাসওয়ার্ড দিয়ে আবেদন করুন। একবার ব্যবহার হলে ওই আইডি লক হয়ে যাবে।</p>` + formHTML({}, 'register', 'আবেদন জমা দিন');
   const shown = authMode === 'admin' ? '<p class="muted">শুধু অ্যাডমিন ও সুপার অ্যাডমিনের জন্য।</p>' + body.replace('data-form="login"', 'data-form="adminlogin"').replace('লগইন করুন', 'অ্যাডমিন হিসেবে লগইন') : body;
   return `<p style="text-align:right;margin:0"><button type="button" class="sm danger" data-act="closeAuth">✖ বন্ধ করুন</button></p><h2>${authMode === 'admin' ? 'অ্যাডমিন প্রবেশ' : 'সদস্য প্রবেশ'}</h2>${tabs}${shown}`;
 }
@@ -607,11 +607,59 @@ async function chandaReqTab() {
   window._CR = R;
   $('tabBody').innerHTML = `<div class="scroll"><table><tr><th>সদস্য</th><th>মাস</th><th>পরিমাণ</th><th>অ্যাকশন</th></tr>${R.map(x => `<tr><td>${esc(x.memberName || '')}</td><td>${monthLabel(x.month || '')}</td><td class="inc">${taka(x.amount)}</td><td><button type="button" class="sm" data-act="approveChanda" data-v="${esc(x.id)}">✅ অনুমোদন</button><button type="button" class="sm danger" data-act="rejectChanda" data-v="${esc(x.id)}">❌ বাতিল</button></td></tr>`).join('') || '<tr><td colspan="4">কোনো অপেক্ষমাণ অনুরোধ নেই।</td></tr>'}</table></div>`;
 }
+
 async function manageTab() {
-  const s = await getDocs(collection(db, 'users'));
-  const U = s.docs.map(d => ({uid: d.id, ...d.data()}));
+  const [uSnap, idSnap] = await Promise.all([
+    getDocs(collection(db, 'users')),
+    getDocs(collection(db, 'memberIds')).catch(() => ({docs: []}))
+  ]);
+  const U = uSnap.docs.map(d => ({uid: d.id, ...d.data()})).sort((a, b) => (a.memberId || '').localeCompare(b.memberId || ''));
+  const IDS = idSnap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (a.memberId || a.id).localeCompare(b.memberId || b.id));
   window._U = U;
-  $('tabBody').innerHTML = `<div class="scroll"><table><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr>${U.map(u => `<tr><td>${esc(u.memberId || '')}</td><td>${esc(u.name || '')}</td><td>${esc(u.status || '')}</td><td>${u.status === 'pending' ? `<button type="button" class="sm" data-act="approve" data-v="${u.uid}">অনুমোদন</button>` : ''}</td></tr>`).join('')}</table></div>`;
+  window._IDS = IDS;
+
+  $('tabBody').innerHTML = `
+    <div class="add-member-box">
+      <h3>➕ নতুন মেম্বার আইডি তৈরি করুন</h3>
+      <p class="muted" style="margin-top:0">এখানে নতুন আইডি (যেমন: SNC-004) তৈরি করলে সদস্য সেই আইডি দিয়ে রেজিস্ট্রেশন করতে পারবে। একবার কেউ রেজিস্ট্রেশন করলে আইডিটি স্বয়ংক্রিয়ভাবে <b>লক</b> হয়ে যাবে।</p>
+      <form data-form="createMemberId" class="fg">
+        <div><label>নতুন মেম্বার আইডি *</label><input type="text" name="memberId" required placeholder="যেমন: SNC-004" style="text-transform:uppercase"></div>
+        <div><label>নোট / সদস্যের নাম (ঐচ্ছিক)</label><input type="text" name="note" placeholder="যেমন: করিম মিয়া"></div>
+        <div class="full"><button type="submit">আইডি তৈরি করুন</button></div>
+      </form>
+    </div>
+
+    <h3>🔑 তৈরি করা মেম্বার আইডি তালিকা (${bn(IDS.length)} টি)</h3>
+    <div class="scroll" style="margin-bottom:18px"><table class="manage-table">
+      <thead><tr><th>আইডি</th><th>নোট / নাম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead>
+      <tbody>${IDS.map(x => {
+        const mid = x.memberId || x.id;
+        return `<tr>
+          <td data-label="আইডি"><b>${esc(mid)}</b></td>
+          <td data-label="নোট">${esc(x.note || '—')}</td>
+          <td data-label="অবস্থা">${x.used ? `<span class="unpaid-badge">🔒 ব্যবহৃত (${esc(x.claimedEmail || 'লকড')})</span>` : '<span class="paid-badge">✅ ফাঁকা / ব্যবহারযোগ্য</span>'}</td>
+          <td data-label="অ্যাকশন">${!x.used ? `<button type="button" class="sm danger" data-act="delMemberId" data-v="${esc(x.id)}">মুছুন</button>` : '<span class="muted">লকড</span>'}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="4">কোনো মেম্বার আইডি এখনো তৈরি করা হয়নি।</td></tr>'}</tbody>
+    </table></div>
+
+    <h3>👥 সদস্য ও বায়োডাটা লিস্ট (${bn(U.length)} জন)</h3>
+    <div class="scroll"><table class="manage-table">
+      <thead><tr><th>আইডি</th><th>নাম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead>
+      <tbody>${U.map(u => {
+        const canDel = u.uid !== cu.uid && u.role !== 'superadmin';
+        return `<tr>
+          <td data-label="আইডি"><b>${esc(u.memberId || '—')}</b></td>
+          <td data-label="নাম">${esc(u.name || '—')}</td>
+          <td data-label="অবস্থা">${u.status === 'approved' ? '<span class="paid-badge">অনুমোদিত</span>' : '<span class="unpaid-badge">' + esc(u.status || 'pending') + '</span>'}</td>
+          <td data-label="অ্যাকশন" class="member-actions">
+            ${u.status === 'pending' ? `<button type="button" class="sm" data-act="approve" data-v="${esc(u.uid)}">✅ অনুমোদন</button>` : ''}
+            ${canDel ? `<button type="button" class="sm danger" data-act="delMember" data-v="${esc(u.uid)}">🗑️ মুছুন</button>` : '<span class="muted">সুরক্ষিত</span>'}
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="4">কোনো সদস্য নেই।</td></tr>'}</tbody>
+    </table></div>
+  `;
 }
 
 document.addEventListener('click', async e => {
@@ -628,6 +676,23 @@ document.addEventListener('click', async e => {
     else if (a === 'tab') { setTab(v); await renderPortal(); }
     else if (a === 'member') { const m = (await loadMembers()).find(x => x.uid === v); if (m) { $('dlg').innerHTML = `<h3>${esc(m.name)}</h3><p>আইডি: ${esc(m.memberId || '—')}</p><p>মোবাইল: ${esc(m.phone || '—')}</p><button onclick="document.getElementById('dlg').close()">বন্ধ</button>`; $('dlg').showModal(); } }
     else if (a === 'approve') { await updateDoc(doc(db, 'users', v), {status: 'approved'}); members = null; await renderPortal(); }
+    else if (a === 'delMember') {
+      const target = (window._U || []).find(x => x.uid === v);
+      if (!target) return;
+      if (target.uid === cu.uid || target.role === 'superadmin') return alert('সুপার অ্যাডমিন বা নিজের অ্যাকাউন্ট মোছা যাবে না।');
+      if (confirm(`"${target.name || target.memberId || 'এই সদস্য'}"-কে তালিকা থেকে মুছে ফেলবেন?`)) {
+        await deleteDoc(doc(db, 'users', v));
+        members = null;
+        alert('সদস্যকে তালিকা থেকে মুছে ফেলা হয়েছে ✔');
+        await renderPortal();
+      }
+    }
+    else if (a === 'delMemberId') {
+      if (confirm(`মেম্বার আইডি "${v}" মুছে ফেলবেন?`)) {
+        await deleteDoc(doc(db, 'memberIds', v));
+        await renderPortal();
+      }
+    }
     else if (a === 'editLedger') openEditLedgerModal((window._L || []).find(x => x.id === v));
     else if (a === 'delLedger') { if (confirm('এই এন্ট্রি মুছে ফেলবেন?')) { await deleteDoc(doc(db, 'ledger', v)); await renderPortal(); } }
     else if (a === 'approveChanda') {
@@ -655,13 +720,37 @@ document.addEventListener('submit', async e => {
       const cred = await signInWithEmailAndPassword(auth, d.email, d.password);
       const s = await getDoc(doc(db, 'users', cred.user.uid)); const u = s.exists() ? s.data() : null;
       if (!(u && u.status === 'approved' && ['admin', 'superadmin'].includes(u.role))) { await signOut(auth); alert('এই অ্যাকাউন্টটি অ্যাডমিন নয়।'); }
+    } else if (kind === 'createMemberId') {
+      const mid = normId(d.memberId);
+      if (!mid) return alert('সঠিক মেম্বার আইডি লিখুন।');
+      const ref = doc(db, 'memberIds', mid);
+      const existing = await getDoc(ref);
+      if (existing.exists()) {
+        alert(`আইডি "${mid}" আগে থেকেই তৈরি করা আছে।`);
+      } else {
+        await setDoc(ref, {memberId: mid, note: d.note || '', used: false, createdBy: cu.uid, createdAt: serverTimestamp()});
+        alert(`নতুন মেম্বার আইডি "${mid}" তৈরি হয়েছে ✔`);
+        await renderPortal();
+      }
     } else if (kind === 'register') {
       const memberId = normId(d.memberId);
+      if (!memberId) throw new Error('অ্যাডমিনের দেওয়া সঠিক সদস্য আইডি লিখুন।');
+      const idRef = doc(db, 'memberIds', memberId);
+      const idSnap = await getDoc(idRef);
+      if (!idSnap.exists()) throw new Error(`সদস্য আইডি "${memberId}" সঠিক নয় বা অ্যাডমিন তৈরি করেননি।`);
+      if (idSnap.data().used === true) throw new Error(`সদস্য আইডি "${memberId}" আগেই অন্য কেউ ব্যবহার করে লক করেছে।`);
+
       signingUp = true;
       const cred = await createUserWithEmailAndPassword(auth, d.email, d.password);
       const photo = d._file ? await resizeImage(d._file) : '';
       const userData = {...profileOf(d), email: cred.user.email, photo, status: 'pending', role: 'member', memberId, createdAt: serverTimestamp()};
-      await setDoc(doc(db, 'users', cred.user.uid), userData);
+      await runTransaction(db, async tx => {
+        const snap = await tx.get(idRef);
+        if (!snap.exists()) throw new Error(`সদস্য আইডি "${memberId}" পাওয়া যায়নি।`);
+        if (snap.data().used === true) throw new Error(`সদস্য আইডি "${memberId}" আগেই ব্যবহৃত ও লক হয়ে গেছে।`);
+        tx.update(idRef, {used: true, claimedBy: cred.user.uid, claimedEmail: cred.user.email, claimedAt: serverTimestamp()});
+        tx.set(doc(db, 'users', cred.user.uid), userData);
+      });
       cu = cred.user; me = userData; signingUp = false; portalOpen = true; updateHeader(); await renderPortal();
     } else if (kind === 'complete') {
       const photo = d._file ? await resizeImage(d._file) : '';
@@ -692,7 +781,7 @@ document.addEventListener('submit', async e => {
       await updateDoc(doc(db, 'ledger', id), {date: d.date, month: d.date.slice(0, 7), type: d.type, amount, note: d.note, updatedAt: serverTimestamp()});
       $('dlg').close(); alert('হিসাব আপডেট হয়েছে ✔'); await renderPortal();
     }
-  } catch (err) { alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
+  } catch (err) { signingUp = false; alert('সম্পন্ন করা যায়নি: ' + errMsg(err)); }
   btn.disabled = false;
 });
 </script>
